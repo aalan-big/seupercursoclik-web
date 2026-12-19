@@ -37,7 +37,7 @@ A VPS já tem um site em produção. Duas coisas antes de instalar qualquer cois
 2. Rodar o diagnóstico — ele **só lê**, não instala nem altera nada:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/aalan-big/fotoraw-web/main/deploy/diagnostico.sh -o diagnostico.sh
+curl -fsSL https://raw.githubusercontent.com/aalan-big/seupercursoclik-web/main/deploy/diagnostico.sh -o diagnostico.sh
 bash diagnostico.sh
 ```
 
@@ -55,7 +55,7 @@ Propaga em minutos, mas confira antes de rodar o Caddy: `dig +short api.SEU-DOMI
 Entre como root (ou sudo) e rode o instalador — ele é idempotente, pode repetir:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/aalan-big/fotoraw-web/main/deploy/instalar-vps.sh -o instalar-vps.sh
+curl -fsSL https://raw.githubusercontent.com/aalan-big/seupercursoclik-web/main/deploy/instalar-vps.sh -o instalar-vps.sh
 sudo bash instalar-vps.sh
 ```
 

@@ -16,7 +16,7 @@ if [[ $EUID -ne 0 ]]; then echo "rode como root (sudo)"; exit 1; fi
 USUARIO=fotoraw
 BANCO=fotoraw
 NODE_DIR=/opt/node22
-REPO="${REPO:-https://github.com/aalan-big/fotoraw-web.git}"
+REPO="${REPO:-https://github.com/aalan-big/seupercursoclik-web.git}"
 export DEBIAN_FRONTEND=noninteractive
 # needrestart (Ubuntu) reinicia serviços "desatualizados" depois de um apt install —
 # aqui ele só lista, nunca reinicia nada (nginx/docker do outro site ficam como estão)
