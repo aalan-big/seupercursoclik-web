@@ -35,7 +35,8 @@ async function compartilhar(e: Event) {
 <template>
   <NuxtLink
     :to="destino"
-    class="group relative block aspect-3/4 overflow-hidden rounded-xl border border-border bg-surface transition-all hover:-translate-y-1 hover:border-wine/60 hover:shadow-[0_20px_50px_-20px_rgba(134,18,34,0.6)]"
+    data-tema="escuro"
+    class="group relative block aspect-3/4 overflow-hidden rounded-3xl bg-surface shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
   >
     <!-- capa em tela cheia; sem eventos: o botão direito pega o link
          (abrir em nova aba), não a imagem (salvar imagem) -->
@@ -49,7 +50,7 @@ async function compartilhar(e: Event) {
     />
     <div v-else class="absolute inset-0">
       <div
-        class="absolute inset-0 bg-[url(/imagens/fundo-login.jpg)] bg-cover bg-center opacity-70"
+        class="absolute inset-0 bg-[url(/imagens/fundo-camera.jpg)] bg-cover bg-center opacity-70"
       />
       <svg
         class="absolute left-1/2 top-[30%] size-12 -translate-x-1/2 text-text/35"
@@ -64,12 +65,12 @@ async function compartilhar(e: Event) {
     </div>
 
     <!-- escurece de baixo pra cima pra o painel ler bem -->
-    <div class="absolute inset-0 bg-linear-to-t from-bg via-bg/60 to-transparent" />
+    <div class="absolute inset-0 bg-linear-to-t from-bg via-bg/70 to-transparent" />
 
     <!-- compartilhar -->
     <button
       type="button"
-      class="absolute right-3 top-3 z-10 flex size-9 items-center justify-center rounded-full bg-bg/70 text-text backdrop-blur transition-colors hover:bg-wine"
+      class="absolute right-3 top-3 z-10 flex size-9 items-center justify-center rounded-full bg-bg/70 text-text backdrop-blur transition-colors hover:bg-marca hover:text-sobre-marca"
       :aria-label="copiado ? 'Link copiado' : 'Compartilhar'"
       @click="compartilhar"
     >
@@ -102,7 +103,7 @@ async function compartilhar(e: Event) {
     <div class="absolute inset-x-0 bottom-0 p-5">
       <div class="mb-3 flex flex-wrap items-center gap-2.5">
         <span
-          class="rounded-md bg-wine px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white"
+          class="rounded-full bg-marca px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-sobre-marca"
         >
           {{ rotuloCategoria[galeria.categoria] }}
         </span>
@@ -121,7 +122,7 @@ async function compartilhar(e: Event) {
         </span>
       </div>
 
-      <h3 class="text-xl font-bold uppercase leading-tight tracking-tight">{{ galeria.titulo }}</h3>
+      <h3 class="text-xl font-extrabold uppercase leading-tight tracking-tight">{{ galeria.titulo }}</h3>
 
       <p class="mt-2 flex items-center gap-1 text-sm text-muted">
         <svg
@@ -152,7 +153,7 @@ async function compartilhar(e: Event) {
             class="mt-1 text-[11px] uppercase tracking-wide text-muted"
           >
             A partir de
-            <span class="block text-base font-bold text-wine-tint">
+            <span class="block text-base font-bold text-marca-tint">
               {{ formatarCentavos(galeria.precoFotoCentavos) }}
             </span>
           </p>
@@ -164,7 +165,7 @@ async function compartilhar(e: Event) {
           </p>
         </div>
         <span
-          class="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-wine px-3.5 text-sm font-semibold text-white transition-colors group-hover:bg-wine-hover"
+          class="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-3 text-[11px] font-extrabold uppercase tracking-wide text-sobre-marca transition-colors group-hover:bg-marca"
         >
           {{ ensaio ? 'Ver fotógrafo' : 'Ver fotos' }}
           <svg

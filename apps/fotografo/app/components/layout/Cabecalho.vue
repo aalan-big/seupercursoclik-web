@@ -18,7 +18,7 @@ const corLicenca = computed(() => {
   if (d !== null && d !== undefined && d <= 7)
     return 'border-warning/40 bg-warning/10 text-warning';
   if (licenca.value?.plano === 'gratuito') return 'border-border bg-surface-2 text-muted';
-  return 'border-wine/40 bg-wine-dim text-wine-tint';
+  return 'border-marca/40 bg-marca-dim text-marca-tint';
 });
 
 // --- menu do usuário -------------------------------------------------------
@@ -112,7 +112,7 @@ const itens = [
           @click="aberto = !aberto"
         >
           <span
-            class="flex size-8 items-center justify-center rounded-full bg-wine text-xs font-semibold text-white"
+            class="flex size-8 items-center justify-center rounded-full bg-marca text-xs font-semibold text-sobre-marca"
           >
             {{ iniciais }}
           </span>
@@ -139,7 +139,7 @@ const itens = [
           <div
             v-if="aberto"
             role="menu"
-            class="absolute right-0 mt-2 w-64 origin-top-right overflow-hidden rounded-lg border border-border bg-surface shadow-xl shadow-black/40"
+            class="absolute right-0 mt-2 w-64 origin-top-right overflow-hidden rounded-lg border border-border bg-surface shadow-xl shadow-slate-900/10"
           >
             <div class="border-b border-border px-4 py-3">
               <p class="truncate text-sm font-medium">{{ sessao.conta?.nome }}</p>

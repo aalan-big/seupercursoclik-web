@@ -2,7 +2,7 @@
 defineProps<{ aberto: boolean }>();
 defineEmits<{ fechar: [] }>();
 
-/** Mesma organização do desktop: seções, item ativo em vinho. */
+/** Mesma organização do desktop: seções, item ativo em laranja. */
 const secoes = [
   {
     titulo: 'Vitrine',
@@ -54,13 +54,13 @@ const secoes = [
 
 <template>
   <!-- fundo escuro no mobile -->
-  <div v-if="aberto" class="fixed inset-0 z-30 bg-black/60 lg:hidden" @click="$emit('fechar')" />
+  <div v-if="aberto" class="fixed inset-0 z-30 bg-black/40 lg:hidden" @click="$emit('fechar')" />
   <aside
     class="fixed inset-y-0 left-0 z-40 flex h-dvh w-64 shrink-0 flex-col border-r border-border bg-surface transition-transform lg:sticky lg:top-0 lg:translate-x-0"
     :class="aberto ? 'translate-x-0' : '-translate-x-full'"
   >
     <div class="flex h-16 items-center px-5">
-      <NuxtLink to="/"><UiLogo variante="wordmark" /></NuxtLink>
+      <NuxtLink to="/"><UiLogo class="h-8" /></NuxtLink>
     </div>
 
     <nav class="flex-1 space-y-6 overflow-y-auto px-3 py-2">
@@ -70,8 +70,8 @@ const secoes = [
           <li v-for="item in secao.itens" :key="item.to">
             <NuxtLink
               :to="item.to"
-              class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-surface-2 hover:text-text"
-              active-class="!bg-wine !text-white"
+              class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-text"
+              active-class="!bg-marca/10 !font-bold !text-text"
               @click="$emit('fechar')"
             >
               <svg

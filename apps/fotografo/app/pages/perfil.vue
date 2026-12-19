@@ -85,13 +85,13 @@ async function salvar() {
   <form class="mx-auto max-w-3xl space-y-6" @submit.prevent="salvar">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-semibold">Perfil público</h1>
+        <h1 class="text-2xl font-extrabold tracking-tight uppercase">Perfil público</h1>
         <p class="text-sm text-muted">
           O que aparece em
           <a
             :href="`${webUrl}/@${sessao.conta?.slug}`"
             target="_blank"
-            class="text-wine-tint hover:underline"
+            class="text-link hover:underline"
           >
             fotoraw.com.br/@{{ sessao.conta?.slug }}
           </a>
@@ -173,7 +173,7 @@ async function salvar() {
       </div>
 
       <label class="mt-5 flex cursor-pointer items-start gap-3 rounded-lg border border-border p-4">
-        <input v-model="form.taxasParaCliente" type="checkbox" class="mt-0.5 size-4 accent-wine" />
+        <input v-model="form.taxasParaCliente" type="checkbox" class="mt-0.5 size-4 accent-marca" />
         <span class="text-sm">
           <span class="font-medium">Repassar a taxa do pagamento pro cliente</span>
           <span class="mt-0.5 block text-muted">

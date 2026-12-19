@@ -1,14 +1,14 @@
 <script setup lang="ts">
 // RASCUNHO — revisar com quem cuida do jurídico antes do lançamento (LGPD).
 // O e-mail de contato vem de NUXT_PUBLIC_CONTATO_EMAIL; vazio = a linha some.
-useSeoMeta({ title: 'Privacidade', description: 'Como o FotoRAW trata os seus dados.' });
+useSeoMeta({ title: 'Privacidade', description: 'Como o SeuPercurso Clik trata os seus dados.' });
 const { contatoEmail } = useRuntimeConfig().public;
 
 const secoes = [
   {
     titulo: 'Quem somos',
     paragrafos: [
-      'O FotoRAW é uma plataforma onde fotógrafos publicam galerias e vendem fotos. Nesta página explicamos, em linguagem simples, quais dados usamos, por quê e o que você pode pedir.',
+      'O SeuPercurso Clik é uma plataforma onde fotógrafos publicam galerias e vendem fotos. Nesta página explicamos, em linguagem simples, quais dados usamos, por quê e o que você pode pedir.',
     ],
   },
   {
@@ -41,7 +41,7 @@ const secoes = [
   {
     titulo: 'Por quanto tempo',
     paragrafos: [
-      'Os dados de pedidos e pagamentos são guardados pelo prazo que a lei exige para registros financeiros. Os demais ficam enquanto você usar o FotoRAW ou até você pedir para apagar.',
+      'Os dados de pedidos e pagamentos são guardados pelo prazo que a lei exige para registros financeiros. Os demais ficam enquanto você usar o SeuPercurso Clik ou até você pedir para apagar.',
     ],
   },
   {
@@ -62,17 +62,17 @@ const secoes = [
 
 <template>
   <div class="mx-auto max-w-3xl px-6 py-16">
-    <h1 class="text-3xl font-bold tracking-tight">Privacidade</h1>
-    <p class="mt-2 text-muted">Como o FotoRAW trata os seus dados.</p>
+    <h1 class="text-3xl font-extrabold uppercase tracking-tight">Privacidade</h1>
+    <p class="mt-2 text-muted">Como o SeuPercurso Clik trata os seus dados.</p>
     <section v-for="s in secoes" :key="s.titulo" class="mt-8">
-      <h2 class="text-lg font-semibold">{{ s.titulo }}</h2>
+      <h2 class="text-lg font-bold">{{ s.titulo }}</h2>
       <p v-for="(t, i) in s.paragrafos" :key="i" class="mt-2 leading-relaxed text-muted">{{ t }}</p>
     </section>
     <div class="card mt-10 flex flex-wrap items-center justify-between gap-4 p-5">
       <p class="text-sm text-muted">
         Comprou fotos? Veja ou apague seus dados em <strong class="text-text">Minhas fotos</strong>.
         <template v-if="contatoEmail">
-          Outros pedidos: <a :href="`mailto:${contatoEmail}`" class="text-wine-tint hover:underline">{{ contatoEmail }}</a>.
+          Outros pedidos: <a :href="`mailto:${contatoEmail}`" class="text-link hover:underline">{{ contatoEmail }}</a>.
         </template>
       </p>
       <UiBotao to="/minhas-fotos" variante="secundaria">Minhas fotos</UiBotao>

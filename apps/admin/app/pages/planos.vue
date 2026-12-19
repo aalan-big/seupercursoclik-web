@@ -145,7 +145,7 @@ async function reemitir(p: Plano) {
 <template>
   <div class="mx-auto max-w-5xl space-y-4">
     <div>
-      <h1 class="text-2xl font-semibold">Planos</h1>
+      <h1 class="text-2xl font-extrabold tracking-tight uppercase">Planos</h1>
       <p class="text-sm text-muted">
         Mudar um plano não mexe em licença já emitida (é snapshot). Use <em>Reemitir</em> pra
         aplicar os limites novos nas ativas.
@@ -161,7 +161,7 @@ async function reemitir(p: Plano) {
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h2 class="text-lg font-semibold">{{ p.nome }}</h2>
+            <h2 class="text-lg font-bold">{{ p.nome }}</h2>
             <span class="font-mono text-xs text-muted">{{ p.codigo }}</span>
             <UiEtiqueta v-if="!p.ativo" cor="bg-surface-2 text-muted">fora de venda</UiEtiqueta>
           </div>
@@ -271,7 +271,7 @@ async function reemitir(p: Plano) {
             :key="k"
             class="flex cursor-pointer items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm"
           >
-            <input v-model="form.flags[k]" type="checkbox" class="size-4 accent-wine" />
+            <input v-model="form.flags[k]" type="checkbox" class="size-4 accent-marca" />
             {{ rotulo }}
           </label>
         </div>

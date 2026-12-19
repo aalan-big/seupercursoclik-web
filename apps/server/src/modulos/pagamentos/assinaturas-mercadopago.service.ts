@@ -11,7 +11,7 @@ import { MercadoPagoCliente } from './provedores/mercadopago/mercadopago.cliente
 
 /**
  * Mensalidade dos planos no cartão, pelas Assinaturas do Mercado Pago (`preapproval`) na
- * conta do FotoRAW. Fluxo: o fotógrafo digita o cartão no Brick do MP dentro do painel
+ * conta do SeuPercurso Clik. Fluxo: o fotógrafo digita o cartão no Brick do MP dentro do painel
  * (vira token no navegador) → preapproval `authorized` com o id da nossa assinatura em
  * `external_reference` → o MP cobra todo mês e avisa pelo webhook → `processarCobranca`
  * marca a fatura paga. (O checkout por link exigia login no MP com o MESMO e-mail.)
@@ -41,7 +41,7 @@ export class AssinaturasMercadoPagoService {
     return this.mp.configurado;
   }
 
-  /** Chave pública da conta do FotoRAW: o Brick do painel tokeniza o cartão com ela. */
+  /** Chave pública da conta do SeuPercurso Clik: o Brick do painel tokeniza o cartão com ela. */
   get chavePublica(): string | null {
     return this.ativo && this.chavePublicaMp ? this.chavePublicaMp : null;
   }
@@ -58,7 +58,7 @@ export class AssinaturasMercadoPagoService {
     });
     const pre = await this.mp
       .criarAssinatura({
-        reason: `FotoRAW ${a.plano.nome}`,
+        reason: `SeuPercurso Clik ${a.plano.nome}`,
         external_reference: a.id,
         payer_email: emailPagador,
         back_url: `${this.fotografoUrl}/plano`,

@@ -78,7 +78,7 @@ const souEu = (a: AdminLista) => a.id === sessao.conta?.id;
   <div class="mx-auto max-w-4xl space-y-5">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-semibold">Admins</h1>
+        <h1 class="text-2xl font-extrabold tracking-tight uppercase">Admins</h1>
         <p class="text-sm text-muted">
           Quem entra no admin. Só você por enquanto — crie outro apenas pra alguém de confiança.
         </p>
@@ -144,13 +144,13 @@ const souEu = (a: AdminLista) => a.id === sessao.conta?.id;
         </td>
         <td class="px-4 py-2.5 text-xs text-muted">{{ data(a.criadoEm) }}</td>
         <td class="px-4 py-2.5 text-right text-xs whitespace-nowrap">
-          <NuxtLink v-if="souEu(a)" to="/seguranca" class="text-wine-tint hover:underline"
+          <NuxtLink v-if="souEu(a)" to="/seguranca" class="text-link hover:underline"
             >meu 2FA</NuxtLink
           >
           <template v-else>
             <button
               type="button"
-              class="text-wine-tint hover:underline"
+              class="text-link hover:underline"
               :disabled="ocupado"
               @click="alternarStatus(a)"
             >

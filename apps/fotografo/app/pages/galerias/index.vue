@@ -117,15 +117,15 @@ async function alternarStatus(g: GaleriaResumo) {
     <!-- cabeçalho -->
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 class="text-2xl font-semibold tracking-tight">Galerias</h1>
+        <h1 class="text-2xl font-extrabold uppercase tracking-tight">Galerias</h1>
         <p class="text-sm text-muted">
-          Suas galerias publicadas na vitrine. Publique e edite fotos pelo FotoRAW desktop.
+          Suas galerias publicadas na vitrine. Publique e edite fotos pelo SeuPercurso Clik desktop.
         </p>
       </div>
 
       <NuxtLink
         to="/dispositivos"
-        class="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-wine hover:text-wine-tint"
+        class="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-marca hover:text-marca-tint"
       >
         <svg
           viewBox="0 0 24 24"
@@ -175,7 +175,7 @@ async function alternarStatus(g: GaleriaResumo) {
           class="rounded-md px-3 py-1 text-xs font-medium transition-colors"
           :class="
             statusFiltro === 'TODAS'
-              ? 'bg-wine text-white shadow-sm'
+              ? 'bg-marca text-sobre-marca shadow-sm'
               : 'text-muted hover:text-text'
           "
           @click="statusFiltro = 'TODAS'"
@@ -187,7 +187,7 @@ async function alternarStatus(g: GaleriaResumo) {
           class="rounded-md px-3 py-1 text-xs font-medium transition-colors"
           :class="
             statusFiltro === 'PUBLICADA'
-              ? 'bg-wine text-white shadow-sm'
+              ? 'bg-marca text-sobre-marca shadow-sm'
               : 'text-muted hover:text-text'
           "
           @click="statusFiltro = 'PUBLICADA'"
@@ -199,7 +199,7 @@ async function alternarStatus(g: GaleriaResumo) {
           class="rounded-md px-3 py-1 text-xs font-medium transition-colors"
           :class="
             statusFiltro === 'PAUSADA'
-              ? 'bg-wine text-white shadow-sm'
+              ? 'bg-marca text-sobre-marca shadow-sm'
               : 'text-muted hover:text-text'
           "
           @click="statusFiltro = 'PAUSADA'"
@@ -211,7 +211,7 @@ async function alternarStatus(g: GaleriaResumo) {
           class="rounded-md px-3 py-1 text-xs font-medium transition-colors"
           :class="
             statusFiltro === 'ENCERRADA'
-              ? 'bg-wine text-white shadow-sm'
+              ? 'bg-marca text-sobre-marca shadow-sm'
               : 'text-muted hover:text-text'
           "
           @click="statusFiltro = 'ENCERRADA'"
@@ -226,7 +226,7 @@ async function alternarStatus(g: GaleriaResumo) {
           v-model="busca"
           type="text"
           placeholder="Buscar galeria..."
-          class="w-full rounded-lg border border-border bg-surface py-1.5 pl-8 pr-3 text-xs text-text placeholder-muted focus:border-wine focus:outline-none"
+          class="w-full rounded-lg border border-border bg-surface py-1.5 pl-8 pr-3 text-xs text-text placeholder-muted focus:border-marca focus:outline-none"
         />
         <svg
           viewBox="0 0 24 24"
@@ -274,13 +274,13 @@ async function alternarStatus(g: GaleriaResumo) {
         {{
           busca
             ? 'Tente buscar por outro termo ou limpe os filtros.'
-            : 'Abra o FotoRAW no computador, abra um ensaio ou evento e clique em "Publicar na Vitrine" para sincronizar suas fotos com a web.'
+            : 'Abra o SeuPercurso Clik no computador, abra um ensaio ou evento e clique em "Publicar na Vitrine" para sincronizar suas fotos com a web.'
         }}
       </p>
       <NuxtLink
         v-if="!busca"
         to="/dispositivos"
-        class="mt-2 text-sm font-medium text-wine-tint hover:underline"
+        class="mt-2 text-sm font-medium text-link hover:underline"
       >
         Como conectar seu computador →
       </NuxtLink>
@@ -291,7 +291,7 @@ async function alternarStatus(g: GaleriaResumo) {
       <div
         v-for="g in galerias"
         :key="g.id"
-        class="card group flex flex-col overflow-hidden transition-all duration-200 hover:border-wine/40"
+        class="card group flex flex-col overflow-hidden transition-all duration-200 hover:border-marca/40"
       >
         <!-- capa da galeria -->
         <div class="relative aspect-video w-full overflow-hidden bg-surface-2">
@@ -319,13 +319,13 @@ async function alternarStatus(g: GaleriaResumo) {
 
           <!-- badges no topo da capa -->
           <div class="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
-            <UiEtiqueta :cor="corStatus[g.status]">
+            <UiEtiqueta class="etiqueta-foto" :cor="corStatus[g.status]">
               {{ rotuloStatus[g.status] }}
             </UiEtiqueta>
-            <UiEtiqueta cor="bg-bg/80 text-text backdrop-blur-xs">
+            <UiEtiqueta cor="bg-white/90 text-text backdrop-blur-xs">
               {{ rotuloModalidade[g.modalidade] }}
             </UiEtiqueta>
-            <UiEtiqueta v-if="g.visibilidade === 'PRIVADA'" cor="bg-wine/80 text-white backdrop-blur-xs">
+            <UiEtiqueta v-if="g.visibilidade === 'PRIVADA'" cor="bg-marca text-sobre-marca backdrop-blur-xs">
               Privada
             </UiEtiqueta>
           </div>
@@ -335,7 +335,7 @@ async function alternarStatus(g: GaleriaResumo) {
         <div class="flex flex-1 flex-col p-4">
           <div class="min-w-0 flex-1">
             <h3 class="truncate text-base font-semibold tracking-tight text-text">
-              <NuxtLink :to="`/galerias/${g.id}`" class="hover:text-wine-tint">
+              <NuxtLink :to="`/galerias/${g.id}`" class="hover:text-marca-tint">
                 {{ g.titulo }}
               </NuxtLink>
             </h3>
@@ -364,7 +364,7 @@ async function alternarStatus(g: GaleriaResumo) {
               <button
                 type="button"
                 title="Abrir QR Code"
-                class="rounded-md border border-border p-1.5 text-muted transition-colors hover:border-wine hover:text-wine-tint"
+                class="rounded-md border border-border p-1.5 text-muted transition-colors hover:border-marca hover:text-marca-tint"
                 @click="galeriaModalQr = g"
               >
                 <svg
@@ -385,7 +385,7 @@ async function alternarStatus(g: GaleriaResumo) {
               <button
                 type="button"
                 title="Copiar link da vitrine"
-                class="rounded-md border border-border p-1.5 text-muted transition-colors hover:border-wine hover:text-wine-tint"
+                class="rounded-md border border-border p-1.5 text-muted transition-colors hover:border-marca hover:text-marca-tint"
                 @click="copiarLink(g)"
               >
                 <svg
@@ -407,7 +407,7 @@ async function alternarStatus(g: GaleriaResumo) {
                 v-if="g.status !== 'ENCERRADA'"
                 type="button"
                 :title="g.status === 'PUBLICADA' ? 'Pausar vendas' : 'Retomar vendas'"
-                class="rounded-md border border-border p-1.5 text-muted transition-colors hover:border-wine hover:text-wine-tint"
+                class="rounded-md border border-border p-1.5 text-muted transition-colors hover:border-marca hover:text-marca-tint"
                 :disabled="alterandoStatusId === g.id"
                 @click="alternarStatus(g)"
               >
@@ -441,7 +441,7 @@ async function alternarStatus(g: GaleriaResumo) {
 
             <NuxtLink
               :to="`/galerias/${g.id}`"
-              class="inline-flex items-center text-xs font-medium text-wine-tint hover:underline"
+              class="inline-flex items-center text-xs font-medium text-link hover:underline"
             >
               Ver detalhes →
             </NuxtLink>

@@ -15,7 +15,7 @@ const base = 'card block p-4 transition-colors';
   <NuxtLink
     v-if="to"
     :to="to"
-    :class="[base, 'hover:border-wine/50', { 'border-warning/40': alerta }]"
+    :class="[base, 'hover:border-marca/50', { 'border-warning/40': alerta }]"
   >
     <p class="rotulo">{{ rotulo }}</p>
     <p class="text-2xl font-semibold tabular-nums" :class="{ 'text-warning': alerta }">

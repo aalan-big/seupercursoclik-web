@@ -150,7 +150,7 @@ const medidores = computed<Medidor[]>(() => {
     },
   ];
 });
-const corBarra = (pct: number) => (pct >= 90 ? 'bg-danger' : pct >= 70 ? 'bg-warning' : 'bg-wine');
+const corBarra = (pct: number) => (pct >= 90 ? 'bg-danger' : pct >= 70 ? 'bg-warning' : 'bg-marca');
 
 const iconeEvento: Record<string, string> = {
   conta: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20a8 8 0 0 1 16 0',
@@ -197,14 +197,14 @@ const relativo = (iso: string) => {
         role="dialog"
         aria-modal="true"
         :aria-label="resumo?.conta.nome ?? 'Fotógrafo'"
-        class="fixed inset-y-0 right-0 z-50 flex w-full max-w-xl flex-col border-l border-border bg-surface shadow-2xl shadow-black/60"
+        class="fixed inset-y-0 right-0 z-50 flex w-full max-w-xl flex-col border-l border-border bg-surface shadow-2xl shadow-slate-900/10"
       >
         <!-- topo -->
         <header class="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
           <div class="min-w-0">
             <template v-if="resumo">
               <div class="flex flex-wrap items-center gap-2">
-                <h2 class="truncate text-lg font-semibold">{{ resumo.conta.nome }}</h2>
+                <h2 class="truncate text-lg font-bold">{{ resumo.conta.nome }}</h2>
                 <UiEtiqueta :cor="corStatus[resumo.conta.status]">{{
                   rotuloStatus[resumo.conta.status]
                 }}</UiEtiqueta>
@@ -367,7 +367,7 @@ const relativo = (iso: string) => {
               <a
                 :href="`${webUrl}/@${resumo.conta.slug}`"
                 target="_blank"
-                class="inline-flex items-center rounded-lg border border-border px-3 py-2 text-sm text-muted hover:border-wine hover:text-wine-tint"
+                class="inline-flex items-center rounded-lg border border-border px-3 py-2 text-sm text-muted hover:border-marca hover:text-marca-tint"
                 >Ver vitrine ↗</a
               >
             </section>
@@ -402,7 +402,7 @@ const relativo = (iso: string) => {
                   <span
                     class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full"
                     :class="
-                      e.tipo === 'admin' ? 'bg-wine-dim text-wine-tint' : 'bg-surface-2 text-muted'
+                      e.tipo === 'admin' ? 'bg-marca-dim text-marca-tint' : 'bg-surface-2 text-muted'
                     "
                   >
                     <svg

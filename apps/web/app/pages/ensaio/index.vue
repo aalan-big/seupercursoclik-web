@@ -46,14 +46,14 @@ const beneficios = [
 </script>
 
 <template>
-  <div class="relative min-h-dvh overflow-hidden">
-    <div class="absolute inset-0 bg-[url(/imagens/fundo-login.jpg)] bg-cover bg-center" />
-    <div class="absolute inset-0 bg-linear-to-r from-bg/95 via-bg/80 to-bg/60" />
+  <div data-tema="escuro" class="relative min-h-dvh overflow-hidden">
+    <div class="absolute inset-0 bg-[url(/imagens/fundo-camera.jpg)] bg-cover bg-center" />
+    <div class="degrade-marca absolute inset-0" />
 
     <div class="relative mx-auto flex min-h-dvh max-w-6xl flex-col px-6 py-8">
       <header class="flex items-center justify-between">
         <NuxtLink to="/" class="flex items-center">
-          <UiLogo variante="wordmark" />
+          <UiLogo clara class="h-9" />
         </NuxtLink>
         <NuxtLink to="/" class="text-sm text-muted transition-colors hover:text-text">
           ← Voltar pro início
@@ -63,8 +63,8 @@ const beneficios = [
       <div class="grid flex-1 items-center gap-12 py-12 md:grid-cols-[1.1fr_1fr] md:gap-16">
         <!-- lado esquerdo: contexto -->
         <div class="max-w-lg">
-          <p class="text-sm font-medium uppercase tracking-[0.2em] text-wine-tint">Seu ensaio</p>
-          <h1 class="mt-3 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+          <p class="text-sm font-medium uppercase tracking-[0.2em] text-marca-tint">Seu ensaio</p>
+          <h1 class="mt-3 text-4xl font-extrabold uppercase leading-tight tracking-tight md:text-5xl">
             Suas fotos estão prontas pra você escolher.
           </h1>
           <p class="mt-5 text-lg leading-relaxed text-muted">
@@ -74,7 +74,7 @@ const beneficios = [
 
           <ul class="mt-10 space-y-5">
             <li v-for="([titulo, texto], i) in beneficios" :key="titulo" class="flex gap-4">
-              <UiPastilha cor="wine" class="size-9 shrink-0">
+              <UiPastilha cor="marca" class="size-9 shrink-0">
                 <span class="text-sm font-bold">{{ i + 1 }}</span>
               </UiPastilha>
               <div>
@@ -92,7 +92,7 @@ const beneficios = [
           @submit.prevent="entrar"
         >
           <div>
-            <h2 class="text-xl font-semibold">Acessar minha galeria</h2>
+            <h2 class="text-xl font-bold">Acessar minha galeria</h2>
             <p class="mt-1 text-sm text-muted">Digite o código que veio na mensagem.</p>
           </div>
 
@@ -110,7 +110,7 @@ const beneficios = [
               spellcheck="false"
               required
               placeholder="LUZ-4821"
-              class="h-14 w-full rounded-lg border border-border bg-bg px-4 text-center text-2xl font-bold uppercase tracking-[0.25em] outline-none placeholder:text-muted/40 focus:border-wine focus:ring-2 focus:ring-wine-dim"
+              class="h-14 w-full rounded-lg border border-border bg-surface px-4 text-center text-2xl font-bold uppercase tracking-[0.25em] outline-none placeholder:text-muted/40 focus:border-marca focus:ring-2 focus:ring-marca-dim"
             />
           </label>
 
@@ -119,7 +119,7 @@ const beneficios = [
               class="mb-2 flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-muted"
             >
               Senha
-              <span class="font-normal normal-case tracking-normal text-muted/70">
+              <span class="font-normal normal-case tracking-normal text-muted">
                 se o fotógrafo definiu
               </span>
             </span>
@@ -129,7 +129,7 @@ const beneficios = [
               name="senha-ensaio"
               autocomplete="new-password"
               placeholder="••••••"
-              class="h-12 w-full rounded-lg border border-border bg-bg px-4 outline-none placeholder:text-muted/50 focus:border-wine focus:ring-2 focus:ring-wine-dim"
+              class="h-12 w-full rounded-lg border border-border bg-surface px-4 outline-none placeholder:text-muted/50 focus:border-marca focus:ring-2 focus:ring-marca-dim"
             />
           </label>
 
@@ -139,7 +139,7 @@ const beneficios = [
             {{ entrando ? 'Abrindo…' : 'Abrir minha galeria' }}
           </UiBotao>
 
-          <p class="text-center text-xs leading-relaxed text-muted/80">
+          <p class="text-center text-xs leading-relaxed text-muted">
             Não achou o código? Está na mensagem do fotógrafo, junto com o link. A galeria é privada
             e só ele pode reenviar.
           </p>

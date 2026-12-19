@@ -14,8 +14,8 @@ const voltar = () => clearError({ redirect: '/' });
 <template>
   <NuxtLayout>
     <div class="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-6 py-16 text-center">
-      <p class="text-7xl font-bold tracking-tight text-wine-tint">{{ error.statusCode }}</p>
-      <h1 class="mt-4 text-2xl font-semibold">
+      <p class="text-7xl font-bold tracking-tight text-marca-tint">{{ error.statusCode }}</p>
+      <h1 class="mt-4 text-2xl font-extrabold tracking-tight uppercase">
         {{ naoEncontrada ? 'Não achamos essa página' : 'Algo deu errado por aqui' }}
       </h1>
       <p class="mt-2 text-muted">

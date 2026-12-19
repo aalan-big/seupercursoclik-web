@@ -31,32 +31,32 @@ const instagram = computed(() => {
 
 useSeoMeta({
   title: () => perfil.value?.nome ?? 'Fotógrafo',
-  description: () => perfil.value?.bio || `Galerias de ${perfil.value?.nome ?? 'fotógrafo'} no FotoRAW.`,
+  description: () => perfil.value?.bio || `Galerias de ${perfil.value?.nome ?? 'fotógrafo'} no SeuPercurso Clik.`,
   ogImage: () => perfil.value?.capaUrl ?? perfil.value?.galerias[0]?.capaUrl ?? undefined,
 });
 </script>
 
 <template>
   <div v-if="perfil" class="pb-20">
-    <section class="relative overflow-hidden border-b border-border">
+    <section data-tema="escuro" class="relative overflow-hidden bg-bg">
       <img
         v-if="perfil.capaUrl ?? perfil.galerias[0]?.capaUrl"
         :src="(perfil.capaUrl ?? perfil.galerias[0]?.capaUrl)!"
         alt=""
         aria-hidden="true"
-        class="absolute inset-0 size-full scale-110 object-cover opacity-25 blur-2xl"
+        class="absolute inset-0 size-full scale-110 object-cover opacity-60 blur-2xl"
       />
-      <div class="absolute inset-0 bg-linear-to-b from-bg/40 to-bg" />
+      <div class="degrade-marca absolute inset-0 opacity-80" />
       <div class="relative mx-auto flex max-w-6xl flex-col items-start gap-6 px-6 py-14 md:flex-row md:items-center">
         <img v-if="perfil.logoUrl" :src="perfil.logoUrl" alt="" class="size-20 rounded-full border border-border object-cover" />
         <span
           v-else
-          class="flex size-20 items-center justify-center rounded-full bg-wine-dim text-2xl font-bold text-wine-tint"
+          class="flex size-20 items-center justify-center rounded-full bg-marca-dim text-2xl font-bold text-marca-tint"
         >
           {{ iniciais(perfil.nome) }}
         </span>
         <div class="min-w-0">
-          <h1 class="text-3xl font-bold tracking-tight md:text-4xl">{{ perfil.nome }}</h1>
+          <h1 class="text-3xl font-extrabold tracking-tight md:text-4xl">{{ perfil.nome }}</h1>
           <p class="mt-1 text-sm text-muted">
             @{{ perfil.slug }}<template v-if="local"> · {{ local }}</template>
           </p>
@@ -71,7 +71,7 @@ useSeoMeta({
     </section>
 
     <div class="mx-auto max-w-6xl px-6 pt-10">
-      <h2 class="text-xl font-semibold">Galerias</h2>
+      <h2 class="text-xl font-bold">Galerias</h2>
       <div v-if="perfil.galerias.length" class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         <GaleriaCartao v-for="g in perfil.galerias" :key="g.id" :galeria="g" />
       </div>

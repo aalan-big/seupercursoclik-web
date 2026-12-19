@@ -138,7 +138,7 @@ async function emitir() {
   <div class="mx-auto max-w-3xl space-y-5">
     <NuxtLink to="/licencas" class="text-sm text-muted hover:text-text">← Licenças</NuxtLink>
     <div>
-      <h1 class="text-2xl font-semibold">Emitir licença</h1>
+      <h1 class="text-2xl font-extrabold tracking-tight uppercase">Emitir licença</h1>
       <p class="text-sm text-muted">
         A licença ativa da conta (se houver) é revogada e substituída por esta.
       </p>
@@ -182,7 +182,7 @@ async function emitir() {
           </div>
           <button
             type="button"
-            class="text-xs text-wine-tint hover:underline"
+            class="text-xs text-link hover:underline"
             @click="conta = null"
           >
             trocar
@@ -252,7 +252,7 @@ async function emitir() {
                 v-for="d in [30, 90, 180, 365]"
                 :key="d"
                 type="button"
-                class="rounded-md border border-border px-2 py-0.5 text-muted hover:border-wine hover:text-wine-tint"
+                class="rounded-md border border-border px-2 py-0.5 text-muted hover:border-marca hover:text-marca-tint"
                 @click="atalho(d)"
               >
                 +{{ d }} dias
@@ -285,7 +285,7 @@ async function emitir() {
           >
             <input
               type="checkbox"
-              class="size-4 accent-wine"
+              class="size-4 accent-marca"
               :checked="flagAtual(k)"
               @change="ajustes[k] = ($event.target as HTMLInputElement).checked"
             />

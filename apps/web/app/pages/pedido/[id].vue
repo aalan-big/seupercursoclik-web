@@ -149,8 +149,8 @@ function aoVoltar() {
   <div class="mx-auto max-w-3xl px-6 py-12">
     <NuxtLink :to="voltaGaleria" class="text-sm text-muted hover:text-text">← {{ p.galeria.titulo }}</NuxtLink>
     <div class="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-      <h1 class="text-3xl font-bold tracking-tight">Pedido #{{ p.numero }}</h1>
-      <span class="text-lg font-semibold tabular-nums text-wine-tint">{{ formatarCentavos(p.totalCentavos) }}</span>
+      <h1 class="text-3xl font-extrabold uppercase tracking-tight">Pedido #{{ p.numero }}</h1>
+      <span class="text-lg font-semibold tabular-nums text-marca-tint">{{ formatarCentavos(p.totalCentavos) }}</span>
     </div>
     <p class="mt-1 text-sm text-muted">
       {{ p.itens.length }} {{ p.itens.length === 1 ? 'foto' : 'fotos' }} de {{ p.galeria.fotografo }}
@@ -171,7 +171,7 @@ function aoVoltar() {
       </div>
       <p class="mt-4 text-sm text-muted">
         Pode baixar sempre que quiser. Todas as suas compras ficam em
-        <NuxtLink to="/minhas-fotos" class="text-wine-tint underline-offset-4 hover:underline">Minhas fotos</NuxtLink>
+        <NuxtLink to="/minhas-fotos" class="text-link underline-offset-4 hover:underline">Minhas fotos</NuxtLink>
         — é só entrar com este e-mail.
       </p>
       <p v-if="ios" class="mt-2 text-sm text-muted">
@@ -210,7 +210,7 @@ function aoVoltar() {
         <button
           type="button"
           class="h-11 flex-1 rounded-lg border text-sm font-semibold transition-colors"
-          :class="metodo === 'pix' ? 'border-wine bg-wine-dim text-text' : 'border-border text-muted hover:text-text'"
+          :class="metodo === 'pix' ? 'border-marca bg-marca-dim text-text' : 'border-border text-muted hover:text-text'"
           @click="escolherPix"
         >
           Pix
@@ -218,7 +218,7 @@ function aoVoltar() {
         <button
           type="button"
           class="h-11 flex-1 rounded-lg border text-sm font-semibold transition-colors"
-          :class="metodo === 'cartao' ? 'border-wine bg-wine-dim text-text' : 'border-border text-muted hover:text-text'"
+          :class="metodo === 'cartao' ? 'border-marca bg-marca-dim text-text' : 'border-border text-muted hover:text-text'"
           @click="abrirCartao"
         >
           Cartão de crédito
@@ -239,14 +239,14 @@ function aoVoltar() {
           />
           <p class="mt-4 text-sm text-muted">ou use o Pix copia e cola:</p>
           <div class="mt-2 flex gap-2">
-            <input :value="p.pix.copiaCola ?? ''" readonly class="h-11 min-w-0 flex-1 rounded-lg border border-border bg-bg px-3 text-xs text-muted" />
+            <input :value="p.pix.copiaCola ?? ''" readonly class="h-11 min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 text-xs text-muted" />
             <UiBotao variante="secundaria" class="h-11" @click="copiarPix">{{ copiado ? 'Copiado!' : 'Copiar' }}</UiBotao>
           </div>
           <p class="mt-5 flex items-center justify-center gap-2 text-sm text-muted">
             <span class="size-2 animate-pulse rounded-full bg-warning" />
             Aguardando o pagamento · expira em <span class="tabular-nums">{{ restante }}</span>
           </p>
-          <p class="mt-1 text-xs text-muted/80">Esta página atualiza sozinha quando o pagamento cair.</p>
+          <p class="mt-1 text-xs text-muted">Esta página atualiza sozinha quando o pagamento cair.</p>
         </template>
         <template v-else>
           <p class="text-sm text-muted">Na hora, aprovação automática. O QR Code vale por 30 minutos.</p>
@@ -261,8 +261,8 @@ function aoVoltar() {
         <div id="cartao-mp" />
       </div>
 
-      <p class="mt-6 text-center text-xs text-muted/80">
-        Pagamento processado pelo Mercado Pago. O FotoRAW não vê nem guarda os dados do seu cartão.
+      <p class="mt-6 text-center text-xs text-muted">
+        Pagamento processado pelo Mercado Pago. O SeuPercurso Clik não vê nem guarda os dados do seu cartão.
       </p>
     </section>
 

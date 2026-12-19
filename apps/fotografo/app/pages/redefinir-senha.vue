@@ -36,7 +36,7 @@ async function enviar() {
 <template>
   <div class="card mt-6 space-y-4 p-6">
     <div>
-      <h1 class="text-lg font-semibold">Escolher nova senha</h1>
+      <h1 class="text-lg font-extrabold tracking-tight uppercase">Escolher nova senha</h1>
       <p class="mt-0.5 text-sm text-muted">Todas as sessões e o desktop vão pedir login de novo.</p>
     </div>
 

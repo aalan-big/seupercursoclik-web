@@ -4,7 +4,7 @@ self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
 
 self.addEventListener('push', (event) => {
-  let dados = { title: 'FotoRAW', body: 'Novidade no FotoRAW', url: '/' };
+  let dados = { title: 'SeuPercurso Clik', body: 'Novidade no SeuPercurso Clik', url: '/' };
   try {
     if (event.data) dados = { ...dados, ...event.data.json() };
   } catch {

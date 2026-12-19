@@ -68,7 +68,7 @@ function navegar(direcao: -1 | 1) {
   <div class="mx-auto max-w-6xl space-y-4">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-semibold">Fotógrafos</h1>
+        <h1 class="text-2xl font-extrabold tracking-tight uppercase">Fotógrafos</h1>
         <p class="text-sm text-muted">{{ lista?.total ?? 0 }} contas</p>
       </div>
       <UiBotao to="/licencas/emitir" variante="secundaria">Emitir licença</UiBotao>
@@ -119,13 +119,13 @@ function navegar(direcao: -1 | 1) {
         v-for="c in lista?.itens"
         :key="c.id"
         class="cursor-pointer hover:bg-surface-2/60"
-        :class="{ 'bg-wine-dim/40': contaAberta === c.id }"
+        :class="{ 'bg-marca-dim/40': contaAberta === c.id }"
         @click="contaAberta = c.id"
       >
         <td class="px-4 py-2.5">
           <NuxtLink
             :to="`/fotografos/${c.id}`"
-            class="block font-medium hover:text-wine-tint"
+            class="block font-medium hover:text-marca-tint"
             title="Abrir a página completa"
             @click.stop
             >{{ c.nome }}</NuxtLink

@@ -37,8 +37,8 @@ export function layout(
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#222;max-width:540px;margin:32px auto;padding:0 16px;background:#ffffff">
-  <div style="border-bottom:2px solid #7a1f2b;padding-bottom:12px;margin-bottom:24px">
-    <span style="font-size:20px;font-weight:700;color:#7a1f2b;letter-spacing:-0.5px">FotoRAW</span>
+  <div style="border-bottom:2px solid #ff7202;padding-bottom:12px;margin-bottom:24px">
+    <span style="font-size:20px;font-weight:700;color:#0f172a;letter-spacing:-0.5px">SeuPercurso Clik</span>
   </div>
 
   <h2 style="margin:0 0 16px;font-size:20px;color:#111;line-height:1.3">${escapeHtml(titulo)}</h2>
@@ -47,18 +47,18 @@ export function layout(
   ${tabelaDetalhes}
 
   <p style="margin:28px 0">
-    <a href="${link}" style="background:#7a1f2b;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;display:inline-block;font-size:14px">
+    <a href="${link}" style="background:#ff7202;color:#0f172a;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;display:inline-block;font-size:14px">
       ${escapeHtml(rotuloBotao)}
     </a>
   </p>
 
   <p style="font-size:12px;color:#777;line-height:1.5;margin-top:28px;border-top:1px solid #eee;padding-top:16px">
     Se o botão não funcionar, copie e cole o link no navegador:<br>
-    <a href="${link}" style="color:#7a1f2b;word-break:break-all">${link}</a>
+    <a href="${link}" style="color:#2563eb;word-break:break-all">${link}</a>
   </p>
 
   <p style="font-size:11px;color:#999;margin-top:24px">
-    FotoRAW · Plataforma para fotógrafos profissionais<br>
+    SeuPercurso Clik · Plataforma para fotógrafos profissionais<br>
     Este é um e-mail transacional referente à sua assinatura.
   </p>
 </body>

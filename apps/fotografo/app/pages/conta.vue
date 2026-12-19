@@ -120,7 +120,7 @@ async function excluirConta() {
 <template>
   <div class="mx-auto max-w-3xl space-y-6">
     <div>
-      <h1 class="text-2xl font-semibold">Conta</h1>
+      <h1 class="text-2xl font-extrabold tracking-tight uppercase">Conta</h1>
       <p class="text-sm text-muted">Login, e-mail e senha. O @{{ sessao.conta?.slug }} não muda.</p>
     </div>
 

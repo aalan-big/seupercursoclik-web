@@ -1,4 +1,4 @@
-// Schema da web do FotoRAW — modelo fechado em docs/banco-de-dados.md.
+// Schema da web do SeuPercurso Clik — modelo fechado em docs/banco-de-dados.md.
 //
 // Regras:
 //  - o desktop é a fonte da verdade de clientes/agenda/financeiro/arquivos; aqui só vive

@@ -104,7 +104,7 @@ const totalAberto = computed(() =>
   <div class="mx-auto max-w-6xl space-y-5">
     <NuxtLink to="/financeiro" class="text-sm text-muted hover:text-text">← Financeiro</NuxtLink>
     <div>
-      <h1 class="text-2xl font-semibold">Repasses</h1>
+      <h1 class="text-2xl font-extrabold tracking-tight uppercase">Repasses</h1>
       <p class="text-sm text-muted">
         O que cada fotógrafo tem a receber das vendas (já descontada a comissão e as taxas). Gere o
         repasse, faça o Pix na chave dele e marque como pago.
@@ -138,7 +138,7 @@ const totalAberto = computed(() =>
             <td class="px-4 py-2.5">
               <NuxtLink
                 :to="`/fotografos/${s.conta.id}`"
-                class="font-medium hover:text-wine-tint"
+                class="font-medium hover:text-marca-tint"
                 >{{ s.conta.nome }}</NuxtLink
               >
               <span class="block text-xs text-muted">
@@ -151,7 +151,7 @@ const totalAberto = computed(() =>
                 <span class="font-mono">{{ s.chavePix }}</span>
                 <button
                   type="button"
-                  class="ml-1 text-wine-tint hover:underline"
+                  class="ml-1 text-link hover:underline"
                   @click="copiar(s.chavePix!)"
                 >
                   copiar

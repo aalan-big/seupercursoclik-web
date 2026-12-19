@@ -28,7 +28,7 @@ export function emailFotosLiberadas(dados: {
        <p>${semCusto ? 'Recebemos a sua seleção' : 'Recebemos o pagamento'} do pedido <strong>#${dados.numero}</strong>.
        Suas fotos em alta resolução, sem marca d'água, já podem ser baixadas.</p>
        <p>Você pode baixar sempre que quiser, enquanto a galeria estiver no ar. Também dá pra
-       ver todas as suas compras em <a href="${dados.areaUrl}" style="color:#7a1f2b">Minhas fotos</a>,
+       ver todas as suas compras em <a href="${dados.areaUrl}" style="color:#2563eb">Minhas fotos</a>,
        entrando com um código que chega no seu e-mail (sem senha).</p>`,
       dados.link,
       'Baixar minhas fotos',
@@ -153,7 +153,7 @@ export function emailVendaRealizada(dados: {
         { rotulo: 'Galeria', valor: dados.galeria },
         { rotulo: 'Fotos', valor: incluidas ? `${fotos} (${incluidas} do pacote)` : fotos },
         { rotulo: 'Valor da venda', valor: reais(dados.subtotalCentavos) },
-        { rotulo: 'Comissão FotoRAW', valor: reais(dados.comissaoCentavos) },
+        { rotulo: 'Comissão SeuPercurso Clik', valor: reais(dados.comissaoCentavos) },
         { rotulo: 'Taxa Mercado Pago', valor: reais(dados.taxaProvedorCentavos) },
         { rotulo: 'Você recebe', valor: reais(dados.repasseCentavos) },
       ],

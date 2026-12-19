@@ -101,13 +101,13 @@ async function finalizar() {
 }
 
 const campo =
-  'h-12 w-full rounded-lg border border-border bg-bg px-4 outline-none placeholder:text-muted/50 focus:border-wine focus:ring-2 focus:ring-wine-dim';
+  'h-12 w-full rounded-lg border border-border bg-surface px-4 outline-none placeholder:text-muted/50 focus:border-marca focus:ring-2 focus:ring-marca-dim';
 </script>
 
 <template>
   <div class="mx-auto max-w-5xl px-6 py-12">
     <NuxtLink :to="volta" class="text-sm text-muted hover:text-text">← Voltar pra galeria</NuxtLink>
-    <h1 class="mt-3 text-3xl font-bold tracking-tight">Finalizar compra</h1>
+    <h1 class="mt-3 text-3xl font-extrabold uppercase tracking-tight">Finalizar compra</h1>
 
     <div v-if="montado && !itens.length" class="card mt-8 p-10 text-center">
       <p class="font-medium">Seu carrinho está vazio</p>
@@ -118,7 +118,7 @@ const campo =
     <div v-else-if="montado" class="mt-8 grid gap-8 md:grid-cols-[1fr_340px]">
       <form class="card space-y-5 p-6 md:p-8" novalidate @submit.prevent="finalizar">
         <div>
-          <h2 class="text-lg font-semibold">Seus dados</h2>
+          <h2 class="text-lg font-bold">Seus dados</h2>
           <p class="mt-1 text-sm text-muted">As fotos chegam no seu e-mail assim que o pagamento for confirmado.</p>
         </div>
 
@@ -131,7 +131,7 @@ const campo =
             @click="mostrarEntrar = true"
           >
             <span><strong>Já comprou com a gente?</strong> <span class="text-muted">Entre pra preencher tudo sozinho.</span></span>
-            <span class="shrink-0 font-semibold text-wine-tint">Entrar</span>
+            <span class="shrink-0 font-semibold text-marca-tint">Entrar</span>
           </button>
           <CompradorEntrar v-else compacto @entrou="preencher" />
         </div>
@@ -159,7 +159,7 @@ const campo =
         </label>
         <div class="grid gap-5 sm:grid-cols-2">
           <label class="block">
-            <span class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted">WhatsApp <span class="font-normal normal-case text-muted/70">(opcional)</span></span>
+            <span class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted">WhatsApp <span class="font-normal normal-case text-muted">(opcional)</span></span>
             <input
               :value="form.whatsapp"
               :class="campo"
@@ -184,7 +184,7 @@ const campo =
         </div>
 
         <label class="flex items-start gap-3 text-sm text-muted">
-          <input v-model="form.termos" type="checkbox" class="mt-0.5 size-4 accent-wine" />
+          <input v-model="form.termos" type="checkbox" class="mt-0.5 size-4 accent-marca" />
           <span>
             Li e aceito os <NuxtLink to="/termos" target="_blank" class="text-text underline underline-offset-4">termos de compra</NuxtLink>.
             Meus dados são usados só pra este pedido e pra entrega das fotos.
@@ -197,13 +197,13 @@ const campo =
         <UiBotao type="submit" tamanho="lg" class="w-full" :disabled="enviando">
           {{ enviando ? 'Enviando…' : total === 0 ? 'Confirmar escolha' : 'Ir para o pagamento' }}
         </UiBotao>
-        <p class="text-center text-xs text-muted/80">
+        <p class="text-center text-xs text-muted">
           {{ total === 0 ? 'Sem custo: as fotos já estão no seu pacote.' : 'Pix ou cartão de crédito, pelo Mercado Pago.' }}
         </p>
       </form>
 
       <aside class="card h-fit p-6">
-        <h2 class="font-semibold">Resumo</h2>
+        <h2 class="font-bold">Resumo</h2>
         <ul class="mt-4 grid grid-cols-4 gap-2">
           <li v-for="item in itens" :key="item.fotoId" class="relative aspect-square overflow-hidden rounded-md bg-surface-2">
             <img v-if="item.url" :src="item.url" alt="" class="size-full object-cover" />
@@ -226,7 +226,7 @@ const campo =
           </div>
           <div class="flex justify-between text-base font-semibold">
             <dt>Total</dt>
-            <dd class="tabular-nums text-wine-tint">{{ formatarCentavos(total) }}</dd>
+            <dd class="tabular-nums text-marca-tint">{{ formatarCentavos(total) }}</dd>
           </div>
         </dl>
         <p class="mt-4 text-xs text-muted">Fotos em alta resolução, sem marca d'água. Link de download por 30 dias.</p>

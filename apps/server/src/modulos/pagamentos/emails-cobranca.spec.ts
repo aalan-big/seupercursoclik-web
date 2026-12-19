@@ -11,7 +11,7 @@ describe('emails-cobranca', () => {
   const dadosBase = {
     para: 'fotografo@exemplo.com',
     nome: 'Carlos Silva',
-    planoNome: 'FotoRAW PRO',
+    planoNome: 'SeuPercurso Clik PRO',
   };
 
   it('emailPagamentoConfirmado gera assunto e corpo corretos', () => {
@@ -24,7 +24,7 @@ describe('emails-cobranca', () => {
 
     expect(email.para).toBe('fotografo@exemplo.com');
     expect(email.assunto).toContain('Pagamento confirmado');
-    expect(email.assunto).toContain('FotoRAW PRO');
+    expect(email.assunto).toContain('SeuPercurso Clik PRO');
     expect(email.html).toContain('Carlos Silva');
     expect(email.html).toContain('R$ 59,90');
     expect(email.html).toContain('14/11/2026');
@@ -79,7 +79,7 @@ describe('emails-cobranca', () => {
       linkPainel: 'https://painel.fotoraw.com.br/plano',
     });
 
-    expect(noFim.assunto).toContain('Cancelamento do plano FotoRAW PRO');
+    expect(noFim.assunto).toContain('Cancelamento do plano SeuPercurso Clik PRO');
     expect(noFim.html).toContain('Ativo até 14/11/2026');
     expect(noFim.texto).toContain('válidos até 14/11/2026');
 

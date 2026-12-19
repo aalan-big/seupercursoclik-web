@@ -144,7 +144,7 @@ export class PedidosService {
       'Subtotal (R$)',
       'Taxa Cliente (R$)',
       'Total Pago (R$)',
-      'Comissão FotoRAW (R$)',
+      'Comissão SeuPercurso Clik (R$)',
       'Repasse Líquido (R$)',
       'Método de Pagamento',
     ];

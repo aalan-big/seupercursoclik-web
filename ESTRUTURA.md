@@ -1,6 +1,6 @@
 # fotoraw-web — estrutura de pastas
 
-Monorepo (pnpm workspaces) com a parte web do FotoRAW.
+Monorepo (pnpm workspaces) com a parte web do SeuPercurso Clik.
 Regra de ouro: **a web nunca processa imagem** — recebe preview (com marca) e alta já prontos do desktop.
 
 ```
@@ -12,7 +12,7 @@ fotoraw-web/
 │   └── admin/        Nuxt   — gestão da plataforma: fotógrafos, licenças, planos
 ├── packages/
 │   ├── contratos/    tipos TS compartilhados (server ⇄ web ⇄ desktop)
-│   ├── tema/         theme.css — tokens Tailwind v4 (preto/branco/vinho) usados pelo desktop e pela web
+│   ├── tema/         theme.css — tokens Tailwind v4 (paleta do SeuPercurso: azul-marinho/laranja/azul) usados pelo desktop e pela web
 │   ├── config-ts/    tsconfig base
 │   └── config-eslint/ regras de lint compartilhadas
 ├── docs/

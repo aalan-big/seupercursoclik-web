@@ -75,7 +75,7 @@ export class MercadoPagoRecusouExcecao extends DominioExcecao {
 }
 
 /**
- * HTTP cru na API do MP com o token da conta do FotoRAW (CNPJ) — é ela que recebe as
+ * HTTP cru na API do MP com o token da conta do SeuPercurso Clik (CNPJ) — é ela que recebe as
  * mensalidades. Sem token (dev/teste) `configurado` é false e quem chama segue sem MP.
  */
 @Injectable()
@@ -148,7 +148,7 @@ export class MercadoPagoCliente {
 
   /**
    * Venda de foto: o pagamento sai na conta do fotógrafo (`tokenVendedor`, do OAuth) e o
-   * MP retém `application_fee` pra conta do FotoRAW. A chave de idempotência evita
+   * MP retém `application_fee` pra conta do SeuPercurso Clik. A chave de idempotência evita
    * cobrar duas vezes num clique duplo / reenvio.
    */
   criarPagamento(tokenVendedor: string, corpo: Record<string, unknown>, idempotencia: string) {

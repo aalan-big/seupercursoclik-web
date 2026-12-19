@@ -58,7 +58,7 @@ watch(codigo, (v) => {
 });
 
 const campo =
-  'h-12 w-full rounded-lg border border-border bg-bg px-4 outline-none placeholder:text-muted/50 focus:border-wine focus:ring-2 focus:ring-wine-dim';
+  'h-12 w-full rounded-lg border border-border bg-surface px-4 outline-none placeholder:text-muted/50 focus:border-marca focus:ring-2 focus:ring-marca-dim';
 </script>
 
 <template>
@@ -83,7 +83,7 @@ const campo =
         maxlength="7"
         placeholder="000000"
         aria-label="Código de 6 dígitos"
-        class="h-14 w-full rounded-lg border border-border bg-bg px-4 text-center text-2xl font-bold tracking-[0.4em] outline-none placeholder:text-muted/40 focus:border-wine focus:ring-2 focus:ring-wine-dim"
+        class="h-14 w-full rounded-lg border border-border bg-surface px-4 text-center text-2xl font-bold tracking-[0.4em] outline-none placeholder:text-muted/40 focus:border-marca focus:ring-2 focus:ring-marca-dim"
       />
       <UiBotao type="submit" tamanho="lg" class="w-full" :disabled="enviando">{{ enviando ? 'Entrando…' : 'Entrar' }}</UiBotao>
       <button type="button" class="w-full text-sm text-muted underline-offset-4 hover:text-text hover:underline" @click="passo = 'email'">

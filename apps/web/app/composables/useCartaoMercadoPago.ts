@@ -40,7 +40,7 @@ function carregarSdk(): Promise<void> {
 
 /**
  * Card Payment Brick na vitrine. Igual ao do painel (apps/fotografo), mas com a
- * public_key do FOTÓGRAFO: o pagamento é criado na conta dele (split do FotoRAW).
+ * public_key do FOTÓGRAFO: o pagamento é criado na conta dele (split do SeuPercurso Clik).
  * Número, validade e CVV ficam no formulário do MP — chega aqui só o token.
  */
 export function useCartaoMercadoPago() {

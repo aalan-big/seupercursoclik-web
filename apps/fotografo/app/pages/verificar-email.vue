@@ -37,7 +37,7 @@ onMounted(async () => {
       <p class="text-muted">Confirmando seu e-mail…</p>
     </template>
     <template v-else-if="estado === 'ok'">
-      <h1 class="text-lg font-semibold">
+      <h1 class="text-lg font-extrabold tracking-tight uppercase">
         {{ troca ? 'Novo e-mail confirmado' : 'E-mail confirmado' }}
       </h1>
       <p class="text-sm text-muted">
@@ -52,7 +52,7 @@ onMounted(async () => {
       </UiBotao>
     </template>
     <template v-else>
-      <h1 class="text-lg font-semibold">Não deu</h1>
+      <h1 class="text-lg font-extrabold tracking-tight uppercase">Não deu</h1>
       <UiAlerta tipo="erro">{{ mensagem }}</UiAlerta>
       <p class="text-sm text-muted">Peça um link novo em Conta → "Reenviar confirmação".</p>
       <UiBotao :to="sessao.logado ? '/conta' : '/entrar'" variante="secundaria" class="w-full">

@@ -1,7 +1,7 @@
 {
   "name": "server",
   "version": "0.0.1",
-  "description": "API web do FotoRAW (NestJS)",
+  "description": "API web do SeuPercurso Clik (NestJS)",
   "author": "",
   "private": true,
   "license": "UNLICENSED",

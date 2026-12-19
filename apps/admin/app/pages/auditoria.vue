@@ -97,14 +97,14 @@ const corAtor = (a: AuditoriaItem) =>
   !a.ator
     ? 'bg-surface-2 text-muted'
     : a.ator.papel === 'ADMIN'
-      ? 'bg-wine-dim text-wine-tint'
+      ? 'bg-marca-dim text-marca-tint'
       : 'bg-info/15 text-info';
 </script>
 
 <template>
   <div class="mx-auto max-w-6xl space-y-4">
     <div>
-      <h1 class="text-2xl font-semibold">Auditoria</h1>
+      <h1 class="text-2xl font-extrabold tracking-tight uppercase">Auditoria</h1>
       <p class="text-sm text-muted">
         Tudo que mudou na plataforma: quem fez, o quê, quando e o antes/depois.
         {{ lista ? `${lista.total} registro(s) com esses filtros.` : '' }}
@@ -195,7 +195,7 @@ const corAtor = (a: AuditoriaItem) =>
             <NuxtLink
               v-if="linkDoAlvo(a)"
               :to="linkDoAlvo(a)!"
-              class="text-wine-tint hover:underline"
+              class="text-link hover:underline"
               @click.stop
             >
               {{ a.alvoConta ? a.alvoConta.nome : a.alvoTipo }}

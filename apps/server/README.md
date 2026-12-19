@@ -1,4 +1,4 @@
-# server — API web do FotoRAW (NestJS 12 + Prisma 7 + Postgres)
+# server — API web do SeuPercurso Clik (NestJS 12 + Prisma 7 + Postgres)
 
 ## Subir em dev
 

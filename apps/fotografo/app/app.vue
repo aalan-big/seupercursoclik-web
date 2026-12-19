@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useHead({ titleTemplate: (t) => (t ? `${t} · FotoRAW` : 'FotoRAW — painel do fotógrafo') });
+useHead({ titleTemplate: (t) => (t ? `${t} · SeuPercurso Clik` : 'SeuPercurso Clik — painel do fotógrafo') });
 </script>
 
 <template>

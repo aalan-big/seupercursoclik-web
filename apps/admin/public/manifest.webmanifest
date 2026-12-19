@@ -1,10 +1,10 @@
 {
-  "name": "FotoRAW Admin",
-  "short_name": "FotoRAW Admin",
+  "name": "SeuPercurso Clik Admin",
+  "short_name": "SeuPercurso Clik Admin",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0c0a0b",
-  "theme_color": "#0c0a0b",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
   "icons": [{ "src": "/icone.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }]
 }

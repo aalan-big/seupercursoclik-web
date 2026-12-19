@@ -3,8 +3,8 @@
 // são ~40 MB por download e a VPS é compartilhada. Nova versão = subir o arquivo no
 // bucket e trocar NUXT_PUBLIC_INSTALADOR_URL / NUXT_PUBLIC_INSTALADOR_VERSAO.
 useSeoMeta({
-  title: 'Baixar o FotoRAW',
-  description: 'Baixe o FotoRAW para Windows: organize, selecione e publique suas fotos direto do seu computador.',
+  title: 'Baixar o SeuPercurso Clik',
+  description: 'Baixe o SeuPercurso Clik para Windows: organize, selecione e publique suas fotos direto do seu computador.',
 });
 const { instaladorUrl, instaladorVersao, fotografoUrl } = useRuntimeConfig().public;
 
@@ -27,8 +27,8 @@ const passos = [
 
 <template>
   <div class="mx-auto max-w-3xl px-6 py-16">
-    <p class="text-sm font-medium uppercase tracking-[0.2em] text-wine-tint">Para fotógrafos</p>
-    <h1 class="mt-3 text-3xl font-bold tracking-tight md:text-4xl">Baixe o FotoRAW</h1>
+    <p class="text-sm font-medium uppercase tracking-[0.2em] text-marca-tint">Para fotógrafos</p>
+    <h1 class="mt-3 text-3xl font-extrabold uppercase tracking-tight md:text-4xl">Baixe o SeuPercurso Clik</h1>
     <p class="mt-4 text-lg leading-relaxed text-muted">
       O sistema roda no seu computador: você organiza, seleciona e publica as fotos na vitrine sem
       subir os originais para a nuvem.
@@ -36,7 +36,7 @@ const passos = [
 
     <div class="card mt-10 flex flex-col items-start gap-5 p-7 md:flex-row md:items-center md:justify-between">
       <div>
-        <p class="text-lg font-semibold">FotoRAW para Windows</p>
+        <p class="text-lg font-semibold">SeuPercurso Clik para Windows</p>
         <p class="mt-1 text-sm text-muted">Versão {{ instaladorVersao }} · Windows 10 ou 11 (64 bits)</p>
       </div>
       <UiBotao :to="instaladorUrl" tamanho="lg" class="shrink-0">
@@ -46,13 +46,17 @@ const passos = [
         Baixar para Windows
       </UiBotao>
     </div>
-    <p class="mt-3 text-sm text-muted">Versão para Mac em breve.</p>
+    <!-- tirar quando sair o primeiro instalador já com o nome novo -->
+    <p class="mt-3 text-sm text-muted">
+      O SeuPercurso Clik se chamava FotoRAW: esta versão do programa ainda aparece com o nome antigo no seu computador.
+    </p>
+    <p class="mt-1 text-sm text-muted">Versão para Mac em breve.</p>
 
-    <h2 class="mt-14 text-lg font-semibold">Como instalar</h2>
+    <h2 class="mt-14 text-lg font-bold">Como instalar</h2>
     <ol class="mt-4 space-y-5">
       <li v-for="(p, i) in passos" :key="p.titulo" class="flex gap-4">
         <span
-          class="flex size-8 shrink-0 items-center justify-center rounded-full bg-wine-dim text-sm font-semibold text-wine-tint"
+          class="flex size-8 shrink-0 items-center justify-center rounded-full bg-marca-dim text-sm font-semibold text-marca-tint"
         >
           {{ i + 1 }}
         </span>

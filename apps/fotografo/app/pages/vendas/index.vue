@@ -167,7 +167,7 @@ async function exportarCsv() {
     <!-- cabeçalho -->
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 class="text-2xl font-semibold tracking-tight">Vendas</h1>
+        <h1 class="text-2xl font-extrabold uppercase tracking-tight">Vendas</h1>
         <p class="text-sm text-muted">
           Acompanhe todos os pedidos realizados na vitrine, compradores e valores a repassar.
         </p>
@@ -237,7 +237,7 @@ async function exportarCsv() {
             class="rounded-md px-3 py-1 text-xs font-medium transition-colors"
             :class="
               statusFiltro === 'TODOS'
-                ? 'bg-wine text-white shadow-sm'
+                ? 'bg-marca text-sobre-marca shadow-sm'
                 : 'text-muted hover:text-text'
             "
             @click="statusFiltro = 'TODOS'"
@@ -249,7 +249,7 @@ async function exportarCsv() {
             class="rounded-md px-3 py-1 text-xs font-medium transition-colors"
             :class="
               statusFiltro === 'PAGO'
-                ? 'bg-wine text-white shadow-sm'
+                ? 'bg-marca text-sobre-marca shadow-sm'
                 : 'text-muted hover:text-text'
             "
             @click="statusFiltro = 'PAGO'"
@@ -261,7 +261,7 @@ async function exportarCsv() {
             class="rounded-md px-3 py-1 text-xs font-medium transition-colors"
             :class="
               statusFiltro === 'AGUARDANDO_PAGAMENTO'
-                ? 'bg-wine text-white shadow-sm'
+                ? 'bg-marca text-sobre-marca shadow-sm'
                 : 'text-muted hover:text-text'
             "
             @click="statusFiltro = 'AGUARDANDO_PAGAMENTO'"
@@ -273,7 +273,7 @@ async function exportarCsv() {
             class="rounded-md px-3 py-1 text-xs font-medium transition-colors"
             :class="
               statusFiltro === 'CANCELADO'
-                ? 'bg-wine text-white shadow-sm'
+                ? 'bg-marca text-sobre-marca shadow-sm'
                 : 'text-muted hover:text-text'
             "
             @click="statusFiltro = 'CANCELADO'"
@@ -296,7 +296,7 @@ async function exportarCsv() {
             class="rounded-md px-2.5 py-1 font-medium transition-colors"
             :class="
               periodoFiltro === p.id
-                ? 'border border-wine/40 bg-wine-dim text-wine-tint'
+                ? 'border border-marca/40 bg-marca-dim text-marca-tint'
                 : 'text-muted hover:text-text'
             "
             @click="periodoFiltro = (p.id as any)"
@@ -311,7 +311,7 @@ async function exportarCsv() {
         <div class="w-full sm:w-64">
           <select
             v-model="galeriaFiltro"
-            class="w-full rounded-lg border border-border bg-surface py-1.5 pl-3 pr-8 text-xs text-text focus:border-wine focus:outline-none"
+            class="w-full rounded-lg border border-border bg-surface py-1.5 pl-3 pr-8 text-xs text-text focus:border-marca focus:outline-none"
           >
             <option value="">Todas as galerias</option>
             <option v-for="g in galerias" :key="g.id" :value="g.id">
@@ -326,7 +326,7 @@ async function exportarCsv() {
             v-model="busca"
             type="text"
             placeholder="Buscar por #pedido, comprador..."
-            class="w-full rounded-lg border border-border bg-surface py-1.5 pl-8 pr-3 text-xs text-text placeholder-muted focus:border-wine focus:outline-none"
+            class="w-full rounded-lg border border-border bg-surface py-1.5 pl-8 pr-3 text-xs text-text placeholder-muted focus:border-marca focus:outline-none"
           />
           <svg
             viewBox="0 0 24 24"
@@ -376,7 +376,7 @@ async function exportarCsv() {
             : 'Quando clientes comprarem fotos nas suas galerias da vitrine, os pedidos e repasses aparecerão aqui.'
         }}
       </p>
-      <NuxtLink to="/galerias" class="mt-2 text-sm font-medium text-wine-tint hover:underline">
+      <NuxtLink to="/galerias" class="mt-2 text-sm font-medium text-link hover:underline">
         Ver galerias no ar →
       </NuxtLink>
     </div>
@@ -406,7 +406,7 @@ async function exportarCsv() {
               class="transition-colors hover:bg-surface-2/40"
             >
               <td class="px-4 py-3.5 font-mono font-medium text-text">
-                <NuxtLink :to="`/vendas/${p.numero}`" class="hover:text-wine-tint">
+                <NuxtLink :to="`/vendas/${p.numero}`" class="hover:text-marca-tint">
                   #{{ p.numero }}
                 </NuxtLink>
               </td>
@@ -443,7 +443,7 @@ async function exportarCsv() {
               <td class="px-4 py-3.5 text-right whitespace-nowrap">
                 <NuxtLink
                   :to="`/vendas/${p.numero}`"
-                  class="text-xs font-medium text-wine-tint hover:underline"
+                  class="text-xs font-medium text-link hover:underline"
                 >
                   Detalhes →
                 </NuxtLink>

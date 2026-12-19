@@ -27,7 +27,7 @@ if (!values.email) {
 }
 
 const apiKey = process.env.RESEND_API_KEY;
-const remetente = process.env.EMAIL_REMETENTE || 'FotoRAW <nao-responda@fotoraw.com.br>';
+const remetente = process.env.EMAIL_REMETENTE || 'SeuPercurso Clik <nao-responda@fotoraw.com.br>';
 const painelUrl = process.env.FOTOGRAFO_URL || 'https://painel.fotoraw.com.br';
 
 console.log(`\n📧 Disparando e-mails de teste para: ${values.email}`);
@@ -68,7 +68,7 @@ if (tipo === 'todos' || tipo === 'pago') {
     emailPagamentoConfirmado({
       para: destino,
       nome,
-      planoNome: 'FotoRAW PRO',
+      planoNome: 'SeuPercurso Clik PRO',
       valorFormatado: 'R$ 59,90',
       validaAteFormatado: '14/11/2026',
       linkPainel: `${painelUrl}/plano`,
@@ -81,7 +81,7 @@ if (tipo === 'todos' || tipo === 'recusado') {
     emailCartaoRecusado({
       para: destino,
       nome,
-      planoNome: 'FotoRAW PRO',
+      planoNome: 'SeuPercurso Clik PRO',
       valorFormatado: 'R$ 59,90',
       linkTrocarCartao: `${painelUrl}/plano`,
     }),
@@ -93,7 +93,7 @@ if (tipo === 'todos' || tipo === '3dias') {
     emailPlanoPreVencimento({
       para: destino,
       nome,
-      planoNome: 'FotoRAW PRO',
+      planoNome: 'SeuPercurso Clik PRO',
       dias: 3,
       venceEmFormatado: '17/10/2026',
       linkPainel: `${painelUrl}/plano`,
@@ -106,7 +106,7 @@ if (tipo === 'todos' || tipo === 'vencido') {
     emailPlanoVencido({
       para: destino,
       nome,
-      planoNome: 'FotoRAW PRO',
+      planoNome: 'SeuPercurso Clik PRO',
       linkRenovar: `${painelUrl}/plano`,
     }),
   );
@@ -117,7 +117,7 @@ if (tipo === 'todos' || tipo === 'cancelado') {
     emailPlanoCancelado({
       para: destino,
       nome,
-      planoNome: 'FotoRAW PRO',
+      planoNome: 'SeuPercurso Clik PRO',
       terminaEmFormatado: '14/11/2026',
       noFimDoPeriodo: true,
       linkPainel: `${painelUrl}/plano`,

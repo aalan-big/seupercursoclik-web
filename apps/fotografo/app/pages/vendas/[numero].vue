@@ -91,7 +91,7 @@ const linkWhatsApp = computed(() => {
   const fone = pedido.value.comprador.whatsapp.replace(/\D/g, '');
   const foneCompleto = fone.startsWith('55') ? fone : `55${fone}`;
   const texto = encodeURIComponent(
-    `Olá ${pedido.value.comprador.nome}, falo sobre o seu pedido #${pedido.value.numero} no FotoRAW!`,
+    `Olá ${pedido.value.comprador.nome}, falo sobre o seu pedido #${pedido.value.numero} no SeuPercurso Clik!`,
   );
   return `https://wa.me/${foneCompleto}?text=${texto}`;
 });
@@ -132,7 +132,7 @@ const linkWhatsApp = computed(() => {
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div class="flex flex-wrap items-center gap-3">
-            <h1 class="text-2xl font-bold tracking-tight text-text">
+            <h1 class="text-2xl font-extrabold uppercase tracking-tight text-text">
               Pedido #{{ pedido.numero }}
             </h1>
             <UiEtiqueta :cor="corStatus[pedido.status]">
@@ -145,7 +145,7 @@ const linkWhatsApp = computed(() => {
             · Galeria:
             <NuxtLink
               :to="`/galerias/${pedido.galeriaId}`"
-              class="font-medium text-wine-tint hover:underline"
+              class="font-medium text-link hover:underline"
             >
               {{ pedido.galeriaTitulo }}
             </NuxtLink>
@@ -187,7 +187,7 @@ const linkWhatsApp = computed(() => {
               </dd>
             </div>
             <div class="flex items-center justify-between py-2">
-              <dt class="text-muted">Comissão FotoRAW ({{ pedido.comissaoPct }}%)</dt>
+              <dt class="text-muted">Comissão SeuPercurso Clik ({{ pedido.comissaoPct }}%)</dt>
               <dd class="font-medium text-muted tabular-nums">
                 - {{ moeda(pedido.comissaoCentavos) }}
               </dd>
@@ -262,7 +262,7 @@ const linkWhatsApp = computed(() => {
       <section class="card p-5">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="font-semibold text-text">Fotos Compradas ({{ pedido.itens.length }})</h2>
+            <h2 class="font-bold text-text">Fotos Compradas ({{ pedido.itens.length }})</h2>
             <p class="text-xs text-muted">Arquivos liberados para download do cliente.</p>
           </div>
         </div>
@@ -310,7 +310,7 @@ const linkWhatsApp = computed(() => {
       <section v-if="pedido.status === 'PAGO'" class="card p-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="font-semibold text-text">Devolver ao comprador</h2>
+            <h2 class="font-bold text-text">Devolver ao comprador</h2>
             <p class="mt-0.5 text-xs text-muted">
               {{ pedido.totalCentavos > 0
                 ? 'Estorna o valor total pelo Mercado Pago (sai da sua conta lá) e desativa os downloads.'
@@ -326,7 +326,7 @@ const linkWhatsApp = computed(() => {
               v-model="motivoDevolucao"
               maxlength="300"
               placeholder="Ex.: comprou a foto errada"
-              class="h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm outline-none focus:border-wine"
+              class="h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm outline-none focus:border-marca"
             />
           </label>
           <p class="text-xs text-warning">
@@ -352,7 +352,7 @@ const linkWhatsApp = computed(() => {
 
       <!-- histórico de pagamento -->
       <section v-if="pedido.pagamentos.length > 0" class="card p-5">
-        <h2 class="font-semibold text-text">Tentativas de Pagamento</h2>
+        <h2 class="font-bold text-text">Tentativas de Pagamento</h2>
         <div class="mt-3 divide-y divide-border/60 text-xs">
           <div
             v-for="pag in pedido.pagamentos"

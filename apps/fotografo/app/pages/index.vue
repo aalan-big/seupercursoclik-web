@@ -123,7 +123,7 @@ const passos = computed<Passo[]>(() => {
     },
     {
       id: 'desktop',
-      titulo: 'Conectar o FotoRAW desktop',
+      titulo: 'Conectar o SeuPercurso Clik desktop',
       texto: desktopConectado.value
         ? 'Desktop conectado a esta conta.'
         : 'Entre no desktop com este mesmo e-mail e senha.',
@@ -178,15 +178,15 @@ const dataBr = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
   <div class="mx-auto max-w-6xl space-y-6">
     <!-- boas-vindas -->
     <section
-      class="relative overflow-hidden rounded-xl border border-wine/30 bg-linear-to-br from-wine-dim via-surface to-surface p-6 sm:p-8"
+      class="relative overflow-hidden rounded-xl border border-marca/30 bg-linear-to-br from-marca-dim via-surface to-surface p-6 sm:p-8"
     >
       <div
-        class="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-wine/15 blur-3xl"
+        class="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-marca/15 blur-3xl"
       />
       <div class="relative flex flex-wrap items-end justify-between gap-6">
         <div>
           <p class="text-sm text-muted">{{ saudacao }},</p>
-          <h1 class="mt-0.5 text-3xl font-semibold tracking-tight">{{ sessao.conta?.nome }} 👋</h1>
+          <h1 class="mt-0.5 text-3xl font-extrabold tracking-tight">{{ sessao.conta?.nome }} 👋</h1>
           <p class="mt-2 max-w-xl text-muted">
             Este é o seu painel. As galerias você publica pelo desktop; aqui você acompanha vendas,
             plano e o que aparece na sua vitrine.
@@ -201,7 +201,7 @@ const dataBr = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
             <a
               :href="linkPublico"
               target="_blank"
-              class="truncate text-sm font-medium text-wine-tint hover:underline"
+              class="truncate text-sm font-medium text-link hover:underline"
             >
               {{ linkBonito }}
             </a>
@@ -220,7 +220,7 @@ const dataBr = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
     <!-- indicadores -->
     <div class="grid gap-4 sm:grid-cols-3">
       <div class="card flex items-start gap-4 p-5">
-        <span class="pastilha text-wine-tint">
+        <span class="pastilha text-marca-tint">
           <svg
             viewBox="0 0 24 24"
             class="size-5"
@@ -248,7 +248,7 @@ const dataBr = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
         </div>
       </div>
       <div class="card flex items-start gap-4 p-5">
-        <span class="pastilha text-wine-tint">
+        <span class="pastilha text-marca-tint">
           <svg
             viewBox="0 0 24 24"
             class="size-5"
@@ -270,7 +270,7 @@ const dataBr = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
         </div>
       </div>
       <div class="card flex items-start gap-4 p-5">
-        <span class="pastilha text-wine-tint">
+        <span class="pastilha text-marca-tint">
           <svg
             viewBox="0 0 24 24"
             class="size-5"
@@ -303,14 +303,14 @@ const dataBr = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
       <section class="card p-5 lg:col-span-3">
         <div class="flex items-center justify-between gap-4">
           <div>
-            <h2 class="font-semibold">Primeiros passos</h2>
+            <h2 class="font-bold">Primeiros passos</h2>
             <p class="text-sm text-muted">{{ feitos }} de {{ passos.length }} concluídos</p>
           </div>
-          <span class="text-sm font-medium tabular-nums text-wine-tint">{{ progresso }}%</span>
+          <span class="text-sm font-medium tabular-nums text-marca-tint">{{ progresso }}%</span>
         </div>
         <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-2">
           <div
-            class="h-full rounded-full bg-wine transition-all duration-500"
+            class="h-full rounded-full bg-marca transition-all duration-500"
             :style="{ width: `${progresso}%` }"
           />
         </div>
@@ -349,14 +349,14 @@ const dataBr = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
               <NuxtLink
                 v-if="p.acao.to"
                 :to="p.acao.to"
-                class="shrink-0 rounded-lg border border-border px-3 py-1.5 text-xs font-medium transition-colors hover:border-wine hover:text-wine-tint"
+                class="shrink-0 rounded-lg border border-border px-3 py-1.5 text-xs font-medium transition-colors hover:border-marca hover:text-marca-tint"
               >
                 {{ p.acao.rotulo }}
               </NuxtLink>
               <button
                 v-else
                 type="button"
-                class="shrink-0 rounded-lg border border-border px-3 py-1.5 text-xs font-medium transition-colors hover:border-wine hover:text-wine-tint disabled:opacity-60"
+                class="shrink-0 rounded-lg border border-border px-3 py-1.5 text-xs font-medium transition-colors hover:border-marca hover:text-marca-tint disabled:opacity-60"
                 :disabled="p.acao.ocupado"
                 @click="p.acao.onClick?.()"
               >
@@ -371,12 +371,12 @@ const dataBr = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
       <section v-if="eu" class="card flex flex-col p-5 lg:col-span-2">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <h2 class="font-semibold">Seu plano</h2>
+            <h2 class="font-bold">Seu plano</h2>
             <p class="text-sm text-muted">{{ rotuloPlano }}</p>
           </div>
           <NuxtLink
             to="/plano"
-            class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:border-wine hover:text-wine-tint"
+            class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:border-marca hover:text-marca-tint"
           >
             Ver plano
           </NuxtLink>
@@ -389,14 +389,14 @@ const dataBr = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
             </span>
             <span
               class="font-medium tabular-nums"
-              :class="eu.licenca.diasRestantes! <= 3 ? 'text-warning' : 'text-wine-tint'"
+              :class="eu.licenca.diasRestantes! <= 3 ? 'text-warning' : 'text-marca-tint'"
             >
               {{ eu.licenca.diasRestantes }} {{ eu.licenca.diasRestantes === 1 ? 'dia' : 'dias' }}
             </span>
           </div>
           <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-2">
             <div
-              class="h-full rounded-full bg-linear-to-r from-wine to-wine-tint"
+              class="h-full rounded-full bg-linear-to-r from-marca to-marca-tint"
               :style="{ width: `${trialPct}%` }"
             />
           </div>
@@ -433,7 +433,7 @@ const dataBr = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
           <li v-for="r in recursosPlano" :key="r.rotulo" class="flex items-center gap-2">
             <span
               class="flex size-4 shrink-0 items-center justify-center rounded-full"
-              :class="r.ok ? 'bg-success/15 text-success' : 'bg-surface-2 text-muted/60'"
+              :class="r.ok ? 'bg-success/15 text-success' : 'bg-surface-2 text-muted'"
             >
               <svg
                 v-if="r.ok"
@@ -462,7 +462,7 @@ const dataBr = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
             <span :class="r.ok ? 'text-text' : 'text-muted'">{{ r.rotulo }}</span>
             <span
               v-if="!r.ok"
-              class="ml-auto rounded-full bg-wine-dim px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-wine-tint"
+              class="ml-auto rounded-full bg-marca-dim px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-marca-tint"
               >PRO</span
             >
           </li>
@@ -481,11 +481,11 @@ const dataBr = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
     <!-- atividade -->
     <section class="card p-5">
       <div class="flex items-center justify-between gap-4">
-        <h2 class="font-semibold">Últimas vendas</h2>
+        <h2 class="font-bold">Últimas vendas</h2>
         <NuxtLink
           v-if="resumo?.ultimos.length"
           to="/vendas"
-          class="text-sm font-medium text-wine-tint hover:underline"
+          class="text-sm font-medium text-link hover:underline"
         >
           Ver todas →
         </NuxtLink>
@@ -537,7 +537,7 @@ const dataBr = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
         <NuxtLink
           v-if="!desktopConectado"
           to="/dispositivos"
-          class="text-sm font-medium text-wine-tint hover:underline"
+          class="text-sm font-medium text-link hover:underline"
         >
           Como conectar o desktop →
         </NuxtLink>

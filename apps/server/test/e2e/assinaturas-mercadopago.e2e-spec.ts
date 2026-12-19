@@ -161,7 +161,7 @@ describe('assinatura de plano no cartão pelo Mercado Pago (e2e)', () => {
     });
     // o que foi pedido ao MP: R$ 59,90 por mês, ligado à nossa assinatura
     expect(mp.criadas[0]).toMatchObject({
-      reason: 'FotoRAW PRO',
+      reason: 'SeuPercurso Clik PRO',
       external_reference: pedido.body.assinatura.id,
       // o e-mail é o que o fotógrafo pôs no formulário do cartão, não o da conta
       payer_email: 'pagador@cartao.local',

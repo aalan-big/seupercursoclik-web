@@ -91,7 +91,7 @@ onBeforeUnmount(() => document.removeEventListener('click', foraDoMenu));
   <div class="flex min-h-dvh">
     <div
       v-if="menuAberto"
-      class="fixed inset-0 z-30 bg-black/60 lg:hidden"
+      class="fixed inset-0 z-30 bg-black/40 lg:hidden"
       @click="menuAberto = false"
     />
     <aside
@@ -99,9 +99,9 @@ onBeforeUnmount(() => document.removeEventListener('click', foraDoMenu));
       :class="menuAberto ? 'translate-x-0' : '-translate-x-full'"
     >
       <div class="flex h-16 items-center justify-between px-5">
-        <NuxtLink to="/"><UiLogo variante="wordmark" /></NuxtLink>
+        <NuxtLink to="/"><UiLogo class="h-8" /></NuxtLink>
         <span
-          class="rounded-md bg-wine px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white"
+          class="rounded-md bg-marca px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-sobre-marca"
         >
           admin
         </span>
@@ -114,8 +114,8 @@ onBeforeUnmount(() => document.removeEventListener('click', foraDoMenu));
             <li v-for="item in secao.itens" :key="item.to">
               <NuxtLink
                 :to="item.to"
-                class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-surface-2 hover:text-text"
-                active-class="!bg-wine !text-white"
+                class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-text"
+                active-class="!bg-marca/10 !font-bold !text-text"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -175,7 +175,7 @@ onBeforeUnmount(() => document.removeEventListener('click', foraDoMenu));
             @click="menuUsuario = !menuUsuario"
           >
             <span
-              class="flex size-8 items-center justify-center rounded-full bg-wine text-xs font-semibold text-white"
+              class="flex size-8 items-center justify-center rounded-full bg-marca text-xs font-semibold text-sobre-marca"
               >{{ iniciais }}</span
             >
             <svg
@@ -191,7 +191,7 @@ onBeforeUnmount(() => document.removeEventListener('click', foraDoMenu));
           </button>
           <div
             v-if="menuUsuario"
-            class="absolute right-0 mt-2 w-60 overflow-hidden rounded-lg border border-border bg-surface shadow-xl shadow-black/40"
+            class="absolute right-0 mt-2 w-60 overflow-hidden rounded-lg border border-border bg-surface shadow-xl shadow-slate-900/10"
           >
             <div class="border-b border-border px-4 py-3">
               <p class="truncate text-sm font-medium">{{ sessao.conta?.nome }}</p>

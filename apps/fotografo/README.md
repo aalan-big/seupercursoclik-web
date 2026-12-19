@@ -30,6 +30,6 @@ Login de dev (seed): `contato@estudioluz.local` / `fotoraw-dev-2026`.
 | `/conta` | nome, e-mail (reconfirmação), senha, excluir conta |
 | `/galerias`, `/vendas`, `/financeiro`, `/plano` | placeholders — chegam com sync, pedidos, Mercado Pago e Stripe |
 
-Layout `painel`: menu lateral fixo com as seções Vitrine / Financeiro / Conta (item ativo em vinho),
+Layout `painel`: menu lateral fixo com as seções Vitrine / Financeiro / Conta (item ativo em laranja),
 cabeçalho com nome do estúdio e chip da licença. Componentes em `components/ui` (Campo, Botao,
 Alerta, Cartao, EmBreve).

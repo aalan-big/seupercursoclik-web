@@ -17,35 +17,35 @@ const itens = [
 // Área do fotógrafo é outro app (apps/fotografo); aqui só o link.
 const { fotografoUrl } = useRuntimeConfig().public;
 
-// Item ativo: mesmo tratamento do menu lateral do desktop (fundo vinho).
+// Item ativo: laranja, como no site SeuPercurso.
 function ativo(to: string) {
   return to.startsWith('/#') ? false : rota.path === to || rota.path.startsWith(`${to}/`);
 }
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur">
+  <header class="sticky top-0 z-40 border-b border-border bg-surface">
     <div class="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-6">
       <NuxtLink to="/" class="flex items-center">
-        <UiLogo variante="wordmark" />
+        <UiLogo class="h-8 sm:h-9" />
       </NuxtLink>
 
-      <nav class="hidden items-center gap-1 md:flex">
+      <nav class="hidden items-center gap-1 lg:flex">
         <NuxtLink
           v-for="item in itens"
           :key="item.to"
           :to="item.to"
-          class="rounded-lg px-4 py-2 text-[15px] font-medium transition-colors"
+          class="whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-semibold uppercase tracking-wide transition-colors"
           :class="
             ativo(item.to)
-              ? 'bg-wine text-white'
-              : 'text-text/90 hover:bg-surface-2 hover:text-text'
+              ? 'text-marca-tint'
+              : 'text-muted hover:text-marca-tint'
           "
         >
           {{ item.rotulo }}
         </NuxtLink>
 
-        <span class="mx-3 h-6 w-px bg-border" aria-hidden="true" />
+        <span class="mx-2 h-6 w-px bg-border" aria-hidden="true" />
 
         <UiBotao to="/#fotografos" variante="fantasma">Para fotógrafos</UiBotao>
         <UiBotao :to="`${fotografoUrl}/entrar`">Sou fotógrafo</UiBotao>
@@ -53,7 +53,7 @@ function ativo(to: string) {
 
       <button
         type="button"
-        class="rounded-lg p-2 text-text hover:bg-surface-2 md:hidden"
+        class="rounded-lg p-2 text-text hover:bg-surface-2 lg:hidden"
         :aria-expanded="aberto"
         aria-label="Abrir menu"
         @click="aberto = !aberto"
@@ -65,14 +65,14 @@ function ativo(to: string) {
       </button>
     </div>
 
-    <div v-if="aberto" class="border-t border-border bg-bg px-6 py-4 md:hidden">
+    <div v-if="aberto" class="border-t border-border bg-surface px-6 py-4 lg:hidden">
       <nav class="flex flex-col gap-1">
         <NuxtLink
           v-for="item in itens"
           :key="item.to"
           :to="item.to"
-          class="rounded-lg px-4 py-3 text-[15px] font-medium"
-          :class="ativo(item.to) ? 'bg-wine text-white' : 'text-text hover:bg-surface-2'"
+          class="rounded-lg px-3 py-3 text-sm font-semibold uppercase tracking-wide"
+          :class="ativo(item.to) ? 'bg-marca/10 text-text' : 'text-muted hover:bg-surface-2'"
         >
           {{ item.rotulo }}
         </NuxtLink>

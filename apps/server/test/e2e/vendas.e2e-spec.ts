@@ -187,7 +187,7 @@ describe('vendas: carrinho → pedido → Pix/cartão → download (e2e)', () =>
     expect(r.body.codigo).toBe('VENDAS_INDISPONIVEIS');
   });
 
-  it('Pix: preço e comissão calculados no server, split pro FotoRAW, webhook libera os downloads', async () => {
+  it('Pix: preço e comissão calculados no server, split pro SeuPercurso Clik, webhook libera os downloads', async () => {
     await conectarMp();
     const g = await api().get('/api/publico/galerias/estudio-luz/corrida-10k').expect(200);
     expect(g.body).toMatchObject({ podeComprar: true, vendasEmBreve: false });
@@ -214,7 +214,7 @@ describe('vendas: carrinho → pedido → Pix/cartão → download (e2e)', () =>
       token: TOKEN_VENDEDOR, // na conta do fotógrafo
       corpo: {
         transaction_amount: 40,
-        application_fee: 4, // comissão do FotoRAW, limpa
+        application_fee: 4, // comissão do SeuPercurso Clik, limpa
         payment_method_id: 'pix',
         external_reference: pedido.id,
         payer: { email: 'maria@exemplo.com', identification: { type: 'CPF', number: '52998224725' } },

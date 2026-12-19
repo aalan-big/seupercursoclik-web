@@ -62,7 +62,7 @@ const provedor: Record<string, string> = {
   <div class="mx-auto max-w-6xl space-y-4">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-semibold">Assinaturas</h1>
+        <h1 class="text-2xl font-extrabold tracking-tight uppercase">Assinaturas</h1>
         <p class="text-sm text-muted">
           Cobrança do plano PRO. Manuais (Pix) por aqui; a Stripe entra nas mesmas tabelas.
         </p>
@@ -105,7 +105,7 @@ const provedor: Record<string, string> = {
         <input
           v-model="filtro.vencidas"
           type="checkbox"
-          class="size-4 accent-wine"
+          class="size-4 accent-marca"
           @change="filtro.pagina = 1"
         />
         só com fatura vencida

@@ -17,7 +17,7 @@ const licencasAtivas = computed(() => {
 <template>
   <div class="mx-auto max-w-6xl space-y-6">
     <div>
-      <h1 class="text-2xl font-semibold">Visão geral</h1>
+      <h1 class="text-2xl font-extrabold tracking-tight uppercase">Visão geral</h1>
       <p class="text-sm text-muted">Como a plataforma está agora.</p>
     </div>
 
@@ -132,7 +132,7 @@ const licencasAtivas = computed(() => {
               class="flex items-center justify-between gap-3 py-2 text-sm"
             >
               <NuxtLink :to="`/fotografos/${c.id}`" class="min-w-0">
-                <span class="block truncate font-medium hover:text-wine-tint">{{ c.nome }}</span>
+                <span class="block truncate font-medium hover:text-marca-tint">{{ c.nome }}</span>
                 <span class="block truncate text-xs text-muted">@{{ c.slug }} · {{ c.email }}</span>
               </NuxtLink>
               <span class="shrink-0 text-xs text-muted">{{ data(c.criadoEm) }}</span>

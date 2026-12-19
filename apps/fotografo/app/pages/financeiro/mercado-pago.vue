@@ -47,10 +47,10 @@ onMounted(async () => {
   <div class="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center text-center">
     <div v-if="carregando" class="card flex flex-col items-center p-8">
       <div
-        class="size-12 animate-spin rounded-full border-4 border-surface-2 border-t-wine mb-4"
+        class="size-12 animate-spin rounded-full border-4 border-surface-2 border-t-marca mb-4"
         aria-label="Carregando"
       />
-      <h1 class="text-lg font-semibold text-text">Conectando ao Mercado Pago</h1>
+      <h1 class="text-lg font-extrabold tracking-tight uppercase text-text">Conectando ao Mercado Pago</h1>
       <p class="mt-2 text-sm text-muted">
         Estamos validando suas credenciais com segurança e ativando o recebimento em sua conta...
       </p>
@@ -62,7 +62,7 @@ onMounted(async () => {
           <polyline points="20 6 9 17 4 12" />
         </svg>
       </div>
-      <h1 class="text-lg font-semibold text-text">Conta conectada com sucesso!</h1>
+      <h1 class="text-lg font-extrabold tracking-tight uppercase text-text">Conta conectada com sucesso!</h1>
       <p class="mt-2 text-sm text-muted">
         Suas vendas agora serão processadas diretamente em sua conta Mercado Pago. Redirecionando...
       </p>
@@ -75,7 +75,7 @@ onMounted(async () => {
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </div>
-      <h1 class="text-lg font-semibold text-text">Falha na conexão</h1>
+      <h1 class="text-lg font-extrabold tracking-tight uppercase text-text">Falha na conexão</h1>
       <p class="mt-2 text-sm text-danger">
         {{ erro }}
       </p>

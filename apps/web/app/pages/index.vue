@@ -43,7 +43,7 @@ const passosEnsaio = [
 
 const diferenciais = [
   {
-    cor: 'wine' as const,
+    cor: 'marca' as const,
     titulo: 'Seu computador é o centro',
     texto:
       'Agenda, clientes, contratos, financeiro e as fotos originais ficam na sua máquina, funcionando offline. Nada de subir 40 GB pra nuvem de terceiros.',
@@ -66,16 +66,33 @@ const diferenciais = [
 <template>
   <div>
     <!-- Hero -->
-    <section class="relative overflow-hidden border-b border-border">
+    <section data-tema="escuro" class="relative overflow-hidden">
       <div
-        class="pointer-events-none absolute inset-0 bg-[url(/imagens/fundo-login.jpg)] bg-cover bg-center"
+        class="pointer-events-none absolute inset-0 bg-[url(/imagens/fundo-hero.jpg)] bg-cover bg-center"
       />
-      <div class="pointer-events-none absolute inset-0 bg-linear-to-b from-bg/40 via-bg/70 to-bg" />
+      <div class="degrade-marca pointer-events-none absolute inset-0" />
+      <!-- percurso pontilhado, igual ao banner do SeuPercurso -->
+      <svg
+        class="pointer-events-none absolute inset-x-0 top-1/3 hidden w-full -translate-y-1/2 sm:block"
+        viewBox="0 0 1200 200"
+        fill="none"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M-20,140 C 220,40 380,240 600,110 S 1000,10 1220,90"
+          stroke="#10B981"
+          stroke-width="3"
+          stroke-dasharray="2 16"
+          stroke-linecap="round"
+          opacity="0.6"
+        />
+      </svg>
       <div class="relative mx-auto max-w-6xl px-6 pb-20 pt-24 text-center md:pb-28 md:pt-36">
-        <p class="mb-5 text-sm font-medium uppercase tracking-[0.2em] text-wine-tint">
+        <p class="mb-5 text-sm font-medium uppercase tracking-[0.2em] text-marca-tint">
           Eventos · Ensaios · Formaturas · Casamentos
         </p>
-        <h1 class="mx-auto max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-6xl">
+        <h1 class="mx-auto max-w-3xl text-4xl font-extrabold uppercase leading-tight tracking-tight md:text-6xl">
           Suas fotos, direto de<br class="hidden md:block" />
           quem fotografou.
         </h1>
@@ -88,7 +105,7 @@ const diferenciais = [
         <div class="mx-auto mt-12 grid max-w-3xl gap-4 text-left md:grid-cols-2">
           <form class="card p-5 md:p-6" @submit.prevent="buscar">
             <div class="flex items-center gap-3">
-              <UiPastilha cor="wine">
+              <UiPastilha cor="marca">
                 <svg
                   class="size-5"
                   viewBox="0 0 24 24"
@@ -101,7 +118,7 @@ const diferenciais = [
                 </svg>
               </UiPastilha>
               <div>
-                <h2 class="font-semibold">Fui a um evento</h2>
+                <h2 class="font-bold">Fui a um evento</h2>
                 <p class="text-sm text-muted">Corrida, formatura, festa…</p>
               </div>
             </div>
@@ -112,7 +129,7 @@ const diferenciais = [
                 v-model="busca"
                 type="search"
                 placeholder="Nome do evento ou fotógrafo"
-                class="h-11 min-w-0 flex-1 rounded-lg border border-border bg-bg px-3 outline-none placeholder:text-muted/60 focus:border-wine"
+                class="h-11 min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 outline-none placeholder:text-muted/60 focus:border-marca"
               />
               <UiBotao type="submit">Buscar</UiBotao>
             </div>
@@ -120,7 +137,7 @@ const diferenciais = [
 
           <NuxtLink
             to="/ensaio"
-            class="card group p-5 transition-colors hover:border-wine/60 md:p-6"
+            class="card group p-5 transition-colors hover:border-marca/60 md:p-6"
           >
             <div class="flex items-center gap-3">
               <UiPastilha cor="info">
@@ -136,7 +153,7 @@ const diferenciais = [
                 </svg>
               </UiPastilha>
               <div>
-                <h2 class="font-semibold">Fiz um ensaio</h2>
+                <h2 class="font-bold">Fiz um ensaio</h2>
                 <p class="text-sm text-muted">Gestante, newborn, casamento…</p>
               </div>
             </div>
@@ -144,7 +161,7 @@ const diferenciais = [
               Recebeu um link ou código do fotógrafo? Acesse sua galeria privada e escolha suas
               fotos.
             </p>
-            <span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-wine-tint">
+            <span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-marca-tint">
               Acessar meu ensaio
               <svg
                 class="size-4 transition-transform group-hover:translate-x-0.5"
@@ -165,8 +182,8 @@ const diferenciais = [
     <section class="mx-auto max-w-6xl px-6 py-24">
       <div class="mb-10 flex items-end justify-between gap-6">
         <div>
-          <span class="mb-3 block h-1 w-10 rounded-full bg-wine" aria-hidden="true" />
-          <h2 class="text-2xl font-semibold md:text-3xl">Eventos recentes</h2>
+          <span class="mb-3 block h-1 w-10 rounded-full bg-marca" aria-hidden="true" />
+          <h2 class="text-2xl font-extrabold uppercase tracking-tight md:text-3xl">Eventos recentes</h2>
           <p class="mt-2 text-muted">
             Galerias publicadas nos últimos dias. Encontre o seu evento.
           </p>
@@ -182,7 +199,7 @@ const diferenciais = [
       </div>
       <div v-else class="card px-6 py-16 text-center">
         <p class="font-medium">Nenhum evento no ar ainda</p>
-        <p class="mt-1 text-sm text-muted/80">
+        <p class="mt-1 text-sm text-muted">
           Assim que um fotógrafo publicar, aparece aqui. Se você tem o link, é só abrir.
         </p>
       </div>
@@ -192,8 +209,8 @@ const diferenciais = [
     <section class="border-y border-border bg-surface">
       <div class="mx-auto max-w-6xl px-6 py-24">
         <div class="mb-10">
-          <span class="mb-3 block h-1 w-10 rounded-full bg-wine" aria-hidden="true" />
-          <h2 class="text-2xl font-semibold md:text-3xl">Ensaios em destaque</h2>
+          <span class="mb-3 block h-1 w-10 rounded-full bg-marca" aria-hidden="true" />
+          <h2 class="text-2xl font-extrabold uppercase tracking-tight md:text-3xl">Ensaios em destaque</h2>
           <p class="mt-2 text-muted">
             Trabalhos que os fotógrafos escolheram mostrar. Gostou? Fale direto com quem fez.
           </p>
@@ -207,7 +224,7 @@ const diferenciais = [
         </div>
         <div v-else class="card px-6 py-16 text-center">
           <p class="font-medium">Em breve</p>
-          <p class="mt-1 text-sm text-muted/80">
+          <p class="mt-1 text-sm text-muted">
             Aqui vão aparecer ensaios que os clientes autorizaram os fotógrafos a mostrar.
           </p>
         </div>
@@ -216,18 +233,18 @@ const diferenciais = [
 
     <!-- Como funciona: evento x ensaio -->
     <section id="como-funciona" class="mx-auto max-w-6xl px-6 py-24">
-      <span class="mb-3 block h-1 w-10 rounded-full bg-wine" aria-hidden="true" />
-      <h2 class="text-2xl font-semibold md:text-3xl">Como funciona</h2>
+      <span class="mb-3 block h-1 w-10 rounded-full bg-marca" aria-hidden="true" />
+      <h2 class="text-2xl font-extrabold uppercase tracking-tight md:text-3xl">Como funciona</h2>
       <p class="mt-2 text-muted">Dois caminhos, o mesmo fotógrafo, a mesma galeria.</p>
 
       <div class="mt-12 grid gap-6 md:grid-cols-2">
         <div class="card p-7 md:p-8">
-          <p class="text-xs font-semibold uppercase tracking-[0.15em] text-wine-tint">
+          <p class="text-xs font-semibold uppercase tracking-[0.15em] text-marca-tint">
             Fui a um evento
           </p>
           <ol class="mt-6 space-y-6">
             <li v-for="([titulo, texto], i) in passosEvento" :key="titulo" class="flex gap-4">
-              <UiPastilha cor="wine" class="size-9">
+              <UiPastilha cor="marca" class="size-9">
                 <span class="text-sm font-bold">{{ i + 1 }}</span>
               </UiPastilha>
               <div>
@@ -260,7 +277,7 @@ const diferenciais = [
         class="card flex flex-col items-start gap-6 p-7 md:flex-row md:items-center md:justify-between md:p-8"
       >
         <div class="flex items-start gap-4">
-          <UiPastilha cor="wine" class="size-12 shrink-0">
+          <UiPastilha cor="marca" class="size-12 shrink-0">
             <svg
               class="size-6"
               viewBox="0 0 24 24"
@@ -273,10 +290,10 @@ const diferenciais = [
             </svg>
           </UiPastilha>
           <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.15em] text-wine-tint">
+            <p class="text-xs font-semibold uppercase tracking-[0.15em] text-marca-tint">
               Em breve no celular
             </p>
-            <h2 class="mt-1 text-xl font-semibold">App FotoRAW com proteção contra print</h2>
+            <h2 class="mt-1 text-xl font-bold">App SeuPercurso Clik com proteção contra print</h2>
             <p class="mt-2 max-w-2xl leading-relaxed text-muted">
               Galeria privada que não deixa tirar print nem gravar a tela. O fotógrafo escolhe, por
               galeria, se libera pela web, só pelo app, ou pelos dois — e o cliente vê suas fotos
@@ -296,15 +313,15 @@ const diferenciais = [
     <section id="fotografos" class="border-t border-border bg-surface">
       <div class="mx-auto max-w-6xl px-6 py-24">
         <div class="max-w-2xl">
-          <p class="text-sm font-medium uppercase tracking-[0.2em] text-wine-tint">
+          <p class="text-sm font-medium uppercase tracking-[0.2em] text-marca-tint">
             Para fotógrafos
           </p>
-          <h2 class="mt-3 text-3xl font-bold leading-tight tracking-tight md:text-4xl">
+          <h2 class="mt-3 text-3xl font-extrabold uppercase leading-tight tracking-tight md:text-4xl">
             O sistema do fotógrafo, com a vitrine já embutida.
           </h2>
           <p class="mt-4 text-lg leading-relaxed text-muted">
             Todo mundo te vende uma galeria na nuvem e te cobra mensalidade pra guardar suas fotos.
-            O FotoRAW faz o contrário: o sistema roda no <strong class="text-text">seu</strong>
+            O SeuPercurso Clik faz o contrário: o sistema roda no <strong class="text-text">seu</strong>
             computador — e a internet é só a vitrine.
           </p>
         </div>
@@ -320,7 +337,7 @@ const diferenciais = [
         </div>
 
         <div
-          class="mt-12 flex flex-col items-start justify-between gap-6 rounded-lg border border-wine/40 bg-wine-dim p-7 md:flex-row md:items-center md:p-8"
+          class="mt-12 flex flex-col items-start justify-between gap-6 rounded-xl border border-marca/40 bg-marca-dim p-7 md:flex-row md:items-center md:p-8"
         >
           <div>
             <p class="text-lg font-semibold">
@@ -340,8 +357,8 @@ const diferenciais = [
 
         <p class="mt-6 text-sm text-muted">
           Já tem conta?
-          <NuxtLink to="/download" class="font-medium text-wine-tint hover:underline">
-            Baixe o FotoRAW para Windows
+          <NuxtLink to="/download" class="font-medium text-link hover:underline">
+            Baixe o SeuPercurso Clik para Windows
           </NuxtLink>
         </p>
       </div>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // /minhas-fotos — tudo que o comprador já comprou, por evento, pra baixar quando quiser
 // (enquanto a galeria existir). Entrar é sem senha: código por e-mail.
-useSeoMeta({ title: 'Minhas fotos', description: 'Suas fotos compradas no FotoRAW.', robots: 'noindex' });
+useSeoMeta({ title: 'Minhas fotos', description: 'Suas fotos compradas no SeuPercurso Clik.', robots: 'noindex' });
 
 interface GrupoFotos {
   galeria: { id: string; titulo: string; slug: string; contaSlug: string; fotografo: string; capaUrl: string | null; dataEvento: string | null };
@@ -65,7 +65,7 @@ const total = computed(() => grupos.value.reduce((s, g) => s + g.fotos.length, 0
     <ClientOnly>
       <!-- não entrou -->
       <div v-if="!comprador.logado" class="mx-auto max-w-md">
-        <h1 class="text-3xl font-bold tracking-tight">Minhas fotos</h1>
+        <h1 class="text-3xl font-extrabold uppercase tracking-tight">Minhas fotos</h1>
         <p class="mt-2 text-muted">Entre com o mesmo e-mail que você usou na compra. Sem senha.</p>
         <div class="card mt-8 p-6 md:p-8">
           <CompradorEntrar @entrou="carregarFotos" />
@@ -76,7 +76,7 @@ const total = computed(() => grupos.value.reduce((s, g) => s + g.fotos.length, 0
       <template v-else>
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 class="text-3xl font-bold tracking-tight">Minhas fotos</h1>
+            <h1 class="text-3xl font-extrabold uppercase tracking-tight">Minhas fotos</h1>
             <p class="mt-1 text-sm text-muted">
               {{ comprador.perfil?.email }}
               <template v-if="total">
@@ -86,7 +86,7 @@ const total = computed(() => grupos.value.reduce((s, g) => s + g.fotos.length, 0
           </div>
           <button
             type="button"
-            class="inline-flex h-11 items-center gap-2 rounded-lg border border-wine bg-wine-dim px-5 text-[15px] font-semibold text-text transition-colors hover:bg-wine hover:text-white"
+            class="inline-flex h-11 items-center gap-2 rounded-lg border border-marca bg-marca-dim px-5 text-[15px] font-semibold text-text transition-colors hover:bg-marca hover:text-sobre-marca"
             @click="sair"
           >
             <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -112,13 +112,13 @@ const total = computed(() => grupos.value.reduce((s, g) => s + g.fotos.length, 0
         <section v-for="g in grupos" :key="g.galeria.id" class="mt-10">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <h2 class="text-xl font-semibold uppercase tracking-tight">{{ g.galeria.titulo }}</h2>
+              <h2 class="text-xl font-bold uppercase tracking-tight">{{ g.galeria.titulo }}</h2>
               <p class="text-sm text-muted">
                 {{ g.galeria.fotografo }}
                 <template v-if="g.galeria.dataEvento"> · {{ formatarData(g.galeria.dataEvento, { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' }) }}</template>
               </p>
             </div>
-            <NuxtLink :to="`/@${g.galeria.contaSlug}/${g.galeria.slug}`" class="text-sm text-wine-tint hover:underline">Ver a galeria</NuxtLink>
+            <NuxtLink :to="`/@${g.galeria.contaSlug}/${g.galeria.slug}`" class="text-sm text-link hover:underline">Ver a galeria</NuxtLink>
           </div>
           <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             <li v-for="f in g.fotos" :key="f.fotoId" class="card overflow-hidden">
@@ -129,7 +129,7 @@ const total = computed(() => grupos.value.reduce((s, g) => s + g.fotos.length, 0
                   :href="link(f.token)"
                   target="_blank"
                   rel="noopener"
-                  class="inline-flex h-8 items-center rounded-md bg-wine px-3 text-xs font-semibold text-white hover:bg-wine-hover"
+                  class="inline-flex h-8 items-center rounded-md bg-marca px-3 text-xs font-semibold text-sobre-marca hover:bg-marca-hover"
                 >
                   {{ ios ? 'Abrir' : 'Baixar' }}
                 </a>

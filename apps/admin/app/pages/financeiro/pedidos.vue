@@ -85,7 +85,7 @@ async function devolver() {
   <div class="mx-auto max-w-4xl space-y-6">
     <div>
       <NuxtLink to="/financeiro" class="text-xs text-muted hover:text-text">← Financeiro</NuxtLink>
-      <h1 class="mt-1 text-2xl font-bold tracking-tight">Pedidos</h1>
+      <h1 class="mt-1 text-2xl font-extrabold uppercase tracking-tight">Pedidos</h1>
       <p class="text-sm text-muted">Ache um pedido pelo número (está no e-mail do comprador) e devolva se precisar.</p>
     </div>
 
@@ -94,7 +94,7 @@ async function devolver() {
         v-model="busca"
         inputmode="numeric"
         placeholder="Número do pedido, ex.: 1042"
-        class="h-11 w-64 rounded-lg border border-border bg-surface px-4 text-sm outline-none focus:border-wine"
+        class="h-11 w-64 rounded-lg border border-border bg-surface px-4 text-sm outline-none focus:border-marca"
       />
       <UiBotao type="submit" :disabled="ocupado">Buscar</UiBotao>
     </form>
@@ -121,7 +121,7 @@ async function devolver() {
           <div><dt class="text-xs text-muted">Fotógrafo</dt><dd>{{ pedido.fotografo.nome }} <span class="text-muted">@{{ pedido.fotografo.slug }}</span></dd></div>
           <div><dt class="text-xs text-muted">Comprador</dt><dd>{{ pedido.comprador.nome }} · {{ pedido.comprador.email }}</dd></div>
           <div><dt class="text-xs text-muted">WhatsApp</dt><dd>{{ pedido.comprador.whatsapp ?? '—' }}</dd></div>
-          <div><dt class="text-xs text-muted">Comissão FotoRAW</dt><dd class="tabular-nums">{{ dinheiro(pedido.comissaoCentavos) }}</dd></div>
+          <div><dt class="text-xs text-muted">Comissão SeuPercurso Clik</dt><dd class="tabular-nums">{{ dinheiro(pedido.comissaoCentavos) }}</dd></div>
           <div><dt class="text-xs text-muted">Taxa MP · fotógrafo recebe</dt><dd class="tabular-nums">{{ dinheiro(pedido.taxaProvedorCentavos) }} · {{ dinheiro(pedido.repasseCentavos) }}</dd></div>
         </dl>
 
@@ -144,7 +144,7 @@ async function devolver() {
             minlength="3"
             maxlength="300"
             placeholder="Motivo (obrigatório): ex.: comprador pediu, foto de outra pessoa…"
-            class="h-11 w-full rounded-lg border border-border bg-bg px-4 text-sm outline-none focus:border-wine"
+            class="h-11 w-full rounded-lg border border-border bg-surface px-4 text-sm outline-none focus:border-marca"
           />
           <p v-if="confirmando" class="text-sm text-warning">
             Confirma? {{ dinheiro(pedido.totalCentavos) }} voltam para {{ pedido.comprador.nome }}. Não dá pra desfazer.

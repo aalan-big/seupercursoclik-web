@@ -36,7 +36,7 @@ function carregarSdk(): Promise<void> {
 
 /**
  * Card Payment Brick do Mercado Pago: o formulário de cartão roda dentro da página e
- * devolve só um token — número, validade e CVV nunca passam pelo servidor do FotoRAW.
+ * devolve só um token — número, validade e CVV nunca passam pelo servidor do SeuPercurso Clik.
  */
 export function useCartaoMercadoPago() {
   let controle: { unmount: () => Promise<void> } | null = null;

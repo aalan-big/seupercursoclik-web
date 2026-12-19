@@ -1,4 +1,4 @@
-# web — vitrine do FotoRAW (Nuxt 4 + Tailwind 4 + Pinia)
+# web — vitrine do SeuPercurso Clik (Nuxt 4 + Tailwind 4 + Pinia)
 
 Segue a identidade visual do desktop: tokens em `app/assets/css/main.css`
 (`--color-fundo`, `--color-card`, `--color-primaria`, pastilhas coloridas).

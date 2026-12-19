@@ -45,6 +45,7 @@ onUnmounted(() => (document.body.style.overflow = ''));
   <Teleport to="body">
     <div
       v-if="foto"
+      data-tema="escuro"
       class="fixed inset-0 z-50 flex flex-col bg-bg/95 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
@@ -82,7 +83,7 @@ onUnmounted(() => (document.body.style.overflow = ''));
         <button
           v-if="(indice ?? 0) > 0"
           type="button"
-          class="absolute left-2 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/80 text-text backdrop-blur transition-colors hover:bg-wine md:left-4"
+          class="absolute left-2 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/80 text-text backdrop-blur transition-colors hover:bg-marca hover:text-sobre-marca md:left-4"
           aria-label="Foto anterior"
           @click="ir(-1)"
         >
@@ -93,7 +94,7 @@ onUnmounted(() => (document.body.style.overflow = ''));
         <button
           v-if="(indice ?? 0) < fotos.length - 1"
           type="button"
-          class="absolute right-2 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/80 text-text backdrop-blur transition-colors hover:bg-wine md:right-4"
+          class="absolute right-2 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/80 text-text backdrop-blur transition-colors hover:bg-marca hover:text-sobre-marca md:right-4"
           aria-label="Próxima foto"
           @click="ir(1)"
         >
@@ -112,7 +113,7 @@ onUnmounted(() => (document.body.style.overflow = ''));
           :href="linkBaixar(foto)"
           target="_blank"
           rel="noopener"
-          class="inline-flex h-12 items-center rounded-lg bg-wine px-6 font-medium text-white hover:bg-wine-hover"
+          class="inline-flex h-12 items-center rounded-lg bg-marca px-6 font-medium text-sobre-marca hover:bg-marca-hover"
         >
           Baixar em alta resolução
         </a>

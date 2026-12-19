@@ -91,7 +91,7 @@ const mostrarTabela = ref(false);
   <div class="mx-auto max-w-6xl space-y-4">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-semibold">Financeiro</h1>
+        <h1 class="text-2xl font-extrabold tracking-tight uppercase">Financeiro</h1>
         <p class="text-sm text-muted">
           Vendas de foto, comissão da plataforma e o que falta repassar aos fotógrafos.
         </p>
@@ -116,8 +116,8 @@ const mostrarTabela = ref(false);
           class="rounded-md border px-2.5 py-1 text-xs"
           :class="
             atalhoAtivo === a.rotulo
-              ? 'border-wine bg-wine-dim text-wine-tint'
-              : 'border-border text-muted hover:border-wine hover:text-wine-tint'
+              ? 'border-marca bg-marca-dim text-marca-tint'
+              : 'border-border text-muted hover:border-marca hover:text-marca-tint'
           "
           @click="aplicarAtalho(a)"
         >
@@ -171,7 +171,7 @@ const mostrarTabela = ref(false);
         <template #acoes>
           <button
             type="button"
-            class="text-xs text-wine-tint hover:underline"
+            class="text-xs text-link hover:underline"
             @click="mostrarTabela = !mostrarTabela"
           >
             {{ mostrarTabela ? 'ver gráfico' : 'ver tabela' }}
@@ -223,7 +223,7 @@ const mostrarTabela = ref(false);
                     ? `M${b.x},${ALTURA - MARGEM.base} v${-b.h} h${b.w} v${b.h} z`
                     : `M${b.x},${ALTURA - MARGEM.base} v${-(b.h - 4)} q0,-4 4,-4 h${b.w - 8} q4,0 4,4 v${b.h - 4} z`
                 "
-                class="fill-wine transition-opacity"
+                class="fill-marca transition-opacity"
                 :class="foco !== null && foco !== i ? 'opacity-40' : ''"
               />
               <text
@@ -274,7 +274,7 @@ const mostrarTabela = ref(false);
             <td class="px-4 py-2">
               <NuxtLink
                 :to="`/fotografos/${c.conta.id}`"
-                class="font-medium hover:text-wine-tint"
+                class="font-medium hover:text-marca-tint"
                 >{{ c.conta.nome }}</NuxtLink
               >
               <span class="ml-1 text-xs text-muted">@{{ c.conta.slug }}</span>

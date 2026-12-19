@@ -1,6 +1,6 @@
 <template>
   <div
-    class="relative aspect-[3/4] animate-pulse overflow-hidden rounded-xl border border-border bg-surface"
+    class="relative aspect-[3/4] animate-pulse overflow-hidden rounded-3xl border border-border bg-surface"
   >
     <div class="absolute inset-x-0 bottom-0 space-y-3 p-4">
       <div class="h-5 w-24 rounded bg-surface-2" />

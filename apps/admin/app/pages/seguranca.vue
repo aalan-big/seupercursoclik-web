@@ -107,7 +107,7 @@ function copiarCodigos() {
 <template>
   <div class="mx-auto max-w-2xl space-y-5">
     <div>
-      <h1 class="text-2xl font-semibold">Segurança</h1>
+      <h1 class="text-2xl font-extrabold tracking-tight uppercase">Segurança</h1>
       <p class="text-sm text-muted">
         Verificação em duas etapas da sua conta admin ({{ sessao.conta?.email }}). Com ela ligada,
         entrar pede a senha <em>e</em> um código do app autenticador.
@@ -126,7 +126,7 @@ function copiarCodigos() {
       descricao="Cada um entra uma vez, sem o celular. Guarde num lugar seguro — não aparecem de novo."
     >
       <template #acoes>
-        <button type="button" class="text-xs text-wine-tint hover:underline" @click="copiarCodigos">
+        <button type="button" class="text-xs text-link hover:underline" @click="copiarCodigos">
           copiar
         </button>
       </template>

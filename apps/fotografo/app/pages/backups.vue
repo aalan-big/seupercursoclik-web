@@ -58,9 +58,9 @@ async function baixar(b: BackupDesktop) {
 <template>
   <div class="mx-auto max-w-3xl space-y-6">
     <div>
-      <h1 class="text-2xl font-semibold">Backups do desktop</h1>
+      <h1 class="text-2xl font-extrabold tracking-tight uppercase">Backups do desktop</h1>
       <p class="text-sm text-muted">
-        O FotoRAW do computador guarda na nuvem uma cópia dos seus clientes, agenda, financeiro,
+        O SeuPercurso Clik do computador guarda na nuvem uma cópia dos seus clientes, agenda, financeiro,
         contratos e ensaios. Se o computador quebrar ou for formatado, é só entrar com esta conta
         num computador novo e restaurar. Ficam os últimos 7 dias e as últimas 4 semanas.
       </p>
@@ -75,14 +75,14 @@ async function baixar(b: BackupDesktop) {
     <div v-else-if="!lista.length" class="card p-8 text-center">
       <p class="font-medium">Nenhum backup ainda</p>
       <p class="mt-1 text-sm text-muted">
-        O backup é feito sozinho pelo FotoRAW desktop: ao fechar o programa e uma vez por dia. Também
+        O backup é feito sozinho pelo SeuPercurso Clik desktop: ao fechar o programa e uma vez por dia. Também
         dá pra fazer na hora, em Configurações → Backup.
       </p>
     </div>
 
     <template v-else>
       <UiAlerta v-if="atrasado" tipo="aviso">
-        O último backup é de {{ quando(ultimo!.concluidoEm) }}. Abra o FotoRAW no computador com
+        O último backup é de {{ quando(ultimo!.concluidoEm) }}. Abra o SeuPercurso Clik no computador com
         internet pra ele mandar um novo.
       </UiAlerta>
 

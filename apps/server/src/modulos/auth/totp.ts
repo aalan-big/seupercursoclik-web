@@ -7,7 +7,7 @@ import { Secret, TOTP } from 'otpauth';
  * — vazou o banco, não vazou o 2FA. Códigos de recuperação: 8 de `XXXX-XXXX`,
  * guardados como sha256, cada um vale uma vez.
  */
-const EMISSOR = 'FotoRAW Admin';
+const EMISSOR = 'SeuPercurso Clik Admin';
 
 export function gerarSegredoTotp(): string {
   return new Secret({ size: 20 }).base32;

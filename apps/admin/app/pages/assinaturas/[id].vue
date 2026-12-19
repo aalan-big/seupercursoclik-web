@@ -102,7 +102,7 @@ const provedor: Record<string, string> = {
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-2xl font-semibold">{{ a.conta.nome }}</h1>
+            <h1 class="text-2xl font-extrabold tracking-tight">{{ a.conta.nome }}</h1>
             <UiEtiqueta :cor="corStatus[a.status]">{{
               rotuloStatusAssinatura[a.status]
             }}</UiEtiqueta>
@@ -113,7 +113,7 @@ const provedor: Record<string, string> = {
             >
           </div>
           <p class="text-sm text-muted">
-            <NuxtLink :to="`/fotografos/${a.conta.id}`" class="text-wine-tint hover:underline"
+            <NuxtLink :to="`/fotografos/${a.conta.id}`" class="text-link hover:underline"
               >@{{ a.conta.slug }}</NuxtLink
             >
             · {{ a.conta.email }} · {{ a.plano.nome }} ·
@@ -144,7 +144,7 @@ const provedor: Record<string, string> = {
             v-model="cancelar.noFimDoPeriodo"
             type="radio"
             :value="true"
-            class="mt-1 accent-wine"
+            class="mt-1 accent-marca"
           />
           <span
             ><strong>No fim do período</strong> ({{ dataDia(a.periodoAtualFim) }}) — o PRO continua até
@@ -156,7 +156,7 @@ const provedor: Record<string, string> = {
             v-model="cancelar.noFimDoPeriodo"
             type="radio"
             :value="false"
-            class="mt-1 accent-wine"
+            class="mt-1 accent-marca"
           />
           <span
             ><strong>Agora</strong> — revoga a licença na hora e a conta cai pro gratuito. Pra
@@ -252,7 +252,7 @@ const provedor: Record<string, string> = {
           <button
             v-if="!obs.editando"
             type="button"
-            class="text-xs text-wine-tint hover:underline"
+            class="text-xs text-link hover:underline"
             @click="
               obs.texto = a.observacaoAdmin ?? '';
               obs.editando = true;

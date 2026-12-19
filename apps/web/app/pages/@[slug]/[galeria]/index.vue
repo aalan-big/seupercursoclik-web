@@ -181,7 +181,7 @@ const preco = computed(() => {
 useSeoMeta({
   title: () => g.value?.titulo ?? 'Galeria',
   description: () =>
-    g.value ? `${g.value.titulo} — fotos de ${g.value.fotografo.nome} no FotoRAW.` : 'Galeria privada no FotoRAW.',
+    g.value ? `${g.value.titulo} — fotos de ${g.value.fotografo.nome} no SeuPercurso Clik.` : 'Galeria privada no SeuPercurso Clik.',
   ogImage: () => (g.value?.visibilidade === 'PRIVADA' ? undefined : g.value?.capaUrl ?? undefined),
   robots: () => (g.value?.visibilidade === 'PUBLICA' || g.value?.visibilidade === 'PORTFOLIO' ? 'index, follow' : 'noindex'),
 });
@@ -192,13 +192,13 @@ useSeoMeta({
   <div v-if="precisaAcesso" class="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-6 py-16">
     <form class="card space-y-5 p-7 md:p-9" autocomplete="off" @submit.prevent="entrar">
       <div>
-        <UiPastilha cor="wine" class="mb-4">
+        <UiPastilha cor="marca" class="mb-4">
           <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="5" y="11" width="14" height="10" rx="2" />
             <path d="M8 11V7a4 4 0 018 0v4" />
           </svg>
         </UiPastilha>
-        <h1 class="text-xl font-semibold">Galeria privada</h1>
+        <h1 class="text-xl font-extrabold tracking-tight uppercase">Galeria privada</h1>
         <p class="mt-1 text-sm text-muted">Digite o código que o fotógrafo enviou junto com o link.</p>
       </div>
 
@@ -210,7 +210,7 @@ useSeoMeta({
         required
         placeholder="LUZ-4821"
         aria-label="Código de acesso"
-        class="h-14 w-full rounded-lg border border-border bg-bg px-4 text-center text-2xl font-bold uppercase tracking-[0.25em] outline-none placeholder:text-muted/40 focus:border-wine focus:ring-2 focus:ring-wine-dim"
+        class="h-14 w-full rounded-lg border border-border bg-surface px-4 text-center text-2xl font-bold uppercase tracking-[0.25em] outline-none placeholder:text-muted/40 focus:border-marca focus:ring-2 focus:ring-marca-dim"
       />
       <input
         v-if="codigoErro === 'SENHA_NECESSARIA' || codigoErro === 'SENHA_INVALIDA'"
@@ -219,7 +219,7 @@ useSeoMeta({
         autocomplete="new-password"
         placeholder="Senha da galeria"
         aria-label="Senha da galeria"
-        class="h-12 w-full rounded-lg border border-border bg-bg px-4 outline-none placeholder:text-muted/50 focus:border-wine focus:ring-2 focus:ring-wine-dim"
+        class="h-12 w-full rounded-lg border border-border bg-surface px-4 outline-none placeholder:text-muted/50 focus:border-marca focus:ring-2 focus:ring-marca-dim"
       />
 
       <p v-if="codigoErro && codigoErro !== 'CODIGO_NECESSARIO'" class="text-sm text-danger">
@@ -232,39 +232,39 @@ useSeoMeta({
 
   <div v-else-if="g" class="pb-28">
     <!-- cabeçalho com a capa ao fundo -->
-    <section class="relative overflow-hidden border-b border-border">
+    <section data-tema="escuro" class="relative overflow-hidden bg-bg">
       <img
         v-if="g.capaUrl"
         :src="g.capaUrl"
         alt=""
-        class="absolute inset-0 size-full scale-110 object-cover opacity-30 blur-2xl"
+        class="absolute inset-0 size-full scale-110 object-cover opacity-60 blur-2xl"
         aria-hidden="true"
       />
-      <div class="absolute inset-0 bg-linear-to-b from-bg/40 to-bg" />
+      <div class="degrade-marca absolute inset-0 opacity-80" />
       <div class="relative mx-auto max-w-6xl px-6 pb-10 pt-12 md:pt-16">
         <div class="flex flex-wrap items-center gap-2.5">
-          <span class="rounded-md bg-wine px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
+          <span class="rounded-md bg-marca px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-sobre-marca">
             {{ rotuloCategoria[g.categoria] }}
           </span>
           <span v-if="data" class="text-sm text-text/80">{{ data }}</span>
           <span v-if="local" class="text-sm text-text/80">· {{ local }}</span>
         </div>
-        <h1 class="mt-3 text-3xl font-bold uppercase tracking-tight md:text-5xl">{{ g.titulo }}</h1>
+        <h1 class="mt-3 text-3xl font-extrabold uppercase tracking-tight md:text-5xl">{{ g.titulo }}</h1>
         <p v-if="g.descricao" class="mt-3 max-w-2xl text-muted">{{ g.descricao }}</p>
 
         <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-          <NuxtLink :to="`/@${g.fotografo.slug}`" class="flex items-center gap-2.5 hover:text-wine-tint">
+          <NuxtLink :to="`/@${g.fotografo.slug}`" class="flex items-center gap-2.5 hover:text-marca-tint">
             <img v-if="g.fotografo.logoUrl" :src="g.fotografo.logoUrl" alt="" class="size-8 rounded-full object-cover" />
             <span
               v-else
-              class="flex size-8 items-center justify-center rounded-full bg-wine-dim text-xs font-bold text-wine-tint"
+              class="flex size-8 items-center justify-center rounded-full bg-marca-dim text-xs font-bold text-marca-tint"
             >
               {{ iniciais(g.fotografo.nome) }}
             </span>
             <span class="font-medium">{{ g.fotografo.nome }}</span>
           </NuxtLink>
           <span class="text-muted">{{ g.totalFotos }} {{ g.totalFotos === 1 ? 'foto' : 'fotos' }}</span>
-          <span v-if="preco" class="font-semibold text-wine-tint">{{ preco }}</span>
+          <span v-if="preco" class="font-semibold text-marca-tint">{{ preco }}</span>
         </div>
       </div>
     </section>
@@ -296,7 +296,7 @@ useSeoMeta({
       </p>
 
       <!-- pacote: quanto já escolheu -->
-      <div v-if="g.pacote && g.situacao === 'ABERTA'" class="mb-6 rounded-lg border border-wine/40 bg-wine-dim px-4 py-3 text-sm">
+      <div v-if="g.pacote && g.situacao === 'ABERTA'" class="mb-6 rounded-lg border border-marca/40 bg-marca-dim px-4 py-3 text-sm">
         <p class="font-semibold">
           Seu pacote: {{ g.pacote.incluidas }} {{ g.pacote.incluidas === 1 ? 'foto' : 'fotos' }}
           <span class="font-normal text-muted">
@@ -322,7 +322,7 @@ useSeoMeta({
             inputmode="numeric"
             placeholder="Seu número de peito"
             aria-label="Buscar pelo número"
-            class="h-11 w-full rounded-lg border border-border bg-surface px-4 text-sm outline-none placeholder:text-muted/70 focus:border-wine sm:w-64"
+            class="h-11 w-full rounded-lg border border-border bg-surface px-4 text-sm outline-none placeholder:text-muted/70 focus:border-marca sm:w-64"
           />
           <UiBotao type="submit" variante="secundaria" class="h-11">Buscar</UiBotao>
           <button
@@ -349,7 +349,7 @@ useSeoMeta({
             v-for="(foto, i) in fotos"
             :key="foto.id"
             class="group relative mb-3 cursor-zoom-in break-inside-avoid overflow-hidden rounded-lg border bg-surface"
-            :class="escolhida(foto) || jaEscolhida(foto) ? 'border-wine ring-2 ring-wine' : 'border-border'"
+            :class="escolhida(foto) || jaEscolhida(foto) ? 'border-marca ring-2 ring-marca' : 'border-border'"
             @click="aberta = i"
           >
             <img
@@ -371,7 +371,7 @@ useSeoMeta({
             </span>
             <span
               v-if="jaEscolhida(foto)"
-              class="absolute bottom-2 right-2 rounded-full bg-wine px-2.5 py-1 text-[11px] font-semibold text-white"
+              class="absolute bottom-2 right-2 rounded-full bg-marca px-2.5 py-1 text-[11px] font-semibold text-sobre-marca"
             >
               Escolhida
             </span>
@@ -380,7 +380,7 @@ useSeoMeta({
               :href="linkBaixar(foto)"
               target="_blank"
               rel="noopener"
-              class="absolute bottom-2 right-2 rounded-full bg-wine px-3 py-1.5 text-xs font-semibold text-white hover:bg-wine-hover"
+              class="absolute bottom-2 right-2 rounded-full bg-marca px-3 py-1.5 text-xs font-semibold text-sobre-marca hover:bg-marca-hover"
               @click.stop
             >
               {{ ios ? 'Abrir' : 'Baixar' }}
@@ -389,7 +389,7 @@ useSeoMeta({
               v-else-if="g.podeComprar"
               type="button"
               class="absolute bottom-2 right-2 flex size-9 items-center justify-center rounded-full backdrop-blur transition-colors"
-              :class="escolhida(foto) ? 'bg-wine text-white' : 'bg-bg/70 text-text hover:bg-wine'"
+              :class="escolhida(foto) ? 'bg-marca text-sobre-marca' : 'bg-bg/70 text-text hover:bg-marca hover:text-sobre-marca'"
               :aria-label="escolhida(foto) ? 'Tirar do carrinho' : 'Adicionar ao carrinho'"
               @click.stop="alternar(foto)"
             >
@@ -442,7 +442,7 @@ useSeoMeta({
               <template v-else>
                 {{ escolhidas.length }} {{ escolhidas.length === 1 ? 'foto' : 'fotos' }}
               </template>
-              <span v-if="totalCentavos" class="tabular-nums text-wine-tint"> · {{ formatarCentavos(totalCentavos) }}</span>
+              <span v-if="totalCentavos" class="tabular-nums text-marca-tint"> · {{ formatarCentavos(totalCentavos) }}</span>
             </p>
             <p class="text-xs text-muted">
               {{ pacote && !totalCentavos ? 'Sem custo: já está no seu pacote' : "Pix ou cartão · alta resolução, sem marca d'água" }}

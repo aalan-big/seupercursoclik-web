@@ -17,11 +17,11 @@
 
 /* utilitários curtos do painel */
 @utility card {
-  @apply bg-surface border border-border rounded-lg;
+  @apply bg-surface border border-border rounded-xl shadow-sm;
 }
 
 @utility campo {
-  @apply h-11 w-full rounded-lg border border-border bg-bg px-3 outline-none placeholder:text-muted/60 focus:border-wine focus:ring-2 focus:ring-wine-dim disabled:opacity-60;
+  @apply h-11 w-full rounded-lg border border-border bg-surface px-3 outline-none placeholder:text-muted/60 focus:border-marca focus:ring-2 focus:ring-marca/30 disabled:opacity-60;
 }
 
 @utility pastilha {
@@ -29,5 +29,13 @@
 }
 
 @utility rotulo {
-  @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-muted;
+  @apply mb-1.5 block text-xs font-bold uppercase tracking-wide text-muted;
+}
+
+/* etiqueta de status por cima de foto: base branca atrás da cor translúcida */
+@utility etiqueta-foto {
+  background-image: linear-gradient(
+    color-mix(in srgb, currentColor 12%, white),
+    color-mix(in srgb, currentColor 12%, white)
+  );
 }

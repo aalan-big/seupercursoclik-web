@@ -72,5 +72,5 @@ export const corStatus: Record<string, string> = {
 export const corPlano: Record<string, string> = {
   gratuito: 'bg-surface-2 text-muted',
   trial: 'bg-info/15 text-info',
-  pro: 'bg-wine-dim text-wine-tint',
+  pro: 'bg-marca-dim text-marca-tint',
 };

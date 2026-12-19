@@ -139,7 +139,7 @@ describe('pacote (escolha + extras) e entrega (download direto) (e2e)', () => {
     const cartao = { token: 'tok_cartao_teste_123456789', paymentMethodId: 'visa', parcelas: 1, email: 'ana@exemplo.com', cpf: COMPRADOR.cpf };
     const pago = await api().post(`/api/publico/pedidos/${extra.body.id}/cartao`).send(cartao).expect(200);
     expect(pago.body.status).toBe('PAGO');
-    expect(criados[0]).not.toHaveProperty('application_fee'); // ensaio: sem comissão do FotoRAW
+    expect(criados[0]).not.toHaveProperty('application_fee'); // ensaio: sem comissão do SeuPercurso Clik
   });
 
   it('pacote sem foto extra: passar do incluído é recusado', async () => {

@@ -11,7 +11,7 @@ const envValida = {
   STORAGE_BUCKET_PREVIEWS: 'previews',
   STORAGE_BUCKET_ORIGINAIS: 'originais',
   STORAGE_PREVIEWS_URL_PUBLICA: 'http://localhost:9000/previews',
-  EMAIL_REMETENTE: 'FotoRAW <x@y.z>',
+  EMAIL_REMETENTE: 'SeuPercurso Clik <x@y.z>',
 };
 
 describe('validarEnv', () => {

@@ -121,7 +121,7 @@ const recursosLista = computed(() => {
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-2xl font-semibold">{{ d.conta.nome }}</h1>
+            <h1 class="text-2xl font-extrabold tracking-tight">{{ d.conta.nome }}</h1>
             <UiEtiqueta :cor="corStatus[d.conta.status]">{{
               rotuloStatus[d.conta.status]
             }}</UiEtiqueta>
@@ -139,7 +139,7 @@ const recursosLista = computed(() => {
           <a
             :href="`${webUrl}/@${d.conta.slug}`"
             target="_blank"
-            class="text-sm text-wine-tint hover:underline"
+            class="text-sm text-link hover:underline"
             >fotoraw.com.br/@{{ d.conta.slug }}</a
           >
         </div>
@@ -253,7 +253,7 @@ const recursosLista = computed(() => {
           class="px-3 py-2 text-sm capitalize"
           :class="
             aba === a
-              ? 'border-b-2 border-wine font-medium text-text'
+              ? 'border-b-2 border-marca font-medium text-text'
               : 'text-muted hover:text-text'
           "
           @click="aba = a"
@@ -404,7 +404,7 @@ const recursosLista = computed(() => {
             <a
               :href="`${webUrl}/@${d.conta.slug}/${g.slug}`"
               target="_blank"
-              class="font-medium hover:text-wine-tint"
+              class="font-medium hover:text-marca-tint"
               >{{ g.titulo }}</a
             >
           </td>
@@ -448,7 +448,7 @@ const recursosLista = computed(() => {
 
       <p class="text-xs text-muted">
         Painel do fotógrafo:
-        <a :href="fotografoUrl" target="_blank" class="text-wine-tint hover:underline">{{
+        <a :href="fotografoUrl" target="_blank" class="text-link hover:underline">{{
           fotografoUrl
         }}</a>
       </p>

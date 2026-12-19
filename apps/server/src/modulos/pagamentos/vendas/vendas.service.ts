@@ -56,7 +56,7 @@ class PedidoIndisponivelExcecao extends DominioExcecao {
 /**
  * Venda avulsa de fotos com split no Mercado Pago:
  * - o pagamento é criado com o token OAuth do fotógrafo → o dinheiro cai na conta dele;
- * - `application_fee` = comissão do FotoRAW, retida pelo MP na conta do FotoRAW;
+ * - `application_fee` = comissão do SeuPercurso Clik, retida pelo MP na conta do SeuPercurso Clik;
  * - a taxa do MP fica com o fotógrafo (padrão de mercado; ver docs).
  * Preço, comissão e repasse são sempre calculados aqui — nada vem do navegador.
  * Confirmação por três caminhos (todos idempotentes): resposta do cartão, webhook
@@ -238,9 +238,9 @@ export class VendasService {
   private corpoBase(pedido: { id: string; numero: number; totalCentavos: number; comissaoCentavos: number }, titulo: string) {
     return {
       transaction_amount: reais(pedido.totalCentavos),
-      description: `FotoRAW #${pedido.numero} — fotos de ${titulo}`.slice(0, 200),
+      description: `SeuPercurso Clik #${pedido.numero} — fotos de ${titulo}`.slice(0, 200),
       external_reference: pedido.id,
-      statement_descriptor: 'FOTORAW',
+      statement_descriptor: 'SEUPERCURSO',
       ...(pedido.comissaoCentavos > 0 ? { application_fee: reais(pedido.comissaoCentavos) } : {}),
       metadata: { pedido_numero: pedido.numero },
     };

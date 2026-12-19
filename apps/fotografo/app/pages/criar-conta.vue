@@ -82,12 +82,12 @@ async function enviar() {
 </script>
 
 <template>
-  <form class="card space-y-5 p-6 shadow-2xl shadow-black/40 sm:p-8" @submit.prevent="enviar">
+  <form class="card space-y-5 p-6 shadow-2xl shadow-slate-900/10 sm:p-8" @submit.prevent="enviar">
     <div>
-      <h1 class="text-xl font-semibold">Criar conta</h1>
+      <h1 class="text-xl font-extrabold tracking-tight uppercase">Criar conta</h1>
       <p class="mt-1 text-sm text-muted">
         Leva um minuto. Já tem conta?
-        <NuxtLink to="/entrar" class="text-wine-tint hover:underline">Entrar</NuxtLink>
+        <NuxtLink to="/entrar" class="text-link hover:underline">Entrar</NuxtLink>
       </p>
     </div>
 
@@ -106,7 +106,7 @@ async function enviar() {
     <label class="block">
       <span class="rotulo">Seu endereço</span>
       <span
-        class="campo flex items-center gap-0 px-0 focus-within:border-wine focus-within:ring-2 focus-within:ring-wine-dim"
+        class="campo flex items-center gap-0 px-0 focus-within:border-marca focus-within:ring-2 focus-within:ring-marca-dim"
         :class="{ 'border-danger': erros.slug }"
       >
         <span class="select-none whitespace-nowrap pl-3 text-sm text-muted">fotoraw.com.br/@</span>
@@ -144,7 +144,7 @@ async function enviar() {
         Senha
         <button
           type="button"
-          class="normal-case tracking-normal text-wine-tint hover:underline"
+          class="normal-case tracking-normal text-link hover:underline"
           @click="mostrarSenha = !mostrarSenha"
         >
           {{ mostrarSenha ? 'Ocultar' : 'Mostrar' }}
@@ -198,7 +198,7 @@ async function enviar() {
       {{ enviando ? 'Criando…' : 'Criar conta grátis' }}
     </UiBotao>
 
-    <p class="text-center text-xs text-muted/80">
+    <p class="text-center text-xs text-muted">
       Ao criar a conta você concorda com os
       <a :href="`${$config.public.webUrl}/termos`" class="underline-offset-2 hover:underline"
         >termos</a

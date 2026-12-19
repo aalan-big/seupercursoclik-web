@@ -99,7 +99,7 @@ async function criar() {
   <div class="mx-auto max-w-3xl space-y-5">
     <NuxtLink to="/assinaturas" class="text-sm text-muted hover:text-text">← Assinaturas</NuxtLink>
     <div>
-      <h1 class="text-2xl font-semibold">Nova assinatura manual</h1>
+      <h1 class="text-2xl font-extrabold tracking-tight uppercase">Nova assinatura manual</h1>
       <p class="text-sm text-muted">
         Pra quem paga por Pix ou transferência. A 1ª fatura nasce junto; marcada paga, a licença PRO
         vale até o fim do período e a próxima fatura já fica pendente.
@@ -138,7 +138,7 @@ async function criar() {
           </div>
           <button
             type="button"
-            class="text-xs text-wine-tint hover:underline"
+            class="text-xs text-link hover:underline"
             @click="conta = null"
           >
             trocar
@@ -204,7 +204,7 @@ async function criar() {
         <label
           class="mt-4 flex cursor-pointer items-start gap-3 rounded-lg border border-border px-3 py-2.5 text-sm"
         >
-          <input v-model="form.jaPaga" type="checkbox" class="mt-0.5 size-4 accent-wine" />
+          <input v-model="form.jaPaga" type="checkbox" class="mt-0.5 size-4 accent-marca" />
           <span>
             <span class="block font-medium">Já recebi o pagamento</span>
             <span class="block text-xs text-muted"

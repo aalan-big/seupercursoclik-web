@@ -50,7 +50,7 @@ export class NotificacoesAdminController {
   @Post('testar')
   async testar(@ContaAtual() admin: Conta) {
     const entregues = await this.notificacoes.avisarAdmins(
-      { titulo: 'FotoRAW', corpo: 'Notificações ativadas neste aparelho 🎉', url: '/assinaturas' },
+      { titulo: 'SeuPercurso Clik', corpo: 'Notificações ativadas neste aparelho 🎉', url: '/assinaturas' },
       admin.id,
     );
     return { entregues };

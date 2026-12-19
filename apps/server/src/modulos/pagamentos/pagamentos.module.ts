@@ -13,7 +13,7 @@ import { MercadoPagoWebhookService } from './webhooks/mercadopago-webhook.servic
 
 /**
  * Dinheiro entrando: mensalidades dos planos (Assinaturas do Mercado Pago na conta do
- * FotoRAW) e, depois, as vendas de fotos com split. Planos e admin usam daqui.
+ * SeuPercurso Clik) e, depois, as vendas de fotos com split. Planos e admin usam daqui.
  */
 @Module({
   imports: [LicencasModule, NotificacoesModule],

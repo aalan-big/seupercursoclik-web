@@ -213,7 +213,7 @@ const fotosFiltradas = computed(() => {
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-2xl font-bold tracking-tight text-text">
+            <h1 class="text-2xl font-extrabold uppercase tracking-tight text-text">
               {{ galeria.titulo }}
             </h1>
             <UiEtiqueta :cor="corStatus[galeria.status]">
@@ -222,7 +222,7 @@ const fotosFiltradas = computed(() => {
             <UiEtiqueta cor="bg-surface-2 text-muted">
               {{ rotuloModalidade[galeria.modalidade] }}
             </UiEtiqueta>
-            <UiEtiqueta v-if="galeria.visibilidade === 'PRIVADA'" cor="bg-wine/80 text-white">
+            <UiEtiqueta v-if="galeria.visibilidade === 'PRIVADA'" cor="bg-marca text-sobre-marca">
               Galeria Privada
             </UiEtiqueta>
           </div>
@@ -238,7 +238,7 @@ const fotosFiltradas = computed(() => {
           <a
             :href="galeria.linkPublico"
             target="_blank"
-            class="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text transition-colors hover:border-wine hover:text-wine-tint"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text transition-colors hover:border-marca hover:text-marca-tint"
           >
             <svg
               viewBox="0 0 24 24"
@@ -295,7 +295,7 @@ const fotosFiltradas = computed(() => {
                 </span>
                 <button
                   type="button"
-                  class="text-xs text-wine-tint hover:underline"
+                  class="text-xs text-link hover:underline"
                   @click="copiarCodigo"
                 >
                   {{ codigoCopiado ? 'Copiado!' : 'Copiar' }}
@@ -307,7 +307,7 @@ const fotosFiltradas = computed(() => {
             <div class="mt-3">
               <span class="text-[11px] text-muted">Link público:</span>
               <div class="mt-1 flex items-center gap-1.5">
-                <span class="truncate text-xs font-medium text-wine-tint">
+                <span class="truncate text-xs font-medium text-marca-tint">
                   {{ galeria.linkPublico }}
                 </span>
                 <button
@@ -355,7 +355,7 @@ const fotosFiltradas = computed(() => {
             <button
               v-if="galeria.modoVenda !== 'ENTREGA' && !editandoValores"
               type="button"
-              class="rounded-md border border-wine/60 px-2.5 py-1 text-xs font-semibold text-wine-tint transition-colors hover:bg-wine hover:text-white"
+              class="rounded-md border border-marca/60 px-2.5 py-1 text-xs font-semibold text-marca-tint transition-colors hover:bg-marca hover:text-sobre-marca"
               @click="abrirValores"
             >
               Editar valores
@@ -372,7 +372,7 @@ const fotosFiltradas = computed(() => {
                 v-model="valores.precoFoto"
                 inputmode="decimal"
                 placeholder="15,00"
-                class="h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm outline-none focus:border-wine"
+                class="h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm outline-none focus:border-marca"
               />
             </label>
             <template v-if="galeria.modoVenda === 'PACOTE'">
@@ -381,7 +381,7 @@ const fotosFiltradas = computed(() => {
                 <input
                   v-model="valores.fotosIncluidas"
                   inputmode="numeric"
-                  class="h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm outline-none focus:border-wine"
+                  class="h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm outline-none focus:border-marca"
                 />
               </label>
               <label class="block">
@@ -389,7 +389,7 @@ const fotosFiltradas = computed(() => {
                 <input
                   v-model="valores.precoPacote"
                   inputmode="decimal"
-                  class="h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm outline-none focus:border-wine"
+                  class="h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm outline-none focus:border-marca"
                 />
               </label>
             </template>
@@ -427,7 +427,7 @@ const fotosFiltradas = computed(() => {
           </dl>
 
           <p v-if="!editandoValores" class="mt-4 text-[11px] text-muted">
-            O modo de venda muda no FotoRAW Desktop. Se publicar de novo pelo desktop, valem os valores de lá.
+            O modo de venda muda no SeuPercurso Clik Desktop. Se publicar de novo pelo desktop, valem os valores de lá.
           </p>
         </div>
 
@@ -456,7 +456,7 @@ const fotosFiltradas = computed(() => {
       <section class="card p-5">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 class="font-semibold text-text">Fotos publicadas ({{ galeria.fotos.length }})</h2>
+            <h2 class="font-bold text-text">Fotos publicadas ({{ galeria.fotos.length }})</h2>
             <p class="text-xs text-muted">
               Pré-visualizações com marca d'água enviadas do desktop.
             </p>
@@ -468,7 +468,7 @@ const fotosFiltradas = computed(() => {
               v-model="buscaFoto"
               type="text"
               placeholder="Filtrar por nº de peito..."
-              class="w-full rounded-lg border border-border bg-surface-2 py-1.5 pl-8 pr-3 text-xs text-text placeholder-muted focus:border-wine focus:outline-none"
+              class="w-full rounded-lg border border-border bg-surface-2 py-1.5 pl-8 pr-3 text-xs text-text placeholder-muted focus:border-marca focus:outline-none"
             />
             <svg
               viewBox="0 0 24 24"

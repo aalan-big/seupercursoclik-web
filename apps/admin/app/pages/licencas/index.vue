@@ -46,7 +46,7 @@ const vencida = (l: Licenca) =>
   <div class="mx-auto max-w-6xl space-y-4">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-semibold">Licenças</h1>
+        <h1 class="text-2xl font-extrabold tracking-tight uppercase">Licenças</h1>
         <p class="text-sm text-muted">{{ lista?.total ?? 0 }} licenças</p>
       </div>
       <UiBotao to="/licencas/emitir">Emitir licença</UiBotao>
@@ -105,7 +105,7 @@ const vencida = (l: Licenca) =>
         @click="aberta = l"
       >
         <td class="px-4 py-2.5">
-          <span class="block font-medium hover:text-wine-tint">{{ l.conta?.nome }}</span>
+          <span class="block font-medium hover:text-marca-tint">{{ l.conta?.nome }}</span>
           <span class="block text-xs text-muted">@{{ l.conta?.slug }}</span>
         </td>
         <td class="px-4 py-2.5 font-mono text-xs">{{ l.chave }}</td>

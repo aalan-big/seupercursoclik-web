@@ -25,7 +25,7 @@ async function enviar() {
 <template>
   <div class="card mt-6 space-y-4 p-6">
     <div>
-      <h1 class="text-lg font-semibold">Recuperar senha</h1>
+      <h1 class="text-lg font-extrabold tracking-tight uppercase">Recuperar senha</h1>
       <p class="mt-0.5 text-sm text-muted">A gente manda um link que vale por 30 minutos.</p>
     </div>
 
@@ -48,7 +48,7 @@ async function enviar() {
       />
       <UiBotao type="submit" tamanho="lg" class="w-full" :disabled="enviando">Enviar link</UiBotao>
       <p class="text-center text-sm text-muted">
-        <NuxtLink to="/entrar" class="text-wine-tint hover:underline">Lembrei a senha</NuxtLink>
+        <NuxtLink to="/entrar" class="text-link hover:underline">Lembrei a senha</NuxtLink>
       </p>
     </form>
   </div>

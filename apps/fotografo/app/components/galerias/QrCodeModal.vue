@@ -129,9 +129,9 @@ function baixarQrCode() {
       <!-- código de acesso destacado (se galeria privada) -->
       <div
         v-if="codigoAcesso"
-        class="mt-5 rounded-lg border border-wine/30 bg-wine-dim/50 p-3 text-center"
+        class="mt-5 rounded-lg border border-marca/30 bg-marca-dim/50 p-3 text-center"
       >
-        <p class="text-xs font-medium uppercase tracking-wider text-wine-tint">
+        <p class="text-xs font-medium uppercase tracking-wider text-marca-tint">
           Código de acesso (galeria privada)
         </p>
         <div class="mt-1 flex items-center justify-center gap-2">
@@ -152,7 +152,7 @@ function baixarQrCode() {
       <div class="mt-4">
         <label class="text-xs text-muted">Link público da vitrine</label>
         <div class="mt-1 flex items-center gap-2 rounded-lg border border-border bg-bg p-1.5 pl-3">
-          <span class="truncate text-xs font-medium text-wine-tint">{{ link }}</span>
+          <span class="truncate text-xs font-medium text-marca-tint">{{ link }}</span>
           <button
             type="button"
             class="ml-auto shrink-0 rounded-md bg-surface-2 px-2.5 py-1 text-xs font-medium text-text transition-colors hover:bg-surface"

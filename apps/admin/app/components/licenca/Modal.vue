@@ -132,12 +132,12 @@ const opcoesDias = [7, 14, 30, 90];
           role="dialog"
           aria-modal="true"
           :aria-label="`Licença ${l.chave}`"
-          class="w-full max-w-lg rounded-xl border border-border bg-surface shadow-2xl shadow-black/60"
+          class="w-full max-w-lg rounded-xl border border-border bg-surface shadow-2xl shadow-slate-900/10"
         >
           <!-- topo -->
           <header class="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
             <div class="min-w-0">
-              <h2 class="truncate text-lg font-semibold">{{ l.conta?.nome }}</h2>
+              <h2 class="truncate text-lg font-bold">{{ l.conta?.nome }}</h2>
               <p class="text-xs text-muted">
                 @{{ l.conta?.slug }} · <span class="font-mono">{{ l.chave }}</span>
               </p>
@@ -197,7 +197,7 @@ const opcoesDias = [7, 14, 30, 90];
                   class="h-9 rounded-lg border px-3 text-sm font-medium transition-colors"
                   :class="
                     dias === n
-                      ? 'border-wine bg-wine-dim text-wine-tint'
+                      ? 'border-marca bg-marca-dim text-marca-tint'
                       : 'border-border hover:border-muted/40'
                   "
                   @click="dias = n"
@@ -212,7 +212,7 @@ const opcoesDias = [7, 14, 30, 90];
                   inputmode="numeric"
                   placeholder="outro"
                   class="campo h-9 w-24"
-                  :class="{ 'border-wine': dias === null }"
+                  :class="{ 'border-marca': dias === null }"
                   @focus="dias = null"
                 />
               </div>
@@ -280,7 +280,7 @@ const opcoesDias = [7, 14, 30, 90];
             </NuxtLink>
             <NuxtLink
               :to="`/licencas/emitir?contaId=${l.contaId}`"
-              class="font-medium text-wine-tint hover:underline"
+              class="font-medium text-link hover:underline"
             >
               Trocar por cortesia ou vitalícia
             </NuxtLink>

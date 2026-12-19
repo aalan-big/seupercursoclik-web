@@ -179,7 +179,7 @@ const rotuloMetodoRepasse: Record<MetodoRepasse, string> = {
     <!-- Cabeçalho -->
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 class="text-2xl font-semibold tracking-tight">Financeiro</h1>
+        <h1 class="text-2xl font-extrabold uppercase tracking-tight">Financeiro</h1>
         <p class="text-sm text-muted">
           Gerencie seu saldo disponível para repasse, preferências fiscais e integração com Mercado Pago.
         </p>
@@ -270,7 +270,7 @@ const rotuloMetodoRepasse: Record<MetodoRepasse, string> = {
           {{ moeda(saldo?.totalComissaoCentavos ?? 0) }}
         </p>
         <p class="mt-1 text-xs text-muted">
-          Retido operacional FotoRAW
+          Retido operacional SeuPercurso Clik
         </p>
       </div>
     </div>
@@ -297,7 +297,7 @@ const rotuloMetodoRepasse: Record<MetodoRepasse, string> = {
         <div v-if="saldo?.conexaoMercadoPago.conectado" class="space-y-4">
           <div class="rounded-lg border border-border bg-surface-2/40 p-4">
             <div class="flex items-center gap-3">
-              <div class="flex size-10 items-center justify-center rounded-lg bg-wine-dim text-wine-tint">
+              <div class="flex size-10 items-center justify-center rounded-lg bg-marca-dim text-marca-tint">
                 <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2">
                   <rect x="2" y="5" width="20" height="14" rx="2" />
                   <line x1="2" y1="10" x2="22" y2="10" />
@@ -343,7 +343,7 @@ const rotuloMetodoRepasse: Record<MetodoRepasse, string> = {
           </div>
 
           <p class="text-xs text-muted leading-relaxed">
-            Ao conectar, seus tokens de acesso são armazenados com criptografia em repouso (AES-256-GCM). O FotoRAW nunca tem acesso a senhas ou dados bancários confidenciais.
+            Ao conectar, seus tokens de acesso são armazenados com criptografia em repouso (AES-256-GCM). O SeuPercurso Clik nunca tem acesso a senhas ou dados bancários confidenciais.
           </p>
 
           <div class="pt-2">
@@ -373,7 +373,7 @@ const rotuloMetodoRepasse: Record<MetodoRepasse, string> = {
             <input
               v-model="taxasParaCliente"
               type="checkbox"
-              class="mt-1 size-4 rounded border-border bg-bg text-wine focus:ring-wine"
+              class="mt-1 size-4 rounded border-border bg-bg text-marca focus:ring-marca"
             />
             <div class="text-xs">
               <span class="font-medium text-text block">Repassar taxas de pagamento ao cliente</span>
@@ -453,7 +453,7 @@ const rotuloMetodoRepasse: Record<MetodoRepasse, string> = {
                 {{ dataHora(repasse.pagoEm) }}
               </td>
               <td class="py-3.5 text-xs text-muted">
-                <span v-if="repasse.comprovanteKey" class="text-wine-tint hover:underline cursor-pointer">
+                <span v-if="repasse.comprovanteKey" class="text-link hover:underline cursor-pointer">
                   Ver recibo
                 </span>
                 <span v-else-if="repasse.provedorTransferenciaId" class="font-mono text-[11px]">

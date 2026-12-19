@@ -18,7 +18,7 @@ const conectados = computed(() => lista.value?.filter((d) => d.conectado).length
 const revogando = ref<string | null>(null);
 const erro = ref('');
 async function revogar(d: Dispositivo) {
-  if (!confirm(`Desconectar "${d.nome}"? O FotoRAW dessa máquina vai pedir login de novo.`)) return;
+  if (!confirm(`Desconectar "${d.nome}"? O SeuPercurso Clik dessa máquina vai pedir login de novo.`)) return;
   revogando.value = d.id;
   erro.value = '';
   try {
@@ -38,9 +38,9 @@ const quando = (iso: string | null) =>
 <template>
   <div class="mx-auto max-w-3xl space-y-6">
     <div>
-      <h1 class="text-2xl font-semibold">Dispositivos</h1>
+      <h1 class="text-2xl font-extrabold tracking-tight uppercase">Dispositivos</h1>
       <p class="text-sm text-muted">
-        Máquinas com o FotoRAW desktop conectado a esta conta.
+        Máquinas com o SeuPercurso Clik desktop conectado a esta conta.
         <template v-if="limite !== null">
           Sua licença permite <strong>{{ limite }}</strong> — {{ conectados }} em uso.
         </template>
@@ -56,7 +56,7 @@ const quando = (iso: string | null) =>
     <div v-else-if="!lista?.length" class="card p-8 text-center">
       <p class="font-medium">Nenhuma máquina conectada</p>
       <p class="mt-1 text-sm text-muted">
-        Abra o FotoRAW no computador e entre com
+        Abra o SeuPercurso Clik no computador e entre com
         <strong class="text-text">{{ sessao.conta?.email }}</strong
         >.
       </p>

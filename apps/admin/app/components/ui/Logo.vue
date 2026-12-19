@@ -1,29 +1,18 @@
 <script setup lang="ts">
 /**
- * Logo oficial (public/imagens/logo.jpg). O arquivo tem fundo preto sólido;
- * `mix-blend-screen` faz o preto sumir sobre qualquer superfície escura.
- *
- * - completa: câmera + wordmark + tagline (hero, login)
- * - wordmark: recorte só do "FotoRaw" (cabeçalho)
+ * Logo oficial (leão do SeuPercurso + "Clik", fonte Days One), PNG transparente.
+ * A altura vem de quem usa (`class="h-9"`); `clara` é a versão pra fundo escuro ou foto.
  */
-withDefaults(defineProps<{ variante?: 'completa' | 'wordmark' }>(), { variante: 'completa' });
+defineProps<{ clara?: boolean }>();
 </script>
 
 <template>
   <img
-    v-if="variante === 'completa'"
-    src="/imagens/logo.jpg"
-    alt="FotoRAW — mais do que fotos, histórias reais"
-    class="mix-blend-screen"
+    :src="clara ? '/imagens/logo-clara.png' : '/imagens/logo.png'"
+    alt="SeuPercurso Clik"
+    width="1148"
+    height="274"
+    class="w-auto"
     decoding="async"
   />
-  <span v-else class="block h-9 w-40 overflow-hidden" aria-label="FotoRAW">
-    <img
-      src="/imagens/logo.jpg"
-      alt="FotoRAW"
-      class="size-full object-cover mix-blend-screen"
-      style="object-position: center 62%"
-      decoding="async"
-    />
-  </span>
 </template>

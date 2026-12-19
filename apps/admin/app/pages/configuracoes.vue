@@ -74,7 +74,7 @@ function restaurarPadrao(c: Configuracao) {
 <template>
   <div class="mx-auto max-w-3xl space-y-4">
     <div>
-      <h1 class="text-2xl font-semibold">Configurações</h1>
+      <h1 class="text-2xl font-extrabold tracking-tight uppercase">Configurações</h1>
       <p class="text-sm text-muted">Valem na hora, sem deploy. Cada alteração vai pra auditoria.</p>
     </div>
 
@@ -88,13 +88,13 @@ function restaurarPadrao(c: Configuracao) {
           <div class="min-w-0">
             <label :for="c.chave" class="block text-sm font-medium">{{ c.rotulo }}</label>
             <p class="text-xs text-muted">{{ c.descricao }}</p>
-            <p class="mt-1 text-[11px] text-muted/80">
+            <p class="mt-1 text-[11px] text-muted">
               <span class="font-mono">{{ c.chave }}</span>
               · padrão {{ c.padrao }}
               <button
                 v-if="String(c.valor) !== String(c.padrao) || rascunho[c.chave] !== undefined"
                 type="button"
-                class="ml-1 text-wine-tint hover:underline"
+                class="ml-1 text-link hover:underline"
                 @click="restaurarPadrao(c)"
               >
                 restaurar

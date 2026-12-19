@@ -1,12 +1,12 @@
 <script setup lang="ts">
 // RASCUNHO — revisar na Fase 7 (pré-lançamento: termos e LGPD com quem cuida do jurídico).
-useSeoMeta({ title: 'Termos de compra', description: 'Como funciona a compra de fotos no FotoRAW.' });
+useSeoMeta({ title: 'Termos de compra', description: 'Como funciona a compra de fotos no SeuPercurso Clik.' });
 
 const secoes = [
   {
     titulo: 'Quem vende',
     texto:
-      'As fotos são vendidas pelo fotógrafo responsável pela galeria. O FotoRAW é a plataforma que hospeda a galeria, intermedia o pagamento e entrega os arquivos.',
+      'As fotos são vendidas pelo fotógrafo responsável pela galeria. O SeuPercurso Clik é a plataforma que hospeda a galeria, intermedia o pagamento e entrega os arquivos.',
   },
   {
     titulo: 'O que você compra',
@@ -21,7 +21,7 @@ const secoes = [
   {
     titulo: 'Pagamento',
     texto:
-      'O pagamento é feito por Pix ou cartão de crédito, processado pelo Mercado Pago. O FotoRAW não vê nem guarda os dados do seu cartão. O valor cobrado é o mostrado no carrinho, sem taxas adicionais.',
+      'O pagamento é feito por Pix ou cartão de crédito, processado pelo Mercado Pago. O SeuPercurso Clik não vê nem guarda os dados do seu cartão. O valor cobrado é o mostrado no carrinho, sem taxas adicionais.',
   },
   {
     titulo: 'Entrega',
@@ -43,10 +43,10 @@ const secoes = [
 
 <template>
   <div class="mx-auto max-w-3xl px-6 py-16">
-    <h1 class="text-3xl font-bold tracking-tight">Termos de compra</h1>
-    <p class="mt-2 text-muted">Como funciona a compra de fotos no FotoRAW, em poucas palavras.</p>
+    <h1 class="text-3xl font-extrabold uppercase tracking-tight">Termos de compra</h1>
+    <p class="mt-2 text-muted">Como funciona a compra de fotos no SeuPercurso Clik, em poucas palavras.</p>
     <section v-for="s in secoes" :key="s.titulo" class="mt-8">
-      <h2 class="text-lg font-semibold">{{ s.titulo }}</h2>
+      <h2 class="text-lg font-bold">{{ s.titulo }}</h2>
       <p class="mt-2 leading-relaxed text-muted">{{ s.texto }}</p>
     </section>
   </div>

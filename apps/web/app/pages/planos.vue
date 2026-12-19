@@ -37,7 +37,7 @@ function itens(p: PlanoPublico): { texto: string; ok: boolean }[] {
       texto:
         p.comissaoEventoPct > 0
           ? `Taxa de ${pct(p.comissaoEventoPct)}% por venda de evento`
-          : 'Sem taxa do FotoRAW nas vendas',
+          : 'Sem taxa do SeuPercurso Clik nas vendas',
       ok: true,
     },
   ];
@@ -80,8 +80,8 @@ const destaque = computed(
 <template>
   <div class="mx-auto max-w-6xl px-6 py-16 md:py-24">
     <div class="max-w-2xl">
-      <p class="text-sm font-medium uppercase tracking-[0.2em] text-wine-tint">Para fotógrafos</p>
-      <h1 class="mt-3 text-3xl font-bold leading-tight tracking-tight md:text-4xl">Planos</h1>
+      <p class="text-sm font-medium uppercase tracking-[0.2em] text-marca-tint">Para fotógrafos</p>
+      <h1 class="mt-3 text-3xl font-extrabold uppercase leading-tight tracking-tight md:text-4xl">Planos</h1>
       <p class="mt-4 text-lg leading-relaxed text-muted">
         Comece de graça vendendo fotos de evento. Quando precisar de mais espaço, de taxa menor ou
         dos ensaios e da gestão do estúdio, assine — mensal, no cartão, cancele quando quiser.
@@ -97,17 +97,17 @@ const destaque = computed(
         v-for="p in planos"
         :key="p.codigo"
         class="card relative flex flex-col justify-between p-7"
-        :class="p.codigo === destaque ? 'border-wine/60' : ''"
+        :class="p.codigo === destaque ? 'border-marca/60' : ''"
       >
         <span
           v-if="p.codigo === destaque"
-          class="absolute -top-3 right-5 rounded-full bg-wine px-3 py-0.5 text-[11px] font-semibold text-white"
+          class="absolute -top-3 right-5 rounded-full bg-marca px-3 py-0.5 text-[11px] font-semibold text-sobre-marca"
         >
           Recomendado
         </span>
 
         <div>
-          <h2 class="text-xl font-semibold">{{ p.nome }}</h2>
+          <h2 class="text-xl font-bold">{{ p.nome }}</h2>
           <p class="mt-1 text-sm text-muted">{{ descricao(p) }}</p>
 
           <div class="mt-5 flex items-baseline gap-1">
@@ -133,14 +133,14 @@ const destaque = computed(
               <svg
                 v-else
                 viewBox="0 0 24 24"
-                class="mt-0.5 size-4 shrink-0 text-muted/60"
+                class="mt-0.5 size-4 shrink-0 text-muted"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2.5"
               >
                 <path d="M7 7l10 10M17 7 7 17" />
               </svg>
-              <span :class="item.ok ? 'text-text' : 'text-muted/70'">{{ item.texto }}</span>
+              <span :class="item.ok ? 'text-text' : 'text-muted'">{{ item.texto }}</span>
             </li>
           </ul>
         </div>
@@ -162,7 +162,7 @@ const destaque = computed(
       </p>
       <p>
         <strong class="text-text">O dinheiro das vendas é seu.</strong> O pagamento do cliente cai
-        direto na sua conta do Mercado Pago; a taxa do FotoRAW (quando houver) sai na hora.
+        direto na sua conta do Mercado Pago; a taxa do SeuPercurso Clik (quando houver) sai na hora.
       </p>
       <p>
         <strong class="text-text">Taxas do Mercado Pago à parte.</strong> Pix e cartão têm a tarifa

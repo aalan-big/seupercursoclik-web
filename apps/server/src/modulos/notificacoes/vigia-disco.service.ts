@@ -72,7 +72,7 @@ export function decidirAviso(
     aviso: {
       titulo: `${nivel === 'critico' ? '🚨' : '⚠️'} Disco da VPS em ${uso.usoPct}%`,
       corpo:
-        `${livre}. Se encher, o banco do SeuPercurso e o do FotoRAW param. ` +
+        `${livre}. Se encher, o banco do SeuPercurso e o do SeuPercurso Clik param. ` +
         'Veja o que cresceu: du -xh / --max-depth=2 | sort -h | tail',
     },
   };

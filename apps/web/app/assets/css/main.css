@@ -17,7 +17,7 @@
 
 /* utilitários curtos da vitrine */
 @utility card {
-  @apply bg-surface border border-border rounded-lg;
+  @apply bg-surface border border-border rounded-xl shadow-sm;
 }
 
 @utility pastilha {

@@ -265,7 +265,7 @@ function itensDoPlano(p: PlanoCatalogo): string[] {
     `${gb(p.limiteArmazenamentoMb)} de armazenamento na nuvem`,
     p.comissaoEventoPct > 0
       ? `Vendas de evento com taxa de ${pct(p.comissaoEventoPct)}%`
-      : 'Vendas de evento sem taxa do FotoRAW',
+      : 'Vendas de evento sem taxa do SeuPercurso Clik',
   ];
   if (p.limiteGaleriasAtivas === null && p.limiteFotosPorGaleria === null) {
     itens.push('Galerias e fotos sem limite de quantidade');
@@ -307,9 +307,9 @@ const recursosLicenca = computed(() => {
     <!-- Cabeçalho -->
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 class="text-2xl font-semibold tracking-tight">Plano & Assinatura</h1>
+        <h1 class="text-2xl font-extrabold uppercase tracking-tight">Plano & Assinatura</h1>
         <p class="text-sm text-muted">
-          Gerencie seu plano atual, chave de ativação do FotoRAW Desktop, limites de uso e cobranças.
+          Gerencie seu plano atual, chave de ativação do SeuPercurso Clik Desktop, limites de uso e cobranças.
         </p>
       </div>
 
@@ -387,20 +387,20 @@ const recursosLicenca = computed(() => {
     <!-- 1. Estado TRIAL -->
     <section
       v-if="licenca?.plano === 'trial'"
-      class="relative overflow-hidden rounded-xl border border-wine/40 bg-linear-to-br from-wine-dim via-surface to-surface p-6 sm:p-7"
+      class="relative overflow-hidden rounded-xl border border-marca/40 bg-linear-to-br from-marca-dim via-surface to-surface p-6 sm:p-7"
     >
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div class="flex items-center gap-2.5">
-            <span class="rounded-full bg-wine/30 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-wine-tint border border-wine/40">
+            <span class="rounded-full bg-marca/30 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-marca-tint border border-marca/40">
               Período de Testes (Trial)
             </span>
             <span class="text-xs text-muted">
               Válido até {{ dataCurta(licenca?.validaAte) }}
             </span>
           </div>
-          <h2 class="mt-3 text-xl font-semibold text-text">
-            Você está aproveitando todos os recursos do FotoRAW PRO!
+          <h2 class="mt-3 text-xl font-bold text-text">
+            Você está aproveitando todos os recursos do SeuPercurso Clik PRO!
           </h2>
           <p class="mt-1 max-w-2xl text-sm text-muted">
             Restam <strong class="text-text">{{ licenca?.diasRestantes }} {{ licenca?.diasRestantes === 1 ? 'dia' : 'dias' }}</strong> de teste gratuito. Assine o plano PRO a qualquer momento para garantir a continuidade de seus ensaios, seleções de clientes e sincronização sem bloqueios.
@@ -416,11 +416,11 @@ const recursosLicenca = computed(() => {
       <div class="mt-5 max-w-xl">
         <div class="flex items-center justify-between text-xs text-muted mb-1.5">
           <span>Tempo de teste restante</span>
-          <span class="font-medium text-wine-tint">{{ licenca?.diasRestantes }} de 14 dias</span>
+          <span class="font-medium text-marca-tint">{{ licenca?.diasRestantes }} de 14 dias</span>
         </div>
         <div class="h-2 w-full overflow-hidden rounded-full bg-surface-2">
           <div
-            class="h-full rounded-full bg-linear-to-r from-wine to-wine-tint transition-all duration-500"
+            class="h-full rounded-full bg-linear-to-r from-marca to-marca-tint transition-all duration-500"
             :style="{ width: `${trialPct}%` }"
           />
         </div>
@@ -442,7 +442,7 @@ const recursosLicenca = computed(() => {
               {{ moeda(assinatura.precoCentavos) }}/{{ assinatura.periodicidade === 'ANUAL' ? 'ano' : 'mês' }}
             </span>
           </div>
-          <h2 class="mt-2 text-xl font-semibold text-text">
+          <h2 class="mt-2 text-xl font-bold text-text">
             Plano {{ assinatura.planoNome }}
           </h2>
 
@@ -486,7 +486,7 @@ const recursosLicenca = computed(() => {
           <UiEtiqueta cor="bg-surface-2 text-muted">
             Plano Gratuito
           </UiEtiqueta>
-          <h2 class="mt-2 text-xl font-semibold text-text">
+          <h2 class="mt-2 text-xl font-bold text-text">
             Seu período de teste encerrou
           </h2>
           <p class="mt-1 max-w-2xl text-sm text-muted">
@@ -504,7 +504,7 @@ const recursosLicenca = computed(() => {
     <div class="grid gap-6 lg:grid-cols-2">
       <!-- Card Licença Desktop -->
       <UiCartao
-        titulo="Licença do FotoRAW Desktop"
+        titulo="Licença do SeuPercurso Clik Desktop"
         descricao="Chave de ativação para o aplicativo local no Windows ou macOS."
       >
         <div class="space-y-4">
@@ -561,11 +561,11 @@ const recursosLicenca = computed(() => {
           </div>
 
           <p class="text-xs text-muted leading-relaxed">
-            <strong>Dica de ativação automática:</strong> Ao abrir o FotoRAW Desktop e fazer login com seu e-mail e senha, esta licença é ativada instantaneamente sem necessidade de colar a chave.
+            <strong>Dica de ativação automática:</strong> Ao abrir o SeuPercurso Clik Desktop e fazer login com seu e-mail e senha, esta licença é ativada instantaneamente sem necessidade de colar a chave.
           </p>
 
           <UiBotao :to="`${webUrl}/download`" variante="secundaria" class="w-full">
-            Baixar o FotoRAW Desktop (Windows)
+            Baixar o SeuPercurso Clik Desktop (Windows)
           </UiBotao>
         </div>
       </UiCartao>
@@ -627,7 +627,7 @@ const recursosLicenca = computed(() => {
                 </span>
                 <span :class="rec.ok ? 'text-text' : 'text-muted'">{{ rec.rotulo }}</span>
               </div>
-              <span v-if="!rec.ok" class="text-[10px] font-semibold uppercase text-wine-tint">
+              <span v-if="!rec.ok" class="text-[10px] font-semibold uppercase text-marca-tint">
                 Exige PRO
               </span>
             </li>
@@ -639,7 +639,7 @@ const recursosLicenca = computed(() => {
     <!-- Catálogo de planos pagos (vem do banco; o admin edita preço e limites) -->
     <UiCartao
       id="planos"
-      titulo="Planos FotoRAW"
+      titulo="Planos SeuPercurso Clik"
       descricao="Cobrança mensal automática no cartão de crédito. Cancele quando quiser."
     >
       <div class="grid gap-6 pt-2 md:grid-cols-2 xl:grid-cols-4">
@@ -649,14 +649,14 @@ const recursosLicenca = computed(() => {
           class="relative flex flex-col justify-between rounded-xl border p-5 transition-all"
           :class="
             ehPlanoAtual(p.codigo)
-              ? 'border-wine bg-wine-dim/30'
+              ? 'border-marca bg-marca-dim/30'
               : 'border-border bg-surface-2/20 hover:border-muted/50'
           "
         >
           <div>
             <div class="flex items-center justify-between">
               <h3 class="text-lg font-semibold text-text">{{ p.nome }}</h3>
-              <UiEtiqueta v-if="ehPlanoAtual(p.codigo)" cor="bg-wine/30 text-wine-tint">
+              <UiEtiqueta v-if="ehPlanoAtual(p.codigo)" cor="bg-marca/30 text-marca-tint">
                 Plano Atual
               </UiEtiqueta>
               <UiEtiqueta v-else-if="pedidoPendente(p.codigo)" cor="bg-warning/15 text-warning">
@@ -798,7 +798,7 @@ const recursosLicenca = computed(() => {
           <div id="cartao-assinatura" />
 
           <p class="text-[11px] leading-relaxed text-muted">
-          Os dados do cartão vão direto para o Mercado Pago — o FotoRAW nunca vê o número do
+          Os dados do cartão vão direto para o Mercado Pago — o SeuPercurso Clik nunca vê o número do
           cartão. Para validar, o Mercado Pago pode fazer uma cobrança de valor baixo que é
           devolvida na hora; a 1ª mensalidade é cobrada em até 1 hora.
           </p>

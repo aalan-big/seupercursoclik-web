@@ -31,7 +31,7 @@ async function enviar() {
 <template>
   <form class="card mt-6 space-y-4 p-6" @submit.prevent="enviar">
     <div>
-      <h1 class="text-lg font-semibold">Área do fotógrafo</h1>
+      <h1 class="text-lg font-extrabold tracking-tight uppercase">Área do fotógrafo</h1>
       <p class="mt-0.5 text-sm text-muted">Entre pra ver galerias, vendas e sua conta.</p>
     </div>
 
@@ -56,7 +56,7 @@ async function enviar() {
       <template #acao>
         <NuxtLink
           to="/recuperar-senha"
-          class="normal-case tracking-normal text-wine-tint hover:underline"
+          class="normal-case tracking-normal text-link hover:underline"
         >
           Esqueci a senha
         </NuxtLink>
@@ -69,15 +69,15 @@ async function enviar() {
 
     <p class="text-center text-sm text-muted">
       Ainda não tem conta?
-      <NuxtLink to="/criar-conta" class="text-wine-tint hover:underline"
+      <NuxtLink to="/criar-conta" class="text-link hover:underline"
         >Criar conta grátis</NuxtLink
       >
     </p>
   </form>
 
-  <p class="mt-6 text-center text-xs text-muted/70">
+  <p class="mt-6 text-center text-xs text-muted">
     Comprador de fotos? Você não precisa de conta —
-    <a :href="`${$config.public.webUrl}/eventos`" class="text-wine-tint hover:underline">
+    <a :href="`${$config.public.webUrl}/eventos`" class="text-link hover:underline">
       ache seu evento </a
     >.
   </p>
