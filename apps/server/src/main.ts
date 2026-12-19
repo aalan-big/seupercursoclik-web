@@ -4,7 +4,7 @@ import { NestFactory } from '@nestjs/core';
 import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module.js';
 import { HttpExcecaoFiltro } from './comum/filtros/http-excecao.filtro.js';
-import type { Env } from './config/env.js';
+import { origensPermitidas, type Env } from './config/env.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -16,7 +16,12 @@ async function bootstrap() {
   if (config.get('NODE_ENV') === 'production')
     app.getHttpAdapter().getInstance().set('trust proxy', 1);
   app.enableCors({
-    origin: [config.get('WEB_URL'), config.get('FOTOGRAFO_URL'), config.get('ADMIN_URL')],
+    origin: origensPermitidas({
+      WEB_URL: config.get('WEB_URL'),
+      FOTOGRAFO_URL: config.get('FOTOGRAFO_URL'),
+      ADMIN_URL: config.get('ADMIN_URL'),
+      ORIGENS_EXTRAS: config.get('ORIGENS_EXTRAS'),
+    }),
     credentials: true,
   });
   app.useGlobalFilters(new HttpExcecaoFiltro());

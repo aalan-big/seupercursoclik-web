@@ -15,6 +15,12 @@ export const envSchema = z.object({
   FOTOGRAFO_URL: z.url().default('http://localhost:3002'),
   /** apps/admin */
   ADMIN_URL: z.url().default('http://localhost:3003'),
+  /** outros endereços de site que a API aceita (CORS), separados por vírgula — ex.: o domínio antigo na troca */
+  ORIGENS_EXTRAS: z
+    .string()
+    .default('')
+    .transform((v) => v.split(',').map((s) => s.trim()).filter(Boolean))
+    .pipe(z.array(z.url({ protocol: /^https?$/ }))),
 
   DATABASE_URL: z.string().min(1),
   /** conexão direta p/ migrations (Supabase); opcional, cai em DATABASE_URL */
@@ -66,6 +72,14 @@ export const envSchema = z.object({
 });
 
 export type Env = z.infer<typeof envSchema>;
+
+/** Sites que podem chamar a API pelo navegador. Só a origem conta: barra ou caminho no fim não atrapalha. */
+export function origensPermitidas(
+  env: Pick<Env, 'WEB_URL' | 'FOTOGRAFO_URL' | 'ADMIN_URL' | 'ORIGENS_EXTRAS'>,
+): string[] {
+  const urls = [env.WEB_URL, env.FOTOGRAFO_URL, env.ADMIN_URL, ...env.ORIGENS_EXTRAS];
+  return [...new Set(urls.map((u) => new URL(u).origin))];
+}
 
 /** Em produção, segredos sem default de dev — falta = não sobe. */
 const envProducao = envSchema.superRefine((env, ctx) => {

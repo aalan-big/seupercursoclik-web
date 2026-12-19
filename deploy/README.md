@@ -155,6 +155,66 @@ publicar        # como root, de qualquer pasta (ou: cd fotoraw && bash deploy/pu
 `git pull` → `pnpm install` → build → `prisma migrate deploy` → `pm2 reload` (sem derrubar).
 Logs: `logs` ou `pm2f logs server`. Status: `pm2f status`.
 
+## Trocar o domínio (fotoraw.com.br → clik*.seupercurso.esp.br)
+
+Os dois domínios funcionam juntos durante a troca, e cada passo tem volta. Antes: snapshot na Hostinger.
+`fotos.fotoraw.com.br` (R2) e `api.fotoraw.com.br` **não saem do ar**: as fotos publicadas e o desktop 0.4.0 usam.
+
+**1. Nginx do domínio novo** (o site atual não muda). Certificado: Cloudflare → `seupercurso.esp.br` →
+SSL/TLS → Origin Server → Create certificate (`*.seupercurso.esp.br`). Só criar; não mudar o modo SSL da
+zona, que é a do SeuPercurso.
+
+```bash
+mkdir -p /etc/ssl/clik    # cole origem.pem e origem.key aqui
+chmod 600 /etc/ssl/clik/origem.key
+cp /home/fotoraw/fotoraw/deploy/nginx-clik.conf /etc/nginx/sites-available/clik
+ln -s /etc/nginx/sites-available/clik /etc/nginx/sites-enabled/clik
+nginx -t && systemctl reload nginx
+curl -s https://clik-api.seupercurso.esp.br/api/saude
+```
+
+Voltar: `rm /etc/nginx/sites-enabled/clik && nginx -t && systemctl reload nginx`.
+
+**2. Mercado Pago:** na aplicação, acrescente a URL de redirecionamento
+`https://clik-painel.seupercurso.esp.br/financeiro/mercado-pago`, sem apagar a antiga. O webhook pode
+continuar em `api.fotoraw.com.br`.
+
+**3. Endereços do app:** copie os dois arquivos antes (`cp -p arquivo arquivo.antes-clik`) e edite.
+
+`apps/server/.env`:
+
+```
+WEB_URL=https://clik.seupercurso.esp.br
+FOTOGRAFO_URL=https://clik-painel.seupercurso.esp.br
+ADMIN_URL=https://clik-admin.seupercurso.esp.br
+ORIGENS_EXTRAS=https://fotoraw.com.br,https://www.fotoraw.com.br,https://painel.fotoraw.com.br,https://admin.fotoraw.com.br
+```
+
+`deploy/.env.nuxt`:
+
+```
+NUXT_PUBLIC_API_BASE=https://clik-api.seupercurso.esp.br/api
+NUXT_PUBLIC_WEB_URL=https://clik.seupercurso.esp.br
+NUXT_PUBLIC_FOTOGRAFO_URL=https://clik-painel.seupercurso.esp.br
+```
+
+`EMAIL_REMETENTE` só muda depois de verificar o domínio novo no Resend. Depois, `publicar` e teste o
+domínio novo: vitrine, login no painel e no admin, uma galeria e uma compra. Voltar: restaure as duas
+cópias e rode `publicar`.
+
+**4. Domínio antigo manda pro novo** (só com o passo 3 testado):
+
+```bash
+cp -p /etc/nginx/sites-available/fotoraw /root/nginx-fotoraw.antes-clik
+cp /home/fotoraw/fotoraw/deploy/nginx-fotoraw-antigo.conf /etc/nginx/sites-available/fotoraw
+nginx -t && systemctl reload nginx
+```
+
+Voltar: copie `/root/nginx-fotoraw.antes-clik` de volta, `nginx -t` e reload.
+
+Todos entram de novo uma vez no endereço novo, e o carrinho aberto no antigo não vem junto. No celular do
+admin, reinstale o atalho e ative as notificações de novo.
+
 ## Backup do banco
 
 Diário, 2h da manhã, guarda 14 dias em `/home/fotoraw/backups`. Vai no cron do **root** (o

@@ -1,6 +1,0 @@
-User-Agent: *
-Disallow: /checkout
-Disallow: /pedido/
-Disallow: /minhas-fotos
-
-Sitemap: https://fotoraw.com.br/sitemap.xml

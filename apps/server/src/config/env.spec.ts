@@ -1,4 +1,4 @@
-import { validarEnv } from './env.js';
+import { origensPermitidas, validarEnv } from './env.js';
 
 const envValida = {
   WEB_URL: 'http://localhost:3000',
@@ -33,5 +33,34 @@ describe('validarEnv', () => {
     expect(() => validarEnv({ ...semBanco, JWT_SECRET: 'curto' })).toThrow(
       /DATABASE_URL[\s\S]*JWT_SECRET/,
     );
+  });
+});
+
+describe('origensPermitidas', () => {
+  it('sem ORIGENS_EXTRAS, só os três sites', () => {
+    expect(origensPermitidas(validarEnv(envValida))).toEqual([
+      'http://localhost:3000',
+      'http://localhost:3002',
+      'http://localhost:3003',
+    ]);
+  });
+
+  it('soma o domínio antigo, ignora barra no fim, espaços e repetidos', () => {
+    const env = validarEnv({
+      ...envValida,
+      WEB_URL: 'https://novo.com/',
+      ORIGENS_EXTRAS: ' https://antigo.com/ , https://painel.antigo.com,https://novo.com,',
+    });
+    expect(origensPermitidas(env)).toEqual([
+      'https://novo.com',
+      'http://localhost:3002',
+      'http://localhost:3003',
+      'https://antigo.com',
+      'https://painel.antigo.com',
+    ]);
+  });
+
+  it('recusa endereço inválido na subida', () => {
+    expect(() => validarEnv({ ...envValida, ORIGENS_EXTRAS: 'antigo.com' })).toThrow(/ORIGENS_EXTRAS/);
   });
 });
