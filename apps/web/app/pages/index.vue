@@ -68,7 +68,7 @@ const diferenciais = [
     <!-- Hero -->
     <section data-tema="escuro" class="relative overflow-hidden">
       <div
-        class="pointer-events-none absolute inset-0 bg-[url(/imagens/fundo-hero.jpg)] bg-cover bg-center"
+        class="pointer-events-none absolute inset-0 bg-[url(/imagens/fundo-fotografo.jpg)] bg-cover bg-center"
       />
       <div class="degrade-foto-marca pointer-events-none absolute inset-0" />
       <div class="relative mx-auto max-w-6xl px-6 pb-20 pt-24 text-center md:pb-28 md:pt-36">

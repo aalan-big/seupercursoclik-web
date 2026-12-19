@@ -18,7 +18,7 @@ const beneficios = [
 
 <template>
   <div data-tema="escuro" class="relative min-h-dvh overflow-hidden">
-    <div class="absolute inset-0 bg-[url(/imagens/fundo-hero.jpg)] bg-cover bg-center" />
+    <div class="absolute inset-0 bg-[url(/imagens/fundo-fotografo.jpg)] bg-cover bg-center" />
     <div class="degrade-foto-marca absolute inset-0" />
 
     <div

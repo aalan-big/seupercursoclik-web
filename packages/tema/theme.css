@@ -97,7 +97,7 @@
   );
 }
 
-/* véu leve pra foto da marca (fundo-hero.jpg), que já vem escura e azulada */
+/* véu leve pra foto da marca (fundo-fotografo.jpg), que já vem escura e azulada */
 @utility degrade-foto-marca {
   background-image: linear-gradient(
     to bottom right,
