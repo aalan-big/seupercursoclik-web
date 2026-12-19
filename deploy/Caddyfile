@@ -1,4 +1,4 @@
-# Caddy — HTTPS automático (Let's Encrypt) e proxy pros 4 processos do FotoRAW.
+# Caddy — HTTPS automático (Let's Encrypt) e proxy pros 4 processos do SeuPercurso Clik.
 # Troque SEU-DOMINIO pelo domínio real:  sed -i 's/SEU-DOMINIO/meudominio.com.br/g' Caddyfile
 # Instalar em /etc/caddy/Caddyfile e `systemctl reload caddy`.
 

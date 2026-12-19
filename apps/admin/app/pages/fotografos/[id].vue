@@ -140,7 +140,7 @@ const recursosLista = computed(() => {
             :href="`${webUrl}/@${d.conta.slug}`"
             target="_blank"
             class="text-sm text-link hover:underline"
-            >fotoraw.com.br/@{{ d.conta.slug }}</a
+            >{{ webUrl.replace(/^https?:\/\//, '') }}/@{{ d.conta.slug }}</a
           >
         </div>
         <div class="flex flex-wrap gap-2">

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SÓ LEITURA. Não instala, não altera, não reinicia nada. Mostra o que já roda na VPS
-# pra planejar a entrada do FotoRAW sem encostar no que está em produção.
+# pra planejar a entrada do SeuPercurso Clik sem encostar no que está em produção.
 #   bash diagnostico.sh
 set -uo pipefail
 
@@ -20,7 +20,7 @@ nproc | xargs -I{} echo "cpus: {}"
 linha "portas em uso (quem escuta onde)"
 ss -tlnpH 2>/dev/null | awk '{print $4, $6}' | sed 's/users:(("//; s/",pid=/ pid=/; s/,fd=.*//' | sort -t: -k2 -n | uniq
 
-linha "portas que o FotoRAW quer (4000 4001 4002 4003 e 5433 pro banco)"
+linha "portas que o SeuPercurso Clik quer (4000 4001 4002 4003 e 5433 pro banco)"
 for p in 4000 4001 4002 4003 5433; do
   q=$(ss -tlnpH 2>/dev/null | grep -E "[:.]$p " | grep -oE '"[^"]+"' | head -1 | tr -d '"')
   [[ -n "$q" ]] && echo "  $p: OCUPADA por $q" || echo "  $p: livre"
@@ -37,7 +37,7 @@ linha "node / pnpm / pm2 (o que já existe)"
 for b in node npm pnpm yarn pm2 bun; do
   if command -v "$b" >/dev/null 2>&1; then echo "  $b: $(command -v "$b") $("$b" --version 2>/dev/null | head -1)"; fi
 done
-[[ -x /opt/node22/bin/node ]] && echo "  /opt/node22: $(/opt/node22/bin/node -v) (isolado do FotoRAW)"
+[[ -x /opt/node22/bin/node ]] && echo "  /opt/node22: $(/opt/node22/bin/node -v) (isolado do SeuPercurso Clik)"
 
 linha "processos pm2 (root)"
 command -v pm2 >/dev/null 2>&1 && pm2 ls 2>/dev/null | head -20 || echo "  pm2 não encontrado no PATH do root"

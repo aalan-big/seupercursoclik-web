@@ -260,7 +260,7 @@ model Conta {
   email              String      @unique
   senhaHash          String      @map("senha_hash")
   nome               String
-  /// handle público: fotoraw.com.br/@slug — imutável depois de publicar
+  /// handle público: clik.seupercurso.esp.br/@slug — imutável depois de publicar
   slug               String      @unique
   status             StatusConta @default(ATIVA)
   papel              PapelConta  @default(FOTOGRAFO)
@@ -549,7 +549,7 @@ model Galeria {
   id              String       @id @default(uuid(7)) @db.Uuid
   contaId         String       @map("conta_id") @db.Uuid
   ensaioIdDesktop String       @map("ensaio_id_desktop")
-  /// fotoraw.com.br/@conta/slug
+  /// clik.seupercurso.esp.br/@conta/slug
   slug            String
   titulo          String
   descricao       String?

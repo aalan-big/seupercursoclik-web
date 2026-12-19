@@ -13,7 +13,7 @@ import { criarApp } from '../utils/criar-app.js';
 
 const FOTOGRAFO = {
   nome: 'Fotógrafo Cartão E2E',
-  email: 'fotografo.cartao@fotoraw.local',
+  email: 'fotografo.cartao@seupercursoclik.local',
   senha: 'senha-segura-e2e-2026',
   slug: 'fotografo-cartao-e2e',
 };

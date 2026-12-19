@@ -88,7 +88,7 @@ const itens = [
         <div class="truncate font-semibold">
           {{ sessao.eu?.perfil?.nomeFantasia ?? sessao.conta?.nome }}
         </div>
-        <div class="truncate text-xs text-muted">fotoraw.com.br/@{{ sessao.conta?.slug }}</div>
+        <div class="truncate text-xs text-muted">{{ $config.public.webUrl.replace(/^https?:\/\//, '') }}/@{{ sessao.conta?.slug }}</div>
       </div>
     </div>
 

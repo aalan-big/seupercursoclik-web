@@ -19,7 +19,7 @@ describe('emails-cobranca', () => {
       ...dadosBase,
       valorFormatado: 'R$ 59,90',
       validaAteFormatado: '14/11/2026',
-      linkPainel: 'https://painel.fotoraw.com.br/plano',
+      linkPainel: 'https://clik-painel.seupercurso.esp.br/plano',
     });
 
     expect(email.para).toBe('fotografo@exemplo.com');
@@ -28,7 +28,7 @@ describe('emails-cobranca', () => {
     expect(email.html).toContain('Carlos Silva');
     expect(email.html).toContain('R$ 59,90');
     expect(email.html).toContain('14/11/2026');
-    expect(email.html).toContain('https://painel.fotoraw.com.br/plano');
+    expect(email.html).toContain('https://clik-painel.seupercurso.esp.br/plano');
     expect(email.texto).toContain('R$ 59,90');
   });
 
@@ -36,15 +36,15 @@ describe('emails-cobranca', () => {
     const email = emailCartaoRecusado({
       ...dadosBase,
       valorFormatado: 'R$ 59,90',
-      linkTrocarCartao: 'https://painel.fotoraw.com.br/plano',
+      linkTrocarCartao: 'https://clik-painel.seupercurso.esp.br/plano',
     });
 
     expect(email.para).toBe('fotografo@exemplo.com');
     expect(email.assunto).toContain('não autorizada');
     expect(email.html).toContain('recusou a cobrança');
     expect(email.html).toContain('Atualizar Dados do Cartão');
-    expect(email.html).toContain('https://painel.fotoraw.com.br/plano');
-    expect(email.texto).toContain('https://painel.fotoraw.com.br/plano');
+    expect(email.html).toContain('https://clik-painel.seupercurso.esp.br/plano');
+    expect(email.texto).toContain('https://clik-painel.seupercurso.esp.br/plano');
   });
 
   it('emailPlanoPreVencimento alerta 3 dias antes', () => {
@@ -52,7 +52,7 @@ describe('emails-cobranca', () => {
       ...dadosBase,
       dias: 3,
       venceEmFormatado: '17/10/2026',
-      linkPainel: 'https://painel.fotoraw.com.br/plano',
+      linkPainel: 'https://clik-painel.seupercurso.esp.br/plano',
     });
 
     expect(email.assunto).toContain('vence em 3 dias');
@@ -63,7 +63,7 @@ describe('emails-cobranca', () => {
   it('emailPlanoVencido avisa sobre plano vencido', () => {
     const email = emailPlanoVencido({
       ...dadosBase,
-      linkRenovar: 'https://painel.fotoraw.com.br/plano',
+      linkRenovar: 'https://clik-painel.seupercurso.esp.br/plano',
     });
 
     expect(email.assunto).toContain('renovação pendente');
@@ -76,7 +76,7 @@ describe('emails-cobranca', () => {
       ...dadosBase,
       noFimDoPeriodo: true,
       terminaEmFormatado: '14/11/2026',
-      linkPainel: 'https://painel.fotoraw.com.br/plano',
+      linkPainel: 'https://clik-painel.seupercurso.esp.br/plano',
     });
 
     expect(noFim.assunto).toContain('Cancelamento do plano SeuPercurso Clik PRO');
@@ -86,7 +86,7 @@ describe('emails-cobranca', () => {
     const imediato = emailPlanoCancelado({
       ...dadosBase,
       noFimDoPeriodo: false,
-      linkPainel: 'https://painel.fotoraw.com.br/plano',
+      linkPainel: 'https://clik-painel.seupercurso.esp.br/plano',
     });
 
     expect(imediato.html).toContain('retornou ao plano Gratuito');

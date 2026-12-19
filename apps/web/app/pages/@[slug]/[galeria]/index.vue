@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { type FotoPublica, type GaleriaAberta, rotuloCategoria } from '~/types/galeria';
 
-// fotoraw.com.br/@conta/galeria — a vitrine de uma galeria.
+// clik.seupercurso.esp.br/@conta/galeria — a vitrine de uma galeria.
 // Pública abre direto; privada pede o código (vem no link do WhatsApp como
 // ?codigo=, ou digitado aqui). Senha, quando o fotógrafo define, vai no
 // header e fica só na sessão do navegador.
@@ -14,7 +14,7 @@ const slug = computed(() => String(rota.params.galeria));
 const codigo = computed(() => (rota.query.codigo ? String(rota.query.codigo) : undefined));
 const numero = computed(() => (rota.query.numero ? String(rota.query.numero) : undefined));
 
-const CHAVE_SENHA = 'fotoraw:senha-galeria';
+const CHAVE_SENHA = 'seupercursoclik:senha-galeria';
 function senhaDaSessao(): string | undefined {
   if (!import.meta.client || !codigo.value) return undefined;
   try {

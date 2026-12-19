@@ -22,7 +22,7 @@ interface CorpoAviso {
 
 /**
  * URL cadastrada no painel do MP (Webhooks → modo de produção):
- * POST https://api.fotoraw.com.br/api/pagamentos/webhooks/mercadopago
+ * POST https://clik-api.seupercurso.esp.br/api/pagamentos/webhooks/mercadopago
  * Sem login: quem prova a origem é a assinatura secreta (MERCADOPAGO_WEBHOOK_SECRET).
  */
 @Controller('pagamentos/webhooks')

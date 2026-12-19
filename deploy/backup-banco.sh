@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Dump diário do banco do FotoRAW, guarda 14 dias. Cron do ROOT (o usuário fotoraw não tem acesso ao docker):
+# Dump diário do banco do SeuPercurso Clik, guarda 14 dias. Cron do ROOT (o usuário fotoraw não tem acesso ao docker):
 #   0 2 * * * bash /home/fotoraw/fotoraw/deploy/backup-banco.sh >> /var/log/fotoraw-backup.log 2>&1
 set -euo pipefail
 DIR=/home/fotoraw/backups

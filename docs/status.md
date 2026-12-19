@@ -66,5 +66,5 @@ estúdio no desktop são PRO (`licencas.recursos.permite_*`).
 `pnpm dev` na raiz (um terminal só) → 3000 vitrine · 3001 API · 3002 painel · 3003 admin.
 Sanidade: `http://localhost:3001/api/saude` responde JSON; HTML = Nuxt na porta errada.
 
-Contas de dev: admins `admin@fotoraw.local` / `admin-dev-2026` (e a conta do dono);
-fotógrafos `contato@estudioluz.local` e `marcos@foco.local` / `fotoraw-dev-2026`.
+Contas de dev: admins `admin@seupercursoclik.local` / `admin-dev-2026` (e a conta do dono);
+fotógrafos `contato@estudioluz.local` e `marcos@foco.local` / `seupercursoclik-dev-2026`.

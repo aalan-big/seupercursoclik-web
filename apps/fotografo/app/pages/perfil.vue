@@ -93,7 +93,7 @@ async function salvar() {
             target="_blank"
             class="text-link hover:underline"
           >
-            fotoraw.com.br/@{{ sessao.conta?.slug }}
+            {{ webUrl.replace(/^https?:\/\//, '') }}/@{{ sessao.conta?.slug }}
           </a>
         </p>
       </div>

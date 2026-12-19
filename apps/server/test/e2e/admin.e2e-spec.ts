@@ -74,7 +74,7 @@ describe('admin (e2e)', () => {
     await prisma.conta.create({
       data: {
         nome: 'Dono',
-        email: 'dono@fotoraw.local',
+        email: 'dono@seupercursoclik.local',
         senhaHash: await app.get(SenhaService).hash(SENHA_ADMIN),
         slug: 'admin-dono',
         papel: 'ADMIN',
@@ -90,7 +90,7 @@ describe('admin (e2e)', () => {
   async function entrarAdmin(): Promise<string> {
     const r = await api()
       .post('/api/auth/admin/login')
-      .send({ email: 'dono@fotoraw.local', senha: SENHA_ADMIN })
+      .send({ email: 'dono@seupercursoclik.local', senha: SENHA_ADMIN })
       .expect(200);
     return `Bearer ${r.body.acesso}`;
   }
@@ -1003,7 +1003,7 @@ describe('admin (e2e)', () => {
     const codigoDe = (segredo: string) =>
       new TOTP({ secret: Secret.fromBase32(segredo) }).generate();
     const loginDono = () =>
-      api().post('/api/auth/admin/login').send({ email: 'dono@fotoraw.local', senha: SENHA_ADMIN });
+      api().post('/api/auth/admin/login').send({ email: 'dono@seupercursoclik.local', senha: SENHA_ADMIN });
 
     it('ativa 2FA (QR → código → recuperação), login vira duas etapas, recuperação vale uma vez', async () => {
       const admin = await entrarAdmin();
@@ -1033,7 +1033,7 @@ describe('admin (e2e)', () => {
       expect(estado.body).toMatchObject({ ativo: true, codigosRestantes: 8 });
       // segredo no banco está cifrado, não em claro
       const conta = await prisma.conta.findUniqueOrThrow({
-        where: { email: 'dono@fotoraw.local' },
+        where: { email: 'dono@seupercursoclik.local' },
       });
       expect(conta.totpSegredo).not.toContain(inicio.body.segredo);
 
@@ -1097,7 +1097,7 @@ describe('admin (e2e)', () => {
       const lista = await api().get('/api/admin/admins').set('Authorization', admin).expect(200);
       expect(lista.body).toHaveLength(1);
       expect(lista.body[0]).toMatchObject({
-        email: 'dono@fotoraw.local',
+        email: 'dono@seupercursoclik.local',
         totpAtivo: false,
         ultimoLoginEm: expect.any(String),
       });
@@ -1111,26 +1111,26 @@ describe('admin (e2e)', () => {
       const novo = await api()
         .post('/api/admin/admins')
         .set('Authorization', admin)
-        .send({ nome: 'Sócia', email: 'socia@fotoraw.local', senha: senhaNova })
+        .send({ nome: 'Sócia', email: 'socia@seupercursoclik.local', senha: senhaNova })
         .expect(201);
       expect(novo.body).toMatchObject({
-        email: 'socia@fotoraw.local',
+        email: 'socia@seupercursoclik.local',
         status: 'ATIVA',
         totpAtivo: false,
       });
       await api()
         .post('/api/admin/admins')
         .set('Authorization', admin)
-        .send({ nome: 'Dup', email: 'socia@fotoraw.local', senha: senhaNova })
+        .send({ nome: 'Dup', email: 'socia@seupercursoclik.local', senha: senhaNova })
         .expect(409);
       // entra no admin, não no painel do fotógrafo
       const sessao = await api()
         .post('/api/auth/admin/login')
-        .send({ email: 'socia@fotoraw.local', senha: senhaNova })
+        .send({ email: 'socia@seupercursoclik.local', senha: senhaNova })
         .expect(200);
       await api()
         .post('/api/auth/login')
-        .send({ email: 'socia@fotoraw.local', senha: senhaNova })
+        .send({ email: 'socia@seupercursoclik.local', senha: senhaNova })
         .expect(403);
 
       // ninguém mexe na própria conta
@@ -1153,7 +1153,7 @@ describe('admin (e2e)', () => {
         .expect(403);
       await api()
         .post('/api/auth/admin/login')
-        .send({ email: 'socia@fotoraw.local', senha: senhaNova })
+        .send({ email: 'socia@seupercursoclik.local', senha: senhaNova })
         .expect(403);
       await api()
         .patch(`/api/admin/admins/${novo.body.id}/status`)

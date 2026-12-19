@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Publica (ou atualiza) o FotoRAW web na VPS. Rodar como o usuário `fotoraw`, dentro do repo:
+# Publica (ou atualiza) o SeuPercurso Clik web na VPS. Rodar como o usuário `fotoraw`, dentro do repo:
 #   cd fotoraw && bash deploy/publicar.sh   (ou só `publicar`, como root)
 # Faz: git pull → pnpm install → prisma generate → build dos 4 apps → migrate deploy → pm2 reload.
 set -euo pipefail
 # rodou como root? repassa pro usuário dono do projeto (pm2 e node_modules são dele)
 if [[ $EUID -eq 0 ]]; then
-  exec sudo -u fotoraw -H bash /home/fotoraw/fotoraw/deploy/publicar.sh "$@"
+  exec sudo -u fotoraw -H bash "$(readlink -f "$0")" "$@"
 fi
 # node 22 isolado (instalar-vps.sh) — não depende do node do sistema
 [[ -d /opt/node22/bin ]] && export PATH="/opt/node22/bin:$PATH"

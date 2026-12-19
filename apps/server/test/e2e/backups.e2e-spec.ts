@@ -69,7 +69,7 @@ describe('backups do desktop (e2e)', () => {
 
   /** cadastra, conecta um desktop e devolve os dois tokens */
   async function fotografo(slug: string) {
-    const email = `${slug}@fotoraw.local`;
+    const email = `${slug}@seupercursoclik.local`;
     const cad = await api()
       .post('/api/auth/cadastro')
       .send({ nome: slug, email, senha: SENHA, slug })

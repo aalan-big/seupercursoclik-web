@@ -1,10 +1,10 @@
-# fotoraw-web — estrutura de pastas
+# seupercursoclik-web — estrutura de pastas
 
 Monorepo (pnpm workspaces) com a parte web do SeuPercurso Clik.
 Regra de ouro: **a web nunca processa imagem** — recebe preview (com marca) e alta já prontos do desktop.
 
 ```
-fotoraw-web/
+seupercursoclik-web/
 ├── apps/
 │   ├── server/       NestJS — API única: sync com o desktop, vitrine, pagamentos, downloads
 │   ├── web/          Nuxt   — vitrine + CLIENTE do fotógrafo: eventos, ensaio privado, checkout
@@ -75,7 +75,7 @@ prisma/
 ├── migrations/
 └── seeds/
 test/
-├── e2e/            *.e2e-spec.ts — app inteira contra o banco fotoraw_test
+├── e2e/            *.e2e-spec.ts — app inteira contra o banco seupercursoclik_test
 ├── fixtures/       factories (contaFixture, galeriaEventoFixture, fotoFixture)
 └── utils/          criarApp(), limparBanco()
 

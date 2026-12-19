@@ -39,7 +39,7 @@ export class ContasRepositorio {
       where: { id },
       data: {
         excluidoEm: new Date(),
-        email: `excluida+${id}@fotoraw.invalid`,
+        email: `excluida+${id}@seupercursoclik.invalid`,
         status: 'BLOQUEADA',
       },
     });

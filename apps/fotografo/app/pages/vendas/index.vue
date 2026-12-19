@@ -153,7 +153,7 @@ async function exportarCsv() {
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `vendas-fotoraw-${new Date().toISOString().split('T')[0]}.csv`;
+    a.download = `vendas-seupercursoclik-${new Date().toISOString().split('T')[0]}.csv`;
     a.click();
     window.URL.revokeObjectURL(url);
   } finally {

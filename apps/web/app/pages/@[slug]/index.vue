@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { PerfilFotografo } from '~/types/galeria';
 
-// fotoraw.com.br/@slug — o fotógrafo e o que ele tem na vitrine.
+// clik.seupercurso.esp.br/@slug — o fotógrafo e o que ele tem na vitrine.
 const rota = useRoute();
 const api = useApi();
 const slug = computed(() => String(rota.params.slug).replace(/^@/, ''));

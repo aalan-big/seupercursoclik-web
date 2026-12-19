@@ -16,8 +16,8 @@ const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DIRECT_URL ?? process.env.DATABASE_URL }),
 });
 
-/** Senha de todas as contas do seed (só dev): `fotoraw-dev-2026` */
-const SENHA_SEED = 'fotoraw-dev-2026';
+/** Senha de todas as contas do seed (só dev): `seupercursoclik-dev-2026` */
+const SENHA_SEED = 'seupercursoclik-dev-2026';
 
 const diasAtras = (n: number) => new Date(Date.now() - n * 24 * 60 * 60 * 1000);
 const capa = (semente: string) => `https://picsum.photos/seed/${semente}/1200/1600`;

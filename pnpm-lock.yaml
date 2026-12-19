@@ -14,7 +14,7 @@ importers:
 
   apps/admin:
     dependencies:
-      '@fotoraw/tema':
+      '@seupercursoclik/tema':
         specifier: workspace:*
         version: link:../../packages/tema
       '@pinia/nuxt':
@@ -51,7 +51,7 @@ importers:
 
   apps/fotografo:
     dependencies:
-      '@fotoraw/tema':
+      '@seupercursoclik/tema':
         specifier: workspace:*
         version: link:../../packages/tema
       '@pinia/nuxt':
@@ -218,7 +218,7 @@ importers:
 
   apps/web:
     dependencies:
-      '@fotoraw/tema':
+      '@seupercursoclik/tema':
         specifier: workspace:*
         version: link:../../packages/tema
       '@pinia/nuxt':

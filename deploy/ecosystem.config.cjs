@@ -1,4 +1,4 @@
-// pm2 — os 4 processos do FotoRAW web. `pm2 start deploy/ecosystem.config.cjs`
+// pm2 — os 4 processos do SeuPercurso Clik web. `pm2 start deploy/ecosystem.config.cjs`
 // O server lê apps/server/.env (dotenv); os apps Nuxt recebem as URLs no build (deploy/.env.nuxt).
 const path = require('node:path');
 const fs = require('node:fs');

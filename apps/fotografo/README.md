@@ -7,7 +7,7 @@ Versão enxuta do que o desktop faz: o que aconteceu **na vitrine** e o que só 
 pnpm dev:fotografo     # http://localhost:3002 (precisa do server em 3001)
 ```
 
-Login de dev (seed): `contato@estudioluz.local` / `fotoraw-dev-2026`.
+Login de dev (seed): `contato@estudioluz.local` / `seupercursoclik-dev-2026`.
 
 ## Como funciona a sessão
 

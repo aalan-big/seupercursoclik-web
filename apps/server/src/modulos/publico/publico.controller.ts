@@ -32,7 +32,7 @@ export class PublicoController {
     return this.publico.perfilFotografo(slug);
   }
 
-  /** fotoraw.com.br/@conta/galeria — a senha (raro) vai no header, nunca na URL */
+  /** clik.seupercurso.esp.br/@conta/galeria — a senha (raro) vai no header, nunca na URL */
   @Get('galerias/:conta/:galeria')
   abrirGaleria(
     @Param('conta') conta: string,

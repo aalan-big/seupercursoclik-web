@@ -24,7 +24,7 @@ async function entrar() {
     });
     if (senha.value) {
       try {
-        sessionStorage.setItem(`fotoraw:senha-galeria:${r.codigo}`, senha.value);
+        sessionStorage.setItem(`seupercursoclik:senha-galeria:${r.codigo}`, senha.value);
       } catch {
         // sem sessionStorage: a galeria pede a senha de novo
       }

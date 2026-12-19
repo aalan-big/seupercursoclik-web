@@ -151,7 +151,7 @@ export class CompradoresService {
         where: { id: compradorId },
         data: {
           nome: 'Comprador removido',
-          email: `removido-${compradorId}@fotoraw.invalid`,
+          email: `removido-${compradorId}@seupercursoclik.invalid`,
           whatsapp: null,
           cpf: null,
           googleId: null,

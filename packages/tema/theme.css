@@ -4,7 +4,7 @@
  * Tailwind v4, sem tailwind.config.js. Importe DEPOIS do tailwindcss:
  *
  *   @import 'tailwindcss';
- *   @import '@fotoraw/tema/theme.css';
+ *   @import '@seupercursoclik/tema/theme.css';
  *
  * Os valores vivem em variáveis de runtime e o @theme só aponta pra elas. Por isso
  * um trecho sobre foto ou banner vira escuro só com data-tema="escuro" no elemento:

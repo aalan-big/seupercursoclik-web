@@ -71,7 +71,7 @@ describe('auth (e2e)', () => {
     return prisma.conta.create({
       data: {
         nome: 'Dono',
-        email: 'dono@fotoraw.local',
+        email: 'dono@seupercursoclik.local',
         senhaHash: await app.get(SenhaService).hash(ADMIN_SENHA),
         slug: 'admin-dono',
         papel: 'ADMIN',
@@ -190,7 +190,7 @@ describe('auth (e2e)', () => {
       await criarAdmin();
       await api()
         .post('/api/auth/login')
-        .send({ email: 'dono@fotoraw.local', senha: ADMIN_SENHA })
+        .send({ email: 'dono@seupercursoclik.local', senha: ADMIN_SENHA })
         .expect(403)
         .expect((r) => expect(r.body.codigo).toBe('PAINEL_ERRADO'));
     });
@@ -203,7 +203,7 @@ describe('auth (e2e)', () => {
       await criarAdmin();
       const login = await api()
         .post('/api/auth/admin/login')
-        .send({ email: 'dono@fotoraw.local', senha: ADMIN_SENHA })
+        .send({ email: 'dono@seupercursoclik.local', senha: ADMIN_SENHA })
         .expect(200);
       expect(login.body.conta.papel).toBe('ADMIN');
       const linha = setCookie(login, COOKIE_REFRESH_ADMIN)!;
@@ -225,7 +225,7 @@ describe('auth (e2e)', () => {
       await criarAdmin();
       await api()
         .post('/api/auth/admin/login')
-        .send({ email: 'dono@fotoraw.local', senha: ADMIN_SENHA })
+        .send({ email: 'dono@seupercursoclik.local', senha: ADMIN_SENHA })
         .expect(200);
       const sessao = await prisma.sessaoWeb.findFirstOrThrow();
       const horas = (sessao.expiraEm.getTime() - Date.now()) / 3_600_000;
@@ -251,7 +251,7 @@ describe('auth (e2e)', () => {
 
       const login = await api()
         .post('/api/auth/admin/login')
-        .send({ email: 'dono@fotoraw.local', senha: ADMIN_SENHA })
+        .send({ email: 'dono@seupercursoclik.local', senha: ADMIN_SENHA })
         .expect(200);
       const valorAdmin = cookieRefresh(login, COOKIE_REFRESH_ADMIN).split('=')[1]!;
       await api()
@@ -381,14 +381,14 @@ describe('auth (e2e)', () => {
         return prisma.conta.create({
           data: {
             nome: 'Fotógrafo Seed',
-            email: 'seed@fotoraw.local',
+            email: 'seed@seupercursoclik.local',
             senhaHash: await app.get(SenhaService).hash(SENHA),
             slug: 'fotografo-seed',
             emailVerificadoEm: new Date(),
           },
         });
       }
-      const login = { email: 'seed@fotoraw.local', senha: SENHA, fingerprint: 'fp-seed-0001', nomeMaquina: 'PC' };
+      const login = { email: 'seed@seupercursoclik.local', senha: SENHA, fingerprint: 'fp-seed-0001', nomeMaquina: 'PC' };
 
       it('conta sem trial ganha 14 dias de PRO e não ganha de novo', async () => {
         await contaSemTrial();

@@ -63,7 +63,7 @@ export class PedidosController {
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
     res.setHeader(
       'Content-Disposition',
-      `attachment; filename="vendas-fotoraw-${dataHoje}.csv"`,
+      `attachment; filename="vendas-seupercursoclik-${dataHoje}.csv"`,
     );
 
     return res.send(csv);

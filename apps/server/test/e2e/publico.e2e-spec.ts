@@ -9,7 +9,7 @@ import { criarApp } from '../utils/criar-app.js';
 
 const FOTOGRAFO = {
   nome: 'Estúdio Luz',
-  email: 'luz-vitrine@fotoraw.local',
+  email: 'luz-vitrine@seupercursoclik.local',
   senha: 'senha-segura-e2e-2026',
   slug: 'estudio-luz',
 };

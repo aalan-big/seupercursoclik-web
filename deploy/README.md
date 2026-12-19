@@ -1,4 +1,4 @@
-# Subir o FotoRAW web numa VPS (homologação / produção)
+# Subir o SeuPercurso Clik web numa VPS (homologação / produção)
 
 Sem Docker: **Node 22 + pnpm + PostgreSQL + Caddy (HTTPS automático) + pm2**. Testado pra
 Ubuntu 22.04 / 24.04. Uma VPS de 2 vCPU / 8 GB (Hostinger KVM 2) sobra: os 4 processos Node
@@ -8,7 +8,7 @@ usam ~150 MB cada, o Postgres uns 300 MB.
 encostar nele:
 
 - não roda `apt upgrade` — nginx/node/postgres do outro site continuam na versão que estão;
-- o Node 22 do FotoRAW fica isolado em `/opt/node22`, só no PATH do usuário `fotoraw`;
+- o Node 22 do SeuPercurso Clik fica isolado em `/opt/node22`, só no PATH do usuário `fotoraw`;
 - o pm2 é do usuário `fotoraw` (daemon próprio) — o pm2 de root, se houver, não é tocado;
 - Postgres: se já existir, só cria a role e o banco `fotoraw`; se não, instala;
 - Caddy só é instalado se 80/443 estiverem livres; se houver nginx, usa-se o nginx (abaixo);
@@ -42,8 +42,8 @@ bash diagnostico.sh
 ```
 
 Ele mostra portas em uso, nginx/caddy, node/pm2 existentes, Postgres, firewall, porta do SSH.
-Com isso se decide: proxy (Caddy ou o nginx que já existe), portas do FotoRAW (se 3000–3003
-estiverem ocupadas pelo outro site, trocam-se as do FotoRAW) e se o Postgres é o existente.
+Com isso se decide: proxy (Caddy ou o nginx que já existe), portas do SeuPercurso Clik (se 3000–3003
+estiverem ocupadas pelo outro site, trocam-se as do SeuPercurso Clik) e se o Postgres é o existente.
 
 ## 1. DNS (no registrador do domínio)
 
@@ -73,7 +73,7 @@ Depois disso, logado como root: `cd fotoraw` já está dentro do projeto. Atalho
 ### Já tem nginx/Apache na VPS?
 
 O instalador detecta. Se as portas estão livres, Caddy (HTTPS sozinho, zero manutenção). Se
-for **nginx** do outro site, o Caddy nem é instalado — os domínios do FotoRAW entram como um
+for **nginx** do outro site, o Caddy nem é instalado — os domínios do SeuPercurso Clik entram como um
 site a mais no nginx, sem mexer nos blocos existentes:
 
 O domínio fica no **Cloudflare** (proxy laranja, SSL/TLS em **Full (strict)**). O HTTPS entre
@@ -89,7 +89,7 @@ nginx -t && systemctl reload nginx
 ```
 
 (`nginx -t` antes do reload garante que, se algo estiver errado, o site atual continua no ar. O
-arquivo também lê o IP real do visitante do cabeçalho `CF-Connecting-IP`, só pros domínios do FotoRAW.)
+arquivo também lê o IP real do visitante do cabeçalho `CF-Connecting-IP`, só pros domínios do SeuPercurso Clik.)
 
 ## 3. Código e configuração
 

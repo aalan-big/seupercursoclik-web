@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepara uma VPS Ubuntu (22.04+) pro FotoRAW web SEM mexer no que já roda nela.
+# Prepara uma VPS Ubuntu (22.04+) pro SeuPercurso Clik web SEM mexer no que já roda nela.
 #   sudo bash instalar-vps.sh
 #   MODO_BANCO=nenhum sudo bash instalar-vps.sh   # se for usar Supabase (MODO_BANCO=docker|apt|nenhum)
 #

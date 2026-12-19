@@ -50,7 +50,7 @@ describe('desktop puxa as vendas: GET /sync/pedidos (e2e)', () => {
 
   /** Cadastra o fotógrafo, vincula a máquina e devolve o header do desktop. */
   async function desktop(slug: string) {
-    const email = `${slug}@fotoraw.local`;
+    const email = `${slug}@seupercursoclik.local`;
     const cad = await api()
       .post('/api/auth/cadastro')
       .send({ nome: slug, email, senha: SENHA, slug })

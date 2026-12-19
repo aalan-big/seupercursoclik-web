@@ -8,7 +8,7 @@ import { criarApp } from '../utils/criar-app.js';
 
 const FOTOGRAFO = {
   nome: 'Estúdio Luz',
-  email: 'luz-compradores@fotoraw.local',
+  email: 'luz-compradores@seupercursoclik.local',
   senha: 'senha-segura-e2e-2026',
   slug: 'estudio-luz',
 };
@@ -168,7 +168,7 @@ describe('área do comprador "Minhas fotos" (e2e)', () => {
 
     const c = await prisma.comprador.findUniqueOrThrow({ where: { id: comprador.id } });
     expect(c).toMatchObject({ nome: 'Comprador removido', whatsapp: null, cpf: null });
-    expect(c.email).toBe(`removido-${comprador.id}@fotoraw.invalid`);
+    expect(c.email).toBe(`removido-${comprador.id}@seupercursoclik.invalid`);
     expect(await prisma.pedido.count({ where: { compradorId: comprador.id } })).toBe(1);
     expect(await prisma.codigoComprador.count({ where: { email: 'lia@exemplo.com' } })).toBe(0);
 

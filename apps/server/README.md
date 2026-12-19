@@ -14,7 +14,7 @@ Depois, tudo da raiz do monorepo, um terminal só:
 
 ```bash
 npm run db:migrate    # aplica as migrations no Supabase (primeira vez / quando mudar o schema)
-npm run db:seed       # contas "estudio-luz" e "marcosfoco" (senha: fotoraw-dev-2026) + galerias
+npm run db:seed       # contas "estudio-luz" e "marcosfoco" (senha: seupercursoclik-dev-2026) + galerias
 npm run dev           # server (3001) + web (3000)
 ```
 
@@ -36,7 +36,7 @@ aponte as duas URLs pra ele (exemplo comentado no `.env.example`).
 | `db:start` / `db:stop` | Postgres local via `prisma dev` (sem Docker)           |
 | `db:migrate`         | aplica migrations pendentes (`migrate deploy`) — Supabase  |
 | `db:migrate:nova`    | cria migration nova a partir do schema (`migrate dev`)    |
-| `db:migrate:test`    | aplica migrations no banco `fotoraw_test`                |
+| `db:migrate:test`    | aplica migrations no banco `seupercursoclik_test`                |
 | `db:seed`            | roda `prisma/seeds/index.ts`                             |
 | `db:studio`          | Prisma Studio                                            |
 
@@ -45,10 +45,10 @@ aponte as duas URLs pra ele (exemplo comentado no `.env.example`).
 - **Unitários** ficam ao lado do arquivo testado (`saude.service.spec.ts`).
   Mockam `PrismaService` via `Test.createTestingModule`.
 - **E2E** sobem a app inteira (`test/utils/criar-app.ts`) contra o banco
-  `fotoraw_test`. Use `limparBanco(app)` no `beforeEach` e as factories de
+  `seupercursoclik_test`. Use `limparBanco(app)` no `beforeEach` e as factories de
   `test/fixtures/` para montar o cenário.
 
-Os e2e **não** usam o Supabase: rodam no Postgres local (`npm run db`), banco `fotoraw_test`.
+Os e2e **não** usam o Supabase: rodam no Postgres local (`npm run db`), banco `seupercursoclik_test`.
 Antes do primeiro e2e: `npm run db` e depois `pnpm --filter server db:migrate:test`.
 
 ## Auth (docs/fluxos/ambiente-fotografo.md)
@@ -82,7 +82,7 @@ pelo cadastro público:
 pnpm admin:criar --nome "Nome" --email admin@dominio --senha "senha longa"   # cria ou promove
 ```
 
-Dev: `admin@fotoraw.local` / `admin-dev-2026`. Já existe: contas (listar, detalhe, status, reenviar
+Dev: `admin@seupercursoclik.local` / `admin-dev-2026`. Já existe: contas (listar, detalhe, status, reenviar
 verificação, revogar dispositivo) e licenças (listar, emitir cortesia/vitalícia/trial, suspender/reativar/
 revogar). Toda ação grava em `auditoria` com o admin como ator.
 

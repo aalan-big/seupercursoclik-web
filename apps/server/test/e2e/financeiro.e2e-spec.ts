@@ -11,7 +11,7 @@ import { criarApp } from '../utils/criar-app.js';
 
 const FOTOGRAFO = {
   nome: 'Fotógrafo Financeiro',
-  email: 'financeiro@fotoraw.local',
+  email: 'financeiro@seupercursoclik.local',
   senha: 'senha-segura-e2e-2026',
   slug: 'fotografo-financeiro',
 };
@@ -123,14 +123,14 @@ describe('financeiro e mercado pago (e2e)', () => {
       .set('Authorization', `Bearer ${token}`)
       .send({
         taxasParaCliente: true,
-        chavePix: 'financeiro@fotoraw.local',
+        chavePix: 'financeiro@seupercursoclik.local',
         cnpjCpf: '12345678901',
       })
       .expect(200);
 
     expect(resTaxas.body).toMatchObject({
       taxasParaCliente: true,
-      chavePix: 'financeiro@fotoraw.local',
+      chavePix: 'financeiro@seupercursoclik.local',
       cnpjCpf: '12345678901',
     });
 
@@ -142,7 +142,7 @@ describe('financeiro e mercado pago (e2e)', () => {
 
     expect(resSaldoAposConexao.body.conexaoMercadoPago.conectado).toBe(true);
     expect(resSaldoAposConexao.body.configuracao.taxasParaCliente).toBe(true);
-    expect(resSaldoAposConexao.body.configuracao.chavePix).toBe('financeiro@fotoraw.local');
+    expect(resSaldoAposConexao.body.configuracao.chavePix).toBe('financeiro@seupercursoclik.local');
 
     // 8. Desconecta Mercado Pago
     await api()

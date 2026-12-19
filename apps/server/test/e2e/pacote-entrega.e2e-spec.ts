@@ -15,7 +15,7 @@ import { criarApp } from '../utils/criar-app.js';
 
 const FOTOGRAFO = {
   nome: 'Estúdio Luz',
-  email: 'luz-pacote@fotoraw.local',
+  email: 'luz-pacote@seupercursoclik.local',
   senha: 'senha-segura-e2e-2026',
   slug: 'estudio-luz',
 };

@@ -709,7 +709,7 @@ export class VendasService {
       this.storage.bucketOriginais,
       d.foto.altaKey,
       15 * 60,
-      `fotoraw-${d.pedido.numero}-${d.fotoId.slice(-6)}.jpg`,
+      `seupercursoclik-${d.pedido.numero}-${d.fotoId.slice(-6)}.jpg`,
       modo === 'ver' ? 'inline' : 'attachment',
     );
     return { url, baixadas: d.baixadas + 1, limite: d.limiteBaixadas };

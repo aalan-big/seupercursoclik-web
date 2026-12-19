@@ -8,14 +8,14 @@ import { criarApp } from '../utils/criar-app.js';
 
 const FOTOGRAFO_A = {
   nome: 'Fotógrafo Alpha',
-  email: 'alpha@fotoraw.local',
+  email: 'alpha@seupercursoclik.local',
   senha: 'senha-segura-e2e-2026',
   slug: 'fotografo-alpha',
 };
 
 const FOTOGRAFO_B = {
   nome: 'Fotógrafo Beta',
-  email: 'beta@fotoraw.local',
+  email: 'beta@seupercursoclik.local',
   senha: 'senha-segura-e2e-2026',
   slug: 'fotografo-beta',
 };

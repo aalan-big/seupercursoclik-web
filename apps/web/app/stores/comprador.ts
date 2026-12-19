@@ -8,7 +8,7 @@ export interface PerfilComprador {
   cpf: string | null;
 }
 
-const CHAVE = 'fotoraw:comprador';
+const CHAVE = 'seupercursoclik:comprador';
 
 /**
  * Comprador que entrou em "Minhas fotos" (sem senha: código por e-mail).

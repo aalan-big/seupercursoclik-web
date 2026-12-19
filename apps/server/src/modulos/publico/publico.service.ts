@@ -329,7 +329,7 @@ export class PublicoService {
     };
   }
 
-  /** fotoraw.com.br/@slug — perfil + o que ele tem na vitrine (eventos e portfólio). */
+  /** clik.seupercurso.esp.br/@slug — perfil + o que ele tem na vitrine (eventos e portfólio). */
   async perfilFotografo(slug: string) {
     const conta = await this.galerias.buscarFotografo(slug);
     if (!conta) throw new NaoEncontradoExcecao('Fotógrafo');

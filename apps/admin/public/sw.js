@@ -16,7 +16,7 @@ self.addEventListener('push', (event) => {
       icon: '/icone.png',
       badge: '/icone.png',
       vibrate: [200, 100, 200],
-      tag: `fotoraw-${Date.now()}`,
+      tag: `seupercursoclik-${Date.now()}`,
       data: { url: dados.url || '/' },
     }),
   );

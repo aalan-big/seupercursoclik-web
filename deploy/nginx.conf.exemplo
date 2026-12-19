@@ -1,11 +1,11 @@
-# Site do FotoRAW no nginx que já existe na VPS (outro projeto usa 80/443), atrás do Cloudflare.
+# Site do SeuPercurso Clik no nginx que já existe na VPS (outro projeto usa 80/443), atrás do Cloudflare.
 # /etc/nginx/sites-available/fotoraw  →  ln -s em sites-enabled  →  nginx -t  →  systemctl reload nginx
 #
 # HTTPS: Cloudflare em "Full (strict)" + certificado de origem do Cloudflare (SSL/TLS → Origin Server →
 # Create certificate, 15 anos). Salve em /etc/ssl/fotoraw/origem.pem e /etc/ssl/fotoraw/origem.key.
 # Sem certbot. Se os arquivos não existirem, `nginx -t` falha e o reload não acontece (o outro site segue no ar).
 #
-# Tudo aqui vale só pros server_name do FotoRAW — nenhum bloco do outro site é alterado.
+# Tudo aqui vale só pros server_name do SeuPercurso Clik — nenhum bloco do outro site é alterado.
 
 map $host $fotoraw_porta {
     SEU-DOMINIO         4000;

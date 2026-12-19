@@ -17,7 +17,7 @@ import { criarApp } from '../utils/criar-app.js';
 
 const FOTOGRAFO = {
   nome: 'Estúdio Luz',
-  email: 'luz-vendas@fotoraw.local',
+  email: 'luz-vendas@seupercursoclik.local',
   senha: 'senha-segura-e2e-2026',
   slug: 'estudio-luz',
 };
@@ -405,7 +405,7 @@ describe('vendas: carrinho → pedido → Pix/cartão → download (e2e)', () =>
     await prisma.conta.create({
       data: {
         nome: 'Dono',
-        email: 'dono-vendas@fotoraw.local',
+        email: 'dono-vendas@seupercursoclik.local',
         senhaHash: await app.get(SenhaService).hash('senha-admin-e2e-2026'),
         slug: 'admin-vendas',
         papel: 'ADMIN',
@@ -414,7 +414,7 @@ describe('vendas: carrinho → pedido → Pix/cartão → download (e2e)', () =>
     });
     const login = await api()
       .post('/api/auth/admin/login')
-      .send({ email: 'dono-vendas@fotoraw.local', senha: 'senha-admin-e2e-2026' })
+      .send({ email: 'dono-vendas@seupercursoclik.local', senha: 'senha-admin-e2e-2026' })
       .expect(200);
     const admin = { Authorization: `Bearer ${login.body.acesso}` };
 
@@ -428,8 +428,8 @@ describe('vendas: carrinho → pedido → Pix/cartão → download (e2e)', () =>
     await api().get('/api/admin/pedidos/99999').set(admin).expect(404);
 
     // outro fotógrafo não acha (nem devolve) pedido que não é dele
-    await api().post('/api/auth/cadastro').send({ ...FOTOGRAFO, email: 'outro@fotoraw.local', slug: 'outro' }).expect(201);
-    const outro = await api().post('/api/auth/login').send({ email: 'outro@fotoraw.local', senha: FOTOGRAFO.senha }).expect(200);
+    await api().post('/api/auth/cadastro').send({ ...FOTOGRAFO, email: 'outro@seupercursoclik.local', slug: 'outro' }).expect(201);
+    const outro = await api().post('/api/auth/login').send({ email: 'outro@seupercursoclik.local', senha: FOTOGRAFO.senha }).expect(200);
     await api()
       .post(`/api/pedidos/${pedido.numero}/devolver`)
       .set({ Authorization: `Bearer ${outro.body.acesso}` })

@@ -1,6 +1,6 @@
 // Cria (ou promove) uma conta ADMIN. O admin nunca nasce pelo cadastro público.
 //
-//   pnpm admin:criar --nome "Alan" --email alan@fotoraw.com.br --senha "uma frase longa"
+//   pnpm admin:criar --nome "Alan" --email voce@exemplo.com --senha "uma frase longa"
 //
 // Se o e-mail já existir, a conta é promovida a ADMIN (e a senha trocada, se informada).
 import 'dotenv/config';

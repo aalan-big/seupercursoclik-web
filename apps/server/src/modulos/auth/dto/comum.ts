@@ -9,7 +9,7 @@ export const senhaSchema = z
   .min(8, 'A senha precisa ter pelo menos 8 caracteres')
   .max(128, 'A senha pode ter no máximo 128 caracteres');
 
-/** Handle público: fotoraw.com.br/@slug. 3–30 chars, minúsculo, sem começar/terminar com hífen. */
+/** Handle público: clik.seupercurso.esp.br/@slug. 3–30 chars, minúsculo, sem começar/terminar com hífen. */
 export const slugSchema = z
   .string()
   .trim()

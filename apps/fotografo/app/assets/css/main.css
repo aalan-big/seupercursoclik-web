@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import '@fotoraw/tema/theme.css';
+@import '@seupercursoclik/tema/theme.css';
 
 /* cursor de texto piscando só em campo de digitar — com a "navegação por
    cursor" do navegador (F7) ligada, ele aparecia em qualquer texto da página */

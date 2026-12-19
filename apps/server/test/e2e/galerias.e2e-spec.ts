@@ -9,7 +9,7 @@ import { criarApp } from '../utils/criar-app.js';
 
 const FOTOGRAFO = {
   nome: 'Fotógrafo E2E',
-  email: 'fotografo-galerias@fotoraw.local',
+  email: 'fotografo-galerias@seupercursoclik.local',
   senha: 'senha-segura-e2e-2026',
   slug: 'fotografo-galerias',
 };
@@ -434,7 +434,7 @@ describe('galerias e sync (e2e)', () => {
     });
     const outra = await api()
       .post('/api/auth/cadastro')
-      .send({ ...FOTOGRAFO, email: 'outro@fotoraw.local', slug: 'outro-fotografo' })
+      .send({ ...FOTOGRAFO, email: 'outro@seupercursoclik.local', slug: 'outro-fotografo' })
       .expect(201);
     await prisma.galeria.create({
       data: { contaId: outra.body.conta.id, ensaioIdDesktop: 'ens-alheio', titulo: 'Alheio', slug: 'alheio', modoVenda: 'AVULSO', status: 'PUBLICADA' },
@@ -512,7 +512,7 @@ describe('galerias e sync (e2e)', () => {
     // galeria de outra conta, excluída ou que não existe: 404
     const outra = await api()
       .post('/api/auth/cadastro')
-      .send({ ...FOTOGRAFO, email: 'outro@fotoraw.local', slug: 'outro-fotografo' })
+      .send({ ...FOTOGRAFO, email: 'outro@seupercursoclik.local', slug: 'outro-fotografo' })
       .expect(201);
     await prisma.galeria.create({
       data: { contaId: outra.body.conta.id, ensaioIdDesktop: 'ens-alheio', titulo: 'Alheio', slug: 'alheio', modoVenda: 'AVULSO', status: 'PUBLICADA' },

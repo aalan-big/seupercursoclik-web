@@ -109,7 +109,7 @@ async function enviar() {
         class="campo flex items-center gap-0 px-0 focus-within:border-marca focus-within:ring-2 focus-within:ring-marca-dim"
         :class="{ 'border-danger': erros.slug }"
       >
-        <span class="select-none whitespace-nowrap pl-3 text-sm text-muted">fotoraw.com.br/@</span>
+        <span class="select-none whitespace-nowrap pl-3 text-sm text-muted">{{ $config.public.webUrl.replace(/^https?:\/\//, '') }}/@</span>
         <input
           :value="form.slug"
           required

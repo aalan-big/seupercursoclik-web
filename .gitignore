@@ -27,3 +27,7 @@ Thumbs.db
 
 # docker
 docker/dados/
+
+# certificados e chaves
+*.pem
+*.key

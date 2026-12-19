@@ -129,7 +129,7 @@ export class BackupsService {
       this.storage.bucketOriginais,
       backup.chave,
       LINK_SEGUNDOS,
-      `FotoRAW-backup-${dia}.fotoraw-backup`,
+      `SeuPercursoClik-backup-${dia}.fotoraw-backup`,
     );
     await this.auditoria.registrar({
       acao: 'backup.baixado',

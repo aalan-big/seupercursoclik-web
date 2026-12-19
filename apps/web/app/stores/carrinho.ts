@@ -8,7 +8,7 @@ interface ItemCarrinho {
   precoCentavos: number;
 }
 
-const CHAVE = 'fotoraw:carrinho';
+const CHAVE = 'seupercursoclik:carrinho';
 
 /**
  * Fotos escolhidas, por galeria. Fica no localStorage do comprador (não
