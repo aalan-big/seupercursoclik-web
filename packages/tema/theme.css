@@ -97,6 +97,16 @@
   );
 }
 
+/* véu leve pra foto da marca (fundo-hero.jpg), que já vem escura e azulada */
+@utility degrade-foto-marca {
+  background-image: linear-gradient(
+    to bottom right,
+    rgb(15 23 42 / 0.55),
+    rgb(15 23 42 / 0.35),
+    rgb(15 23 42 / 0.3)
+  );
+}
+
 @layer base {
   html {
     font-size: 15px;

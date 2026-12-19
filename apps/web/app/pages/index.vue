@@ -70,24 +70,7 @@ const diferenciais = [
       <div
         class="pointer-events-none absolute inset-0 bg-[url(/imagens/fundo-hero.jpg)] bg-cover bg-center"
       />
-      <div class="degrade-marca pointer-events-none absolute inset-0" />
-      <!-- percurso pontilhado, igual ao banner do SeuPercurso -->
-      <svg
-        class="pointer-events-none absolute inset-x-0 top-1/3 hidden w-full -translate-y-1/2 sm:block"
-        viewBox="0 0 1200 200"
-        fill="none"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M-20,140 C 220,40 380,240 600,110 S 1000,10 1220,90"
-          stroke="#10B981"
-          stroke-width="3"
-          stroke-dasharray="2 16"
-          stroke-linecap="round"
-          opacity="0.6"
-        />
-      </svg>
+      <div class="degrade-foto-marca pointer-events-none absolute inset-0" />
       <div class="relative mx-auto max-w-6xl px-6 pb-20 pt-24 text-center md:pb-28 md:pt-36">
         <p class="mb-5 text-sm font-medium uppercase tracking-[0.2em] text-marca-tint">
           Eventos · Ensaios · Formaturas · Casamentos
