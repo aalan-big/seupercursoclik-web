@@ -22,7 +22,7 @@ const secoes = [
   {
     titulo: 'Se você é fotógrafo',
     paragrafos: [
-      'Guardamos os dados da sua conta, do seu perfil público, as fotos que você publica e os dados de vendas e repasses.',
+      'Guardamos os dados da sua conta, do seu perfil público, as fotos que você publica (a prévia com marca d’água e o arquivo em alta, que fica em área privada até a compra ou a entrega) e os dados de vendas e repasses.',
       'Quando você conecta o Mercado Pago, guardamos as chaves de acesso de forma criptografada — só para criar as cobranças das suas vendas.',
     ],
   },

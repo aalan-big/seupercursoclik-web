@@ -46,7 +46,7 @@ const diferenciais = [
     cor: 'marca' as const,
     titulo: 'Seu computador é o centro',
     texto:
-      'Agenda, clientes, contratos, financeiro e as fotos originais ficam na sua máquina, funcionando offline. Nada de subir 40 GB pra nuvem de terceiros.',
+      'Agenda, clientes, contratos e financeiro funcionam na sua máquina, mesmo sem internet. Pra nuvem vão só as fotos que você publica, não o cartão inteiro.',
   },
   {
     cor: 'info' as const,
@@ -303,9 +303,8 @@ const diferenciais = [
             O sistema do fotógrafo, com a vitrine já embutida.
           </h2>
           <p class="mt-4 text-lg leading-relaxed text-muted">
-            Todo mundo te vende uma galeria na nuvem e te cobra mensalidade pra guardar suas fotos.
-            O SeuPercurso Clik faz o contrário: o sistema roda no <strong class="text-text">seu</strong>
-            computador — e a internet é só a vitrine.
+            Você organiza, trata e marca as fotos no <strong class="text-text">seu</strong>
+            computador. Quando publica, a galeria vai pra internet pronta pra vender e entregar.
           </p>
         </div>
 
@@ -324,7 +323,7 @@ const diferenciais = [
         >
           <div>
             <p class="text-lg font-semibold">
-              Sem mensalidade obrigatória. Sem subir seus originais.
+              Sem mensalidade obrigatória. Você escolhe o que vai pra nuvem.
             </p>
             <p class="mt-1 text-muted">
               No gratuito você vende fotos de evento e a plataforma fica com 10% por venda. Os

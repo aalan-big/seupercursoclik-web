@@ -10,8 +10,8 @@ const beneficios = [
     texto: 'Corrida, pedal, formatura: o cliente acha, escolhe e paga. A plataforma fica com 10%.',
   },
   {
-    titulo: 'Seus originais ficam com você',
-    texto: 'O desktop publica só as prévias. O dinheiro cai direto na sua conta.',
+    titulo: 'Você escolhe o que publica',
+    texto: 'Na vitrine, só prévias com marca d’água. A foto em alta é liberada na compra ou na entrega.',
   },
 ];
 </script>

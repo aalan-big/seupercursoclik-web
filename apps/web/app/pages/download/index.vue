@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Instalador do desktop. O .exe fica no R2 (fotos.fotoraw.com.br/app/…), não na VPS:
+// Instalador do desktop. O .exe fica no R2 (clik-fotos.seupercurso.esp.br/app/…), não na VPS:
 // são ~40 MB por download e a VPS é compartilhada. Nova versão = subir o arquivo no
 // bucket e trocar NUXT_PUBLIC_INSTALADOR_URL / NUXT_PUBLIC_INSTALADOR_VERSAO.
 useSeoMeta({
@@ -30,8 +30,8 @@ const passos = [
     <p class="text-sm font-medium uppercase tracking-[0.2em] text-marca-tint">Para fotógrafos</p>
     <h1 class="mt-3 text-3xl font-extrabold uppercase tracking-tight md:text-4xl">Baixe o SeuPercurso Clik</h1>
     <p class="mt-4 text-lg leading-relaxed text-muted">
-      O sistema roda no seu computador: você organiza, seleciona e publica as fotos na vitrine sem
-      subir os originais para a nuvem.
+      O sistema roda no seu computador: você organiza e seleciona as fotos nele, e só as que publicar
+      vão para a nuvem.
     </p>
 
     <div class="card mt-10 flex flex-col items-start gap-5 p-7 md:flex-row md:items-center md:justify-between">
