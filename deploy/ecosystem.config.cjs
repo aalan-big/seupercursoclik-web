@@ -18,13 +18,24 @@ const PORTAS = {
 // processo que cai em loop não pode castigar a VPS (já encheu 90 GB de core dump e derrubou o
 // banco do SeuPercurso): espera crescente entre reinícios e desiste após 15 quedas seguidas
 const contraLoop = { min_uptime: '30s', max_restarts: 15, exp_backoff_restart_delay: 2000 };
+// o reload do pm2 só atualiza o que está no `env` daqui: sem isto as URLs antigas ficam na memória
+const urlsPublicas = Object.fromEntries(
+  Object.entries(process.env).filter(([nome]) => nome.startsWith('NUXT_PUBLIC_')),
+);
 const nuxt = (nome, porta) => ({
   name: nome,
   cwd: path.join(raiz, 'apps', nome),
   script: '.output/server/index.mjs',
   interpreter,
   exec_mode: 'fork',
-  env: { NODE_ENV: 'production', PORT: porta, HOST: '127.0.0.1', NITRO_PORT: porta, NITRO_HOST: '127.0.0.1' },
+  env: {
+    ...urlsPublicas,
+    NODE_ENV: 'production',
+    PORT: porta,
+    HOST: '127.0.0.1',
+    NITRO_PORT: porta,
+    NITRO_HOST: '127.0.0.1',
+  },
   instances: 1,
   autorestart: true,
   ...contraLoop,
