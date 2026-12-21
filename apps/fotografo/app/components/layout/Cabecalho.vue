@@ -57,6 +57,7 @@ onBeforeUnmount(() => {
 const itens = [
   { rotulo: 'Minha conta', to: '/conta' },
   { rotulo: 'Perfil público', to: '/perfil' },
+  { rotulo: 'Programa desktop', to: '/desktop' },
   { rotulo: 'Dispositivos', to: '/dispositivos' },
   { rotulo: 'Backups do desktop', to: '/backups' },
 ];

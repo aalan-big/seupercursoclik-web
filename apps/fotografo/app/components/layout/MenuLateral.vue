@@ -2,12 +2,15 @@
 defineProps<{ aberto: boolean }>();
 defineEmits<{ fechar: [] }>();
 
+const { instaladorUrl } = useRuntimeConfig().public;
+
 /** Mesma organização do desktop: seções, item ativo em laranja. */
 const secoes = [
   {
     titulo: 'Vitrine',
     itens: [
       { rotulo: 'Início', to: '/', icone: 'M3 12 12 4l9 8M5 10v10h14V10' },
+      { rotulo: 'Programa desktop', to: '/desktop', icone: 'M3 5h18v11H3zM8 20h8M12 7v6M9.5 10.5 12 13l2.5-2.5' },
       { rotulo: 'Galerias', to: '/galerias', icone: 'M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5' },
       { rotulo: 'Vendas', to: '/vendas', icone: 'M4 6h16l-1.5 9h-13zM8 20h.01M16 20h.01' },
     ],
@@ -91,5 +94,35 @@ const secoes = [
         </ul>
       </div>
     </nav>
+
+    <!-- download sempre à mão: sem o desktop não dá pra publicar galeria -->
+    <div class="m-3 rounded-xl border border-marca/30 bg-marca-dim p-4">
+      <p class="text-sm font-bold">SeuPercurso Clik desktop</p>
+      <p class="mt-0.5 text-xs text-muted">É nele que você publica as galerias.</p>
+      <a
+        :href="instaladorUrl"
+        class="mt-3 flex h-9 items-center justify-center gap-2 rounded-lg bg-marca text-xs font-bold uppercase tracking-wide text-sobre-marca transition-colors hover:bg-marca-hover"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="size-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+        </svg>
+        Baixar
+      </a>
+      <NuxtLink
+        to="/desktop"
+        class="mt-2 block text-center text-xs font-medium text-link hover:underline"
+        @click="$emit('fechar')"
+      >
+        Como conectar
+      </NuxtLink>
+    </div>
   </aside>
 </template>

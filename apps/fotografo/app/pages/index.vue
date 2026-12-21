@@ -12,7 +12,7 @@ useSeoMeta({ title: 'Início' });
 
 const sessao = useSessao();
 const api = useApi();
-const { webUrl } = useRuntimeConfig().public;
+const { webUrl, instaladorUrl } = useRuntimeConfig().public;
 const eu = computed(() => sessao.eu);
 
 // --- dados do painel (cada um falha sozinho: o início nunca quebra por um card) ----
@@ -126,9 +126,9 @@ const passos = computed<Passo[]>(() => {
       titulo: 'Conectar o SeuPercurso Clik desktop',
       texto: desktopConectado.value
         ? 'Desktop conectado a esta conta.'
-        : 'Entre no desktop com este mesmo e-mail e senha.',
+        : 'Baixe o programa e entre com este mesmo e-mail e senha.',
       feito: desktopConectado.value,
-      acao: desktopConectado.value ? undefined : { rotulo: 'Como fazer', to: '/dispositivos' },
+      acao: desktopConectado.value ? undefined : { rotulo: 'Baixar e conectar', to: '/desktop' },
     },
     {
       id: 'mp',
@@ -214,6 +214,44 @@ const dataBr = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
             </button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- sem desktop conectado não sai galeria: o aviso fica no topo até conectar -->
+    <section
+      v-if="resumo?.dispositivos && !desktopConectado"
+      class="card flex flex-wrap items-center gap-5 border-marca/40 p-5 sm:p-6"
+    >
+      <span class="pastilha size-12 shrink-0 text-marca-tint">
+        <svg
+          viewBox="0 0 24 24"
+          class="size-6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 5h18v11H3zM8 20h8M12 7v6M9.5 10.5 12 13l2.5-2.5" />
+        </svg>
+      </span>
+      <div class="min-w-0 flex-1">
+        <h2 class="font-bold">Falta instalar o programa no seu computador</h2>
+        <p class="mt-0.5 text-sm text-muted">
+          As galerias são publicadas pelo SeuPercurso Clik desktop. Baixe, instale e entre com
+          <strong class="text-text">{{ sessao.conta?.email }}</strong> e a mesma senha daqui.
+        </p>
+      </div>
+      <div class="flex w-full flex-wrap gap-2 sm:w-auto">
+        <a
+          :href="instaladorUrl"
+          class="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-marca px-4 text-sm font-bold uppercase tracking-wide text-sobre-marca transition-colors hover:bg-marca-hover sm:flex-none"
+        >
+          Baixar para Windows
+        </a>
+        <UiBotao to="/desktop" variante="secundaria" class="flex-1 sm:flex-none">
+          Como conectar
+        </UiBotao>
       </div>
     </section>
 
@@ -536,10 +574,10 @@ const dataBr = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
         </p>
         <NuxtLink
           v-if="!desktopConectado"
-          to="/dispositivos"
+          to="/desktop"
           class="text-sm font-medium text-link hover:underline"
         >
-          Como conectar o desktop →
+          Baixar e conectar o desktop →
         </NuxtLink>
       </div>
     </section>

@@ -18,6 +18,10 @@ export default defineNuxtConfig({
       apiBase: 'http://localhost:3001/api',
       // vitrine (apps/web) — links "ver como o cliente vê". NUXT_PUBLIC_WEB_URL.
       webUrl: 'http://localhost:3000',
+      // instalador do desktop no R2 (página /desktop). Mesmos valores do apps/web:
+      // nova versão = trocar aqui e lá (ou NUXT_PUBLIC_INSTALADOR_URL / _VERSAO na VPS).
+      instaladorUrl: 'https://clik-fotos.seupercurso.esp.br/app/SeuPercurso%20Clik_0.5.0_x64-setup.exe',
+      instaladorVersao: '0.5.0',
     },
   },
 

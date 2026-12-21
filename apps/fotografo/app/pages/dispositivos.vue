@@ -60,6 +60,7 @@ const quando = (iso: string | null) =>
         <strong class="text-text">{{ sessao.conta?.email }}</strong
         >.
       </p>
+      <UiBotao to="/desktop" class="mt-4">Baixar e conectar o programa</UiBotao>
     </div>
 
     <ul v-else class="space-y-3">
