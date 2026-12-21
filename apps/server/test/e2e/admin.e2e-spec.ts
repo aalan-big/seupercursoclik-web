@@ -520,7 +520,7 @@ describe('admin (e2e)', () => {
       });
       // sem linha no banco → padrão
       expect(lista.body.find((c: { chave: string }) => c.chave === 'email_suporte')).toMatchObject({
-        valor: 'suporte@fotoraw.com.br',
+        valor: 'bigtec07@gmail.com',
         atualizadoEm: null,
       });
 

@@ -16,8 +16,10 @@ export default defineNuxtConfig({
       apiBase: 'http://localhost:3001/api',
       // apps/fotografo (área do fotógrafo). Sobrescreva com NUXT_PUBLIC_FOTOGRAFO_URL.
       fotografoUrl: 'http://localhost:3002',
-      // e-mail de contato nas páginas de privacidade/termos. NUXT_PUBLIC_CONTATO_EMAIL; vazio = a linha some.
-      contatoEmail: '',
+      // contato da plataforma no rodapé e na privacidade. NUXT_PUBLIC_CONTATO_EMAIL / _WHATSAPP; vazio = some.
+      contatoEmail: 'bigtec07@gmail.com',
+      // só dígitos, com DDI e DDD (vira link wa.me)
+      contatoWhatsapp: '5588992369086',
       // instalador do desktop no R2 (página /download). NUXT_PUBLIC_INSTALADOR_URL / _VERSAO.
       instaladorUrl: 'https://clik-fotos.seupercurso.esp.br/app/SeuPercurso%20Clik_0.5.0_x64-setup.exe',
       instaladorVersao: '0.5.0',

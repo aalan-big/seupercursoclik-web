@@ -67,7 +67,7 @@ export const CATALOGO_CONFIGURACOES: readonly ConfiguracaoDef[] = [
     rotulo: 'E-mail de contato',
     descricao: 'Aparece no rodapé da vitrine e nos e-mails automáticos.',
     tipo: 'email',
-    padrao: 'contato@fotoraw.com.br',
+    padrao: 'bigtec07@gmail.com',
     schema: z.email().max(120),
   },
   {
@@ -76,7 +76,7 @@ export const CATALOGO_CONFIGURACOES: readonly ConfiguracaoDef[] = [
     rotulo: 'E-mail de suporte',
     descricao: 'Pra onde o fotógrafo escreve quando algo dá errado.',
     tipo: 'email',
-    padrao: 'suporte@fotoraw.com.br',
+    padrao: 'bigtec07@gmail.com',
     schema: z.email().max(120),
   },
 ];

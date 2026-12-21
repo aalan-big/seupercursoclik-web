@@ -1,4 +1,10 @@
 <script setup lang="ts">
+// contato da plataforma (nuxt.config → runtimeConfig.public); vazio = some
+const { contatoEmail, contatoWhatsapp } = useRuntimeConfig().public;
+const whatsappDigitos = String(contatoWhatsapp ?? '').replace(/\D/g, '');
+// 5588992369086 → (88) 99236-9086
+const whatsappRotulo = whatsappDigitos.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, '($1) $2-$3');
+
 const colunas = [
   {
     titulo: 'Suas fotos',
@@ -26,6 +32,16 @@ const colunas = [
         <div>
           <p class="font-semibold text-text">SeuPercurso Clik</p>
           <p class="mt-1">Fotos de eventos e ensaios, direto do fotógrafo.</p>
+          <ul v-if="whatsappDigitos || contatoEmail" class="mt-3 flex flex-col gap-1">
+            <li v-if="whatsappDigitos">
+              <a :href="`https://wa.me/${whatsappDigitos}`" target="_blank" rel="noopener" class="hover:text-link">
+                WhatsApp {{ whatsappRotulo }}
+              </a>
+            </li>
+            <li v-if="contatoEmail">
+              <a :href="`mailto:${contatoEmail}`" class="hover:text-link">{{ contatoEmail }}</a>
+            </li>
+          </ul>
         </div>
         <div v-for="c in colunas" :key="c.titulo">
           <p class="font-semibold text-text">{{ c.titulo }}</p>

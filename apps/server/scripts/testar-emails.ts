@@ -27,7 +27,7 @@ if (!values.email) {
 }
 
 const apiKey = process.env.RESEND_API_KEY;
-const remetente = process.env.EMAIL_REMETENTE || 'SeuPercurso Clik <nao-responda@fotoraw.com.br>';
+const remetente = process.env.EMAIL_REMETENTE || 'SeuPercurso Clik <no-reply@clik.seupercurso.esp.br>';
 const painelUrl = process.env.FOTOGRAFO_URL || 'https://clik-painel.seupercurso.esp.br';
 
 console.log(`\n📧 Disparando e-mails de teste para: ${values.email}`);
