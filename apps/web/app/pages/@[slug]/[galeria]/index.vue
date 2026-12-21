@@ -76,10 +76,39 @@ async function carregarMais() {
 }
 
 // --- busca por número ----------------------------------------------------------
-const busca = ref(numero.value ?? '');
-function buscar() {
-  const n = busca.value.trim();
+// O número é lido das fotos pelo programa do fotógrafo; o servidor normaliza
+// ("0142" acha "142") e, quando não acha nada, sugere os parecidos.
+const textoBusca = ref(numero.value ?? '');
+watch(numero, (n) => (textoBusca.value = n ?? ''));
+function buscar(n = textoBusca.value.trim()) {
   navigateTo({ query: { ...rota.query, numero: n || undefined } });
+}
+const numeroBuscado = computed(() => galeria.value?.busca?.numero ?? numero.value ?? '');
+const sugestoes = computed(() => galeria.value?.busca?.sugestoes ?? []);
+
+// rótulo da foto na grade: até 3 números
+function rotuloNumeros(foto: FotoPublica) {
+  const ns = foto.numeros?.length ? foto.numeros : foto.numero ? [foto.numero] : [];
+  if (!ns.length) return '';
+  return ns.length > 3 ? `${ns.slice(0, 3).join(' · ')} +${ns.length - 3}` : ns.join(' · ');
+}
+
+// manda o link da busca (o atleta repassa pra família)
+const linkCopiado = ref(false);
+async function compartilharBusca() {
+  const url = window.location.href;
+  const titulo = `Fotos do número ${numeroBuscado.value} — ${galeria.value?.titulo ?? ''}`;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: titulo, url });
+      return;
+    }
+    await navigator.clipboard.writeText(url);
+    linkCopiado.value = true;
+    setTimeout(() => (linkCopiado.value = false), 2500);
+  } catch {
+    // cancelou o compartilhamento: nada a fazer
+  }
 }
 
 // --- acesso a galeria privada --------------------------------------------------
@@ -313,34 +342,76 @@ useSeoMeta({
         <!-- busca por número (eventos) -->
         <form
           v-if="g.modalidade === 'EVENTO'"
-          class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center"
-          @submit.prevent="buscar"
+          class="card mb-6 p-5 md:p-6"
+          role="search"
+          @submit.prevent="buscar()"
         >
-          <input
-            v-model="busca"
-            type="search"
-            inputmode="numeric"
-            placeholder="Seu número de peito"
-            aria-label="Buscar pelo número"
-            class="h-11 w-full rounded-lg border border-border bg-surface px-4 text-sm outline-none placeholder:text-muted/70 focus:border-marca sm:w-64"
-          />
-          <UiBotao type="submit" variante="secundaria" class="h-11">Buscar</UiBotao>
-          <button
-            v-if="numero"
-            type="button"
-            class="text-sm text-muted underline-offset-4 hover:text-text hover:underline"
-            @click="busca = ''; buscar()"
-          >
-            Ver todas
-          </button>
+          <label for="busca-numero" class="block font-semibold">Ache suas fotos pelo número de peito</label>
+          <p class="mt-0.5 text-xs text-muted">Digite o número que estava no seu peito na prova.</p>
+          <div class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
+            <input
+              id="busca-numero"
+              v-model="textoBusca"
+              type="search"
+              inputmode="numeric"
+              enterkeyhint="search"
+              maxlength="10"
+              placeholder="Ex.: 142"
+              class="h-12 w-full rounded-lg border border-border bg-bg px-4 text-lg font-semibold tabular-nums outline-none placeholder:font-normal placeholder:text-muted/70 focus:border-marca sm:w-56"
+            />
+            <UiBotao type="submit" class="h-12">Buscar</UiBotao>
+            <button
+              v-if="numero"
+              type="button"
+              class="text-sm text-muted underline-offset-4 hover:text-text hover:underline sm:ml-2"
+              @click="buscar('')"
+            >
+              Ver todas as fotos
+            </button>
+          </div>
         </form>
 
-        <p v-if="numero" class="mb-4 text-sm text-muted">
-          {{ g.fotos.total }} {{ g.fotos.total === 1 ? 'foto' : 'fotos' }} com o número {{ numero }}
-        </p>
+        <div v-if="numero && fotos.length" class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <p class="text-sm">
+            <span class="font-semibold">{{ g.fotos.total }} {{ g.fotos.total === 1 ? 'foto' : 'fotos' }}</span>
+            <span class="text-muted"> com o número {{ numeroBuscado }}</span>
+          </p>
+          <button
+            type="button"
+            class="text-sm font-medium text-marca underline-offset-4 hover:underline"
+            @click="compartilharBusca"
+          >
+            {{ linkCopiado ? 'Link copiado!' : 'Compartilhar este link' }}
+          </button>
+        </div>
 
-        <div v-if="!fotos.length" class="card p-10 text-center text-muted">
-          {{ numero ? 'Nenhuma foto com esse número ainda. Tente sem o número e procure pela grade.' : 'Nenhuma foto por aqui ainda.' }}
+        <div v-if="!fotos.length" class="card p-10 text-center">
+          <template v-if="numero">
+            <p class="font-semibold">Não achamos fotos com o número {{ numeroBuscado }}.</p>
+            <template v-if="sugestoes.length">
+              <p class="mt-2 text-sm text-muted">Você quis dizer:</p>
+              <div class="mt-3 flex flex-wrap justify-center gap-2">
+                <button
+                  v-for="s in sugestoes"
+                  :key="s.numero"
+                  type="button"
+                  class="rounded-full border border-border bg-surface px-4 py-1.5 text-sm font-semibold tabular-nums hover:border-marca hover:text-marca"
+                  @click="buscar(s.numero)"
+                >
+                  {{ s.numero }}
+                  <span class="font-normal text-muted">· {{ s.total }} {{ s.total === 1 ? 'foto' : 'fotos' }}</span>
+                </button>
+              </div>
+            </template>
+            <p class="mt-4 text-sm text-muted">
+              Algumas fotos podem estar sem número (peito coberto, de costas).
+              <button type="button" class="font-medium text-marca underline-offset-4 hover:underline" @click="buscar('')">
+                Veja todas as fotos
+              </button>
+              e procure pela grade.
+            </p>
+          </template>
+          <p v-else class="text-muted">Nenhuma foto por aqui ainda.</p>
         </div>
 
         <!-- grade -->
@@ -356,7 +427,7 @@ useSeoMeta({
               :src="foto.miniaturaUrl ?? foto.url ?? ''"
               :width="foto.largura ?? undefined"
               :height="foto.altura ?? undefined"
-              :alt="foto.numero ? `Foto nº ${foto.numero}` : `Foto ${i + 1}`"
+              :alt="rotuloNumeros(foto) ? `Foto nº ${rotuloNumeros(foto)}` : `Foto ${i + 1}`"
               loading="lazy"
               draggable="false"
               class="pointer-events-none h-auto w-full select-none transition-transform duration-500 group-hover:scale-[1.03]"
@@ -364,10 +435,10 @@ useSeoMeta({
             <!-- camada transparente: "salvar imagem" pega o vazio, não a foto -->
             <span class="absolute inset-0" aria-hidden="true" @contextmenu.prevent />
             <span
-              v-if="foto.numero"
+              v-if="rotuloNumeros(foto)"
               class="absolute left-2 top-2 rounded bg-bg/75 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums backdrop-blur"
             >
-              {{ foto.numero }}
+              {{ rotuloNumeros(foto) }}
             </span>
             <span
               v-if="jaEscolhida(foto)"

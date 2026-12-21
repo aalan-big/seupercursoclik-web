@@ -136,6 +136,8 @@ export interface FotoResumo {
   largura: number | null;
   altura: number | null;
   numeroIdentificacao: string | null;
+  /** todos os números de peito lidos na foto (o primeiro é o numeroIdentificacao) */
+  numeros: string[];
   precoCentavos: number | null;
   ordem: number;
   status: StatusFoto;

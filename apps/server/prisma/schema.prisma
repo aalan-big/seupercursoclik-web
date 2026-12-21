@@ -591,6 +591,7 @@ model Galeria {
 
   conta     Conta      @relation(fields: [contaId], references: [id], onDelete: Cascade)
   fotos     Foto[]
+  numeros   FotoNumero[]
   pedidos   Pedido[]
   syncLotes SyncLote[]
 
@@ -614,7 +615,7 @@ model Foto {
   altura              Int?
   /// cota de armazenamento
   tamanhoAltaBytes    Int?       @map("tamanho_alta_bytes")
-  /// número de peito / identificação lida no evento
+  /// primeiro número de peito (compatibilidade: download, pedidos). A busca usa FotoNumero.
   numeroIdentificacao String?    @map("numero_identificacao")
   /// sobrescreve Galeria.precoFotoCentavos quando definido
   precoCentavos       Int?       @map("preco_centavos")
@@ -626,11 +627,27 @@ model Foto {
   galeria   Galeria      @relation(fields: [galeriaId], references: [id], onDelete: Cascade)
   itens     ItemPedido[]
   downloads Download[]
+  numeros   FotoNumero[]
 
   @@unique([galeriaId, fotoIdDesktop])
   @@index([galeriaId, numeroIdentificacao])
   @@index([galeriaId, ordem])
   @@map("fotos")
+}
+
+/// Números de peito de uma foto (largada: vários atletas). Normalizados por
+/// comum/utils/numeros-peito.ts. galeria_id repetido pra busca sem join.
+model FotoNumero {
+  fotoId    String @map("foto_id") @db.Uuid
+  galeriaId String @map("galeria_id") @db.Uuid
+  numero    String
+
+  foto    Foto    @relation(fields: [fotoId], references: [id], onDelete: Cascade)
+  galeria Galeria @relation(fields: [galeriaId], references: [id], onDelete: Cascade)
+
+  @@id([fotoId, numero])
+  @@index([galeriaId, numero])
+  @@map("foto_numeros")
 }
 
 // ===========================================================================

@@ -96,6 +96,7 @@ export class GaleriasService {
         altura: f.altura,
         tamanhoAltaBytes: f.tamanhoAltaBytes,
         numeroIdentificacao: f.numeroIdentificacao,
+        numeros: f.numeros.map((n) => n.numero),
         precoCentavos: f.precoCentavos,
         ordem: f.ordem,
         status: f.status,

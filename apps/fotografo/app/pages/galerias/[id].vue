@@ -173,6 +173,7 @@ const fotosFiltradas = computed(() => {
   return galeria.value.fotos.filter(
     (f) =>
       f.numeroIdentificacao?.toLowerCase().includes(termo) ||
+      f.numeros?.some((n) => n.toLowerCase().includes(termo)) ||
       f.fotoIdDesktop.toLowerCase().includes(termo),
   );
 });
@@ -504,10 +505,10 @@ const fotosFiltradas = computed(() => {
 
             <!-- badge do número de identificação -->
             <span
-              v-if="foto.numeroIdentificacao"
+              v-if="foto.numeros?.length || foto.numeroIdentificacao"
               class="absolute left-1.5 top-1.5 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white backdrop-blur-xs"
             >
-              #{{ foto.numeroIdentificacao }}
+              #{{ foto.numeros?.length ? foto.numeros.join(' #') : foto.numeroIdentificacao }}
             </span>
 
             <!-- badge de preço específico se houver -->

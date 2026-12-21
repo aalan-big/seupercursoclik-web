@@ -20,6 +20,7 @@ import {
 } from './dto/abrir-galeria.dto.js';
 import type { ListarGaleriasDto } from './dto/listar-galerias.dto.js';
 import { GaleriasPublicasRepositorio } from './repositorios/galerias-publicas.repositorio.js';
+import { normalizarNumero, numerosParecidos } from '../../comum/utils/numeros-peito.js';
 
 export interface GaleriaPublica {
   id: string;
@@ -50,7 +51,10 @@ export interface FotoPublica {
   miniaturaUrl: string | null;
   largura: number | null;
   altura: number | null;
+  /** primeiro número de peito (compatibilidade) */
   numero: string | null;
+  /** todos os números de peito da foto */
+  numeros: string[];
   /** preço desta foto (a da foto ou o da galeria), em centavos */
   precoCentavos: number | null;
 }
@@ -97,6 +101,9 @@ export interface GaleriaAberta {
     instagram: string | null;
   };
   fotos: { itens: FotoPublica[]; total: number; pagina: number; porPagina: number };
+  /** busca por número: o número como foi buscado (normalizado) e, se não achou nada,
+   *  os números parecidos da galeria ("Você quis dizer 1086?") */
+  busca: { numero: string; sugestoes: { numero: string; total: number }[] } | null;
 }
 
 const normalizarCodigo = (codigo: string) => codigo.trim().toUpperCase();
@@ -151,9 +158,20 @@ export class PublicoService {
         ? 'PAUSADA'
         : 'ABERTA';
 
+    const numeroBuscado = normalizarNumero(dto.numero);
     const fotos = encerrada
       ? { total: 0, itens: [] }
-      : await this.galerias.listarFotos(galeria.id, dto.pagina, FOTOS_POR_PAGINA, dto.numero);
+      : await this.galerias.listarFotos(galeria.id, dto.pagina, FOTOS_POR_PAGINA, numeroBuscado);
+    const busca =
+      numeroBuscado && !encerrada
+        ? {
+            numero: numeroBuscado,
+            sugestoes:
+              fotos.total === 0
+                ? numerosParecidos(numeroBuscado, await this.galerias.numerosDaGaleria(galeria.id))
+                : [],
+          }
+        : null;
 
     const { conta } = galeria;
     const aberta = situacao === 'ABERTA';
@@ -211,12 +229,14 @@ export class PublicoService {
           largura: f.largura,
           altura: f.altura,
           numero: f.numeroIdentificacao,
+          numeros: f.numeros.map((n) => n.numero),
           precoCentavos: f.precoCentavos ?? galeria.precoFotoCentavos,
         })),
         total: fotos.total,
         pagina: dto.pagina,
         porPagina: FOTOS_POR_PAGINA,
       },
+      busca,
     };
   }
 

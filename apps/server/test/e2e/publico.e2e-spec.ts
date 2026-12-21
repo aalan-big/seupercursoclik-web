@@ -71,8 +71,11 @@ describe('vitrine: galeria pública (e2e)', () => {
       },
     });
     for (let i = 0; i < fotos; i++) {
+      // f1 é a largada: 142 e 1043 na mesma foto
+      const numeros = i === 1 ? ['142', '1043'] : [String(200 + i)];
       await prisma.foto.create({
         data: {
+          numeros: { create: numeros.map((numero) => ({ numero, galeriaId: galeria.id })) },
           galeriaId: galeria.id,
           fotoIdDesktop: `f${i}`,
           previewKey: `previews/${contaId}/${galeria.id}/f${i}.webp`,
@@ -119,6 +122,31 @@ describe('vitrine: galeria pública (e2e)', () => {
       .expect(200);
     expect(busca.body.fotos.total).toBe(1);
     expect(busca.body.fotos.itens[0].numero).toBe('142');
+    expect(busca.body.fotos.itens[0].numeros).toEqual(['1043', '142']);
+    expect(busca.body.busca).toEqual({ numero: '142', sugestoes: [] });
+
+    // o segundo atleta da mesma foto também acha; zero à esquerda não atrapalha
+    const outro = await api()
+      .get('/api/publico/galerias/estudio-luz/corrida-10k')
+      .query({ numero: ' 01043' })
+      .expect(200);
+    expect(outro.body.fotos.total).toBe(1);
+    expect(outro.body.busca.numero).toBe('1043');
+
+    // não achou: sugere os números a 1 dígito do buscado
+    const errado = await api()
+      .get('/api/publico/galerias/estudio-luz/corrida-10k')
+      .query({ numero: '143' })
+      .expect(200);
+    expect(errado.body.fotos.total).toBe(0);
+    // 142 (um trocado) e 1043 (falta o 0): mesmo total, o menor número primeiro
+    expect(errado.body.busca.sugestoes).toEqual([
+      { numero: '142', total: 1 },
+      { numero: '1043', total: 1 },
+    ]);
+
+    // sem busca: sem bloco de busca
+    expect(res.body.busca).toBeNull();
   });
 
   it('rascunho, slug errado e conta errada são 404', async () => {

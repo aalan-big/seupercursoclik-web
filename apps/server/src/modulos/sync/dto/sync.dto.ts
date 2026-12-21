@@ -29,6 +29,8 @@ export const fotoSyncItemSchema = z.object({
   altura: z.number().int().positive().optional(),
   tamanhoAltaBytes: z.number().int().positive({ message: 'Tamanho em bytes do arquivo em alta é obrigatório' }),
   numeroIdentificacao: z.string().trim().max(50).optional(),
+  // desktop 0.6+: vários números por foto. Normalizados no service (numeros-peito.ts).
+  numeros: z.array(z.string().trim().max(10)).max(50).optional(),
   precoCentavos: z.number().int().min(0).optional(),
   ordem: z.number().int().min(0).default(0),
   temAlta: z.boolean().default(true),

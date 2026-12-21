@@ -10,7 +10,10 @@ export interface FotoSyncItem {
   largura?: number;
   altura?: number;
   tamanhoAltaBytes?: number;
+  /** legado (desktop até 0.5): um número só. Se vier `numeros`, vale `numeros`. */
   numeroIdentificacao?: string;
+  /** números de peito da foto (desktop 0.6+). [] limpa; ausente = não mexe. */
+  numeros?: string[];
   precoCentavos?: number;
   ordem?: number;
   temAlta?: boolean;

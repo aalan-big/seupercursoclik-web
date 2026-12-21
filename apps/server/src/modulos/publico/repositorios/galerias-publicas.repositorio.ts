@@ -154,11 +154,12 @@ export class GaleriasPublicasRepositorio {
   }
 
   /** Fotos visíveis, na ordem do desktop; `numero` filtra pela identificação. */
-  async listarFotos(galeriaId: string, pagina: number, porPagina: number, numero?: string) {
+  /** `numero` já normalizado (comum/utils/numeros-peito.ts). */
+  async listarFotos(galeriaId: string, pagina: number, porPagina: number, numero?: string | null) {
     const where: Prisma.FotoWhereInput = {
       galeriaId,
       status: 'ATIVA',
-      ...(numero ? { numeroIdentificacao: { equals: numero, mode: 'insensitive' } } : {}),
+      ...(numero ? { numeros: { some: { numero } } } : {}),
     };
     const [total, itens] = await Promise.all([
       this.prisma.foto.count({ where }),
@@ -175,10 +176,21 @@ export class GaleriasPublicasRepositorio {
           altura: true,
           numeroIdentificacao: true,
           precoCentavos: true,
+          numeros: { select: { numero: true }, orderBy: { numero: 'asc' } },
         },
       }),
     ]);
     return { total, itens };
+  }
+
+  /** Números da galeria com quantas fotos ativas cada um (pras sugestões da busca). */
+  async numerosDaGaleria(galeriaId: string): Promise<{ numero: string; total: number }[]> {
+    const linhas = await this.prisma.fotoNumero.groupBy({
+      by: ['numero'],
+      where: { galeriaId, foto: { status: 'ATIVA' } },
+      _count: { _all: true },
+    });
+    return linhas.map((l) => ({ numero: l.numero, total: l._count._all }));
   }
 }
 

@@ -54,7 +54,7 @@ onUnmounted(() => (document.body.style.overflow = ''));
       <header class="flex items-center justify-between gap-4 px-4 py-3 md:px-6">
         <span class="text-sm tabular-nums text-muted">
           {{ (indice ?? 0) + 1 }} de {{ fotos.length }}
-          <template v-if="foto.numero"> · nº {{ foto.numero }}</template>
+          <template v-if="foto.numeros?.length || foto.numero"> · nº {{ foto.numeros?.length ? foto.numeros.join(', ') : foto.numero }}</template>
         </span>
         <button
           type="button"

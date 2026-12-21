@@ -45,6 +45,7 @@ export class GaleriasRepositorio {
       include: {
         fotos: {
           orderBy: [{ ordem: 'asc' }, { criadoEm: 'asc' }],
+          include: { numeros: { select: { numero: true }, orderBy: { numero: 'asc' } } },
         },
       },
     });

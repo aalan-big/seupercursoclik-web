@@ -89,7 +89,10 @@ export interface FotoPublica {
   miniaturaUrl: string | null;
   largura: number | null;
   altura: number | null;
+  /** primeiro número de peito (compatibilidade) */
   numero: string | null;
+  /** todos os números de peito lidos na foto */
+  numeros: string[];
   precoCentavos: number | null;
 }
 
@@ -128,6 +131,8 @@ export interface GaleriaAberta {
     instagram: string | null;
   };
   fotos: { itens: FotoPublica[]; total: number; pagina: number; porPagina: number };
+  /** busca por número: o número normalizado e, quando nada achou, os parecidos (1 dígito de diferença) */
+  busca: { numero: string; sugestoes: { numero: string; total: number }[] } | null;
 }
 
 // --- GET /api/publico/fotografos/:slug -------------------------------------

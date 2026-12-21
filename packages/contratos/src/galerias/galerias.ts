@@ -55,6 +55,7 @@ export interface FotoResumo {
   largura: number | null;
   altura: number | null;
   numeroIdentificacao: string | null;
+  numeros: string[];
   precoCentavos: number | null;
   ordem: number;
   status: StatusFoto;

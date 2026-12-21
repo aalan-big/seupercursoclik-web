@@ -400,7 +400,7 @@ describe('galerias e sync (e2e)', () => {
     const desktop2 = { Authorization: `Bearer ${pc2.body.tokenApi}` };
 
     // o PC 1 publica um evento com 2 fotos; a "b" sai na republicação
-    const publicar = async (chave: string, fotos: string[]) => {
+    const publicar = async (chave: string, fotos: string[], extra: Record<string, object> = {}) => {
       const lote = await api()
         .post('/api/sync/lotes')
         .set(desktop1)
@@ -413,7 +413,13 @@ describe('galerias e sync (e2e)', () => {
           modoVenda: 'AVULSO',
           precoFotoCentavos: 1500,
           dataEvento: '2026-11-02',
-          fotos: fotos.map((id, i) => ({ fotoIdDesktop: id, tamanhoAltaBytes: 1000, ordem: i, numeroIdentificacao: '7' })),
+          fotos: fotos.map((id, i) => ({
+            fotoIdDesktop: id,
+            tamanhoAltaBytes: 1000,
+            ordem: i,
+            numeroIdentificacao: '7',
+            ...extra[id],
+          })),
         })
         .expect(201);
       for (const u of lote.body.urlsUpload as { tipo: string; chave: string }[]) {
@@ -426,7 +432,8 @@ describe('galerias e sync (e2e)', () => {
         .expect(201);
     };
     await publicar('casa-1', ['a', 'b']);
-    await publicar('casa-2', ['a', 'c']);
+    // desktop 0.6: a "a" tem dois atletas (normalizados e sem repetir); a "c" só o legado
+    await publicar('casa-2', ['a', 'c'], { a: { numeros: ['012', ' 7 ', '12', ''] } });
 
     // rascunho (envio que nunca confirmou) e galeria de outra conta não aparecem
     await prisma.galeria.create({
@@ -462,11 +469,13 @@ describe('galerias e sync (e2e)', () => {
     expect(f.body).toMatchObject({ pagina: 1, temMais: false });
     expect(f.body.fotos.map((x: { fotoIdDesktop: string }) => x.fotoIdDesktop)).toEqual(['a', 'c']);
     expect(f.body.fotos[0]).toMatchObject({
-      numeroIdentificacao: '7',
+      numeroIdentificacao: '12',
+      numeros: ['12', '7'],
       tamanhoAltaBytes: 1000,
       urlAlta: `assinada:originais/${contaId}/${l2.body.galerias[0].galeriaId}/a.jpg`,
       urlMiniatura: expect.stringMatching(/a\.[0-9a-f]{10}\.mini\.webp$/),
     });
+    expect(f.body.fotos[1]).toMatchObject({ numeroIdentificacao: '7', numeros: ['7'] });
     const p2 = await api().get('/api/sync/galerias/ens-casa/fotos?pagina=2').set(desktop2).expect(200);
     expect(p2.body.fotos).toHaveLength(0);
 

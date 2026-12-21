@@ -19,6 +19,7 @@ import type {
   ConfirmarSyncLoteDto,
   IniciarSyncLoteDto,
 } from './dto/sync.dto.js';
+import { normalizarNumeros } from '../../comum/utils/numeros-peito.js';
 
 function slugificar(texto: string): string {
   return texto
@@ -258,7 +259,20 @@ export class SyncService {
     // endereço novo, senão republicar continuaria mostrando a imagem velha
     const versao = lote.id.replace(/-/g, '').slice(-10);
 
+    // números de peito por foto, gravados depois do laço numa leva só
+    const numerosPorFoto: { fotoId: string; numeros: string[] }[] = [];
+
     for (const f of dto.fotos) {
+      // desktop 0.6+ manda `numeros` ([] = limpar); o antigo, só `numeroIdentificacao`;
+      // nenhum dos dois = não mexe no que já está gravado
+      const numeros =
+        f.numeros !== undefined
+          ? normalizarNumeros(f.numeros)
+          : f.numeroIdentificacao !== undefined
+            ? normalizarNumeros([f.numeroIdentificacao])
+            : undefined;
+      const numeroIdentificacao = numeros ? (numeros[0] ?? null) : undefined;
+
       const previewKey = `previews/${contaId}/${galeria.id}/${f.fotoIdDesktop}.${versao}.webp`;
       // miniatura da grade (desktop >= 15/10/2026); quem não manda fica sem e a vitrine usa a prévia
       const thumbKey = `previews/${contaId}/${galeria.id}/${f.fotoIdDesktop}.${versao}.mini.webp`;
@@ -299,7 +313,7 @@ export class SyncService {
         });
       }
 
-      await this.prisma.foto.upsert({
+      const foto = await this.prisma.foto.upsert({
         where: {
           galeriaId_fotoIdDesktop: {
             galeriaId: galeria.id,
@@ -315,7 +329,7 @@ export class SyncService {
           largura: f.largura,
           altura: f.altura,
           tamanhoAltaBytes: f.tamanhoAltaBytes,
-          numeroIdentificacao: f.numeroIdentificacao,
+          numeroIdentificacao,
           precoCentavos: f.precoCentavos,
           ordem: f.ordem,
           // só aparece na vitrine quando a confirmação conferir os arquivos no bucket
@@ -328,11 +342,27 @@ export class SyncService {
           largura: f.largura,
           altura: f.altura,
           tamanhoAltaBytes: f.tamanhoAltaBytes,
-          numeroIdentificacao: f.numeroIdentificacao,
+          numeroIdentificacao,
           precoCentavos: f.precoCentavos,
           ordem: f.ordem,
         },
+        select: { id: true },
       });
+      if (numeros) numerosPorFoto.push({ fotoId: foto.id, numeros });
+    }
+
+    if (numerosPorFoto.length) {
+      await this.prisma.$transaction([
+        this.prisma.fotoNumero.deleteMany({
+          where: { fotoId: { in: numerosPorFoto.map((n) => n.fotoId) } },
+        }),
+        this.prisma.fotoNumero.createMany({
+          data: numerosPorFoto.flatMap(({ fotoId, numeros }) =>
+            numeros.map((numero) => ({ fotoId, galeriaId: galeria.id, numero })),
+          ),
+          skipDuplicates: true,
+        }),
+      ]);
     }
 
     return {
@@ -670,6 +700,7 @@ export class SyncService {
       orderBy: [{ ordem: 'asc' }, { id: 'asc' }],
       skip: (pagina - 1) * POR_PAGINA,
       take: POR_PAGINA + 1,
+      include: { numeros: { select: { numero: true }, orderBy: { numero: 'asc' } } },
     });
     const temMais = fotos.length > POR_PAGINA;
     const itens = fotos.slice(0, POR_PAGINA);
@@ -679,6 +710,7 @@ export class SyncService {
         itens.map(async (f) => ({
           fotoIdDesktop: f.fotoIdDesktop,
           numeroIdentificacao: f.numeroIdentificacao,
+          numeros: f.numeros.map((n) => n.numero),
           precoCentavos: f.precoCentavos,
           ordem: f.ordem,
           largura: f.largura,
