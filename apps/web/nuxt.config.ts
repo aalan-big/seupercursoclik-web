@@ -19,8 +19,8 @@ export default defineNuxtConfig({
       // e-mail de contato nas páginas de privacidade/termos. NUXT_PUBLIC_CONTATO_EMAIL; vazio = a linha some.
       contatoEmail: '',
       // instalador do desktop no R2 (página /download). NUXT_PUBLIC_INSTALADOR_URL / _VERSAO.
-      instaladorUrl: 'https://fotos.fotoraw.com.br/app/FotoRAW_0.4.0_x64-setup.exe',
-      instaladorVersao: '0.4.0',
+      instaladorUrl: 'https://clik-fotos.seupercurso.esp.br/app/SeuPercurso%20Clik_0.5.0_x64-setup.exe',
+      instaladorVersao: '0.5.0',
     },
   },
 
